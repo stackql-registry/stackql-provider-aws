@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage aws resources using SQL
+description: "Query, deploy and manage the template_group_access_control_entries resource in the aws pca_connector_ad service using SQL"
 custom_edit_url: null
 image: /img/stackql-aws-provider-featured-image.png
 ---
