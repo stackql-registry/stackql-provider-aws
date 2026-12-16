@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage aws resources using SQL
+description: "Query, deploy and manage the failures_for_license_configuration_operations resource in the aws license_manager service using SQL"
 custom_edit_url: null
 image: /img/stackql-aws-provider-featured-image.png
 ---
