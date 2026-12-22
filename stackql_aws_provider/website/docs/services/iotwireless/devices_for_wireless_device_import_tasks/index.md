@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage aws resources using SQL
+description: "Query, deploy and manage the devices_for_wireless_device_import_tasks resource in the aws iotwireless service using SQL"
 custom_edit_url: null
 image: /img/stackql-aws-provider-featured-image.png
 ---

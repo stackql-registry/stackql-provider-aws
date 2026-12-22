@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage aws resources using SQL
+description: "Query, deploy and manage the cloud_front_origin_access_identity_configs resource in the aws cloudfront service using SQL"
 custom_edit_url: null
 image: /img/stackql-aws-provider-featured-image.png
 ---
