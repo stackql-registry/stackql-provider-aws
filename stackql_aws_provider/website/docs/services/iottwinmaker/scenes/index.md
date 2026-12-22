@@ -172,7 +172,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_scene"><CopyableCode code="update_scene" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-workspace_id"><code>workspace_id</code></a>, <a href="#parameter-scene_id"><code>scene_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a scene.</td>
@@ -337,7 +337,7 @@ creation_date_time
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_scene"
@@ -350,7 +350,7 @@ creation_date_time
 Updates a scene.
 
 ```sql
-UPDATE aws.iottwinmaker.scenes
+REPLACE aws.iottwinmaker.scenes
 SET 
 contentLocation = '{{ contentLocation }}',
 description = '{{ description }}',

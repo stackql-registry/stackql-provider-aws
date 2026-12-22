@@ -142,7 +142,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_response_headers_policy"><CopyableCode code="update_response_headers_policy" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ResponseHeadersPolicyConfig"><code>ResponseHeadersPolicyConfig</code></a></td>
     <td><a href="#parameter-If-Match"><code>If-Match</code></a></td>
     <td>Updates a response headers policy. When you update a response headers policy, the entire policy is replaced. You cannot update some policy fields independent of others. To update a response headers policy configuration: Use GetResponseHeadersPolicyConfig to get the current policy's configuration. Modify the fields in the response headers policy configuration that you want to update. Call UpdateResponseHeadersPolicy, providing the entire response headers policy configuration, including the fields that you modified and those that you didn't.</td>
@@ -351,7 +351,7 @@ response_headers_policy_config
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_response_headers_policy"
@@ -364,7 +364,7 @@ response_headers_policy_config
 Updates a response headers policy. When you update a response headers policy, the entire policy is replaced. You cannot update some policy fields independent of others. To update a response headers policy configuration: Use GetResponseHeadersPolicyConfig to get the current policy's configuration. Modify the fields in the response headers policy configuration that you want to update. Call UpdateResponseHeadersPolicy, providing the entire response headers policy configuration, including the fields that you modified and those that you didn't.
 
 ```sql
-UPDATE aws.cloudfront.response_headers_policies
+REPLACE aws.cloudfront.response_headers_policies
 SET 
 ResponseHeadersPolicyConfig = '{{ ResponseHeadersPolicyConfig }}'
 WHERE 

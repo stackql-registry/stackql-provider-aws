@@ -221,7 +221,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_folder"><CopyableCode code="update_folder" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-folder_id"><code>folder_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the name of a folder.</td>
@@ -476,7 +476,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_folder"
@@ -489,7 +489,7 @@ status
 Updates the name of a folder.
 
 ```sql
-UPDATE aws.quicksight.folders
+REPLACE aws.quicksight.folders
 SET 
 Name = '{{ Name }}'
 WHERE 

@@ -95,7 +95,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#associate_lex_bot"><CopyableCode code="associate_lex_bot" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-LexBot"><code>LexBot</code></a></td>
     <td></td>
     <td>This API is in preview release for Connect Customer and is subject to change. Allows the specified Connect Customer instance to access the specified Amazon Lex V1 bot. This API only supports the association of Amazon Lex V1 bots.</td>
@@ -186,8 +186,7 @@ AND maxResults = '{{ maxResults }}'
 <Tabs
     defaultValue="disassociate_lex_bot"
     values={[
-        { label: 'disassociate_lex_bot', value: 'disassociate_lex_bot' },
-        { label: 'associate_lex_bot', value: 'associate_lex_bot' }
+        { label: 'disassociate_lex_bot', value: 'disassociate_lex_bot' }
     ]}
 >
 <TabItem value="disassociate_lex_bot">
@@ -206,12 +205,23 @@ AND region = '{{ region }}' --required
 AND clientToken = '{{ clientToken}}';
 ```
 </TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_lex_bot"
+    values={[
+        { label: 'associate_lex_bot', value: 'associate_lex_bot' }
+    ]}
+>
 <TabItem value="associate_lex_bot">
 
 This API is in preview release for Connect Customer and is subject to change. Allows the specified Connect Customer instance to access the specified Amazon Lex V1 bot. This API only supports the association of Amazon Lex V1 bots.
 
 ```sql
-UPDATE aws.connect.lex_bots
+REPLACE aws.connect.lex_bots
 SET 
 LexBot = '{{ LexBot }}',
 ClientToken = '{{ ClientToken }}'

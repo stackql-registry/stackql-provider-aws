@@ -133,7 +133,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_baidu_channel"><CopyableCode code="update_baidu_channel" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-application-id"><code>application-id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-BaiduChannelRequest"><code>BaiduChannelRequest</code></a></td>
     <td></td>
     <td>Enables the Baidu channel for an application or updates the status and settings of the Baidu channel for an application.</td>
@@ -208,7 +208,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_baidu_channel"
@@ -221,7 +221,7 @@ AND region = '{{ region }}' -- required
 Enables the Baidu channel for an application or updates the status and settings of the Baidu channel for an application.
 
 ```sql
-UPDATE aws.pinpoint.baidu_channels
+REPLACE aws.pinpoint.baidu_channels
 SET 
 BaiduChannelRequest = '{{ BaiduChannelRequest }}'
 WHERE 

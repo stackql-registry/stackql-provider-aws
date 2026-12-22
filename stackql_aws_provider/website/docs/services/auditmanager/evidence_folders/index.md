@@ -168,7 +168,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#associate_assessment_report_evidence_folder"><CopyableCode code="associate_assessment_report_evidence_folder" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-assessment_id"><code>assessment_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-evidenceFolderId"><code>evidenceFolderId</code></a></td>
     <td></td>
     <td>Associates an evidence folder to an assessment report in an Audit Manager assessment.</td>
@@ -276,7 +276,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="associate_assessment_report_evidence_folder"
@@ -289,7 +289,7 @@ AND region = '{{ region }}' -- required
 Associates an evidence folder to an assessment report in an Audit Manager assessment.
 
 ```sql
-UPDATE aws.auditmanager.evidence_folders
+REPLACE aws.auditmanager.evidence_folders
 SET 
 evidenceFolderId = '{{ evidenceFolderId }}'
 WHERE 

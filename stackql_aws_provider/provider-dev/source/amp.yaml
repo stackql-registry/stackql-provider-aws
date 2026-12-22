@@ -330,7 +330,7 @@ paths:
                 $ref: '#/components/schemas/UpdateLoggingConfigurationResponse'
       x-stackql-resource: logging_configurations
       x-stackql-method: update_logging_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /workspaces/{workspace_id}/logging/query:
     post:
       operationId: CreateQueryLoggingConfiguration
@@ -442,7 +442,7 @@ paths:
                 $ref: '#/components/schemas/UpdateQueryLoggingConfigurationResponse'
       x-stackql-resource: query_logging_configurations
       x-stackql-method: update_query_logging_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /workspaces/{workspace_id}/rulegroupsnamespaces:
     post:
       operationId: CreateRuleGroupsNamespace
@@ -1088,7 +1088,7 @@ paths:
                 $ref: '#/components/schemas/UpdateScraperResponse'
       x-stackql-resource: scrapers
       x-stackql-method: update_scraper
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /scrapers/{scraper_id}/logging-configuration:
     delete:
       operationId: DeleteScraperLoggingConfiguration
@@ -1164,7 +1164,7 @@ paths:
                 $ref: '#/components/schemas/UpdateScraperLoggingConfigurationResponse'
       x-stackql-resource: scraper_logging_configurations
       x-stackql-method: update_scraper_logging_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /workspaces/{workspace_id}:
     delete:
       operationId: DeleteWorkspace

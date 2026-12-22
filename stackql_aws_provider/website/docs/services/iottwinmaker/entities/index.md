@@ -182,7 +182,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_entity"><CopyableCode code="update_entity" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-workspace_id"><code>workspace_id</code></a>, <a href="#parameter-entity_id"><code>entity_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an entity.</td>
@@ -359,7 +359,7 @@ state
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_entity"
@@ -372,7 +372,7 @@ state
 Updates an entity.
 
 ```sql
-UPDATE aws.iottwinmaker.entities
+REPLACE aws.iottwinmaker.entities
 SET 
 entityName = '{{ entityName }}',
 description = '{{ description }}',

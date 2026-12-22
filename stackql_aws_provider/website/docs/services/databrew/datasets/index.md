@@ -232,7 +232,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_dataset"><CopyableCode code="update_dataset" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Modifies the definition of an existing DataBrew dataset.</td>
@@ -455,7 +455,7 @@ name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_dataset"
@@ -468,7 +468,7 @@ name
 Modifies the definition of an existing DataBrew dataset.
 
 ```sql
-UPDATE aws.databrew.datasets
+REPLACE aws.databrew.datasets
 SET 
 Format = '{{ Format }}',
 FormatOptions = '{{ FormatOptions }}',

@@ -147,7 +147,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_direct_query_data_source"><CopyableCode code="update_direct_query_data_source" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-data_source_name"><code>data_source_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-DataSourceType"><code>DataSourceType</code></a></td>
     <td></td>
     <td>Updates the configuration or properties of an existing direct query data source in Amazon OpenSearch Service.</td>
@@ -242,8 +242,7 @@ AND nexttoken = '{{ nexttoken }}'
 <Tabs
     defaultValue="add_direct_query_data_source"
     values={[
-        { label: 'add_direct_query_data_source', value: 'add_direct_query_data_source' },
-        { label: 'update_direct_query_data_source', value: 'update_direct_query_data_source' }
+        { label: 'add_direct_query_data_source', value: 'add_direct_query_data_source' }
     ]}
 >
 <TabItem value="add_direct_query_data_source">
@@ -267,12 +266,23 @@ RETURNING
 data_source_arn;
 ```
 </TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="update_direct_query_data_source"
+    values={[
+        { label: 'update_direct_query_data_source', value: 'update_direct_query_data_source' }
+    ]}
+>
 <TabItem value="update_direct_query_data_source">
 
 Updates the configuration or properties of an existing direct query data source in Amazon OpenSearch Service.
 
 ```sql
-UPDATE aws.opensearch.direct_query_data_sources
+REPLACE aws.opensearch.direct_query_data_sources
 SET 
 DataSourceType = '{{ DataSourceType }}',
 Description = '{{ Description }}',

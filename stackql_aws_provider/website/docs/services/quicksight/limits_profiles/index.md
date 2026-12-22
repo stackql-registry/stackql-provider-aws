@@ -187,7 +187,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_limits_profile"><CopyableCode code="update_limits_profile" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-profile_id"><code>profile_id</code></a>, <a href="#parameter-account_id"><code>account_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the properties of an existing limits profile.</td>
@@ -364,7 +364,7 @@ profile_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_limits_profile"
@@ -377,7 +377,7 @@ profile_id
 Updates the properties of an existing limits profile.
 
 ```sql
-UPDATE aws.quicksight.limits_profiles
+REPLACE aws.quicksight.limits_profiles
 SET 
 profileName = '{{ profileName }}',
 description = '{{ description }}',

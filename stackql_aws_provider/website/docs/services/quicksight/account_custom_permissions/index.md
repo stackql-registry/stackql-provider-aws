@@ -93,7 +93,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_account_custom_permission"><CopyableCode code="update_account_custom_permission" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-CustomPermissionsName"><code>CustomPermissionsName</code></a></td>
     <td></td>
     <td>Applies a custom permissions profile to an account.</td>
@@ -160,7 +160,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_account_custom_permission"
@@ -173,7 +173,7 @@ AND region = '{{ region }}' -- required
 Applies a custom permissions profile to an account.
 
 ```sql
-UPDATE aws.quicksight.account_custom_permissions
+REPLACE aws.quicksight.account_custom_permissions
 SET 
 CustomPermissionsName = '{{ CustomPermissionsName }}'
 WHERE 

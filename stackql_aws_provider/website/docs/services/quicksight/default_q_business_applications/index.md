@@ -93,7 +93,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_default_q_business_application"><CopyableCode code="update_default_q_business_application" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ApplicationId"><code>ApplicationId</code></a></td>
     <td><a href="#parameter-namespace"><code>namespace</code></a></td>
     <td>Updates a Amazon Q Business application that is linked to a Quick Sight account.</td>
@@ -166,7 +166,7 @@ AND namespace = '{{ namespace }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_default_q_business_application"
@@ -179,7 +179,7 @@ AND namespace = '{{ namespace }}'
 Updates a Amazon Q Business application that is linked to a Quick Sight account.
 
 ```sql
-UPDATE aws.quicksight.default_q_business_applications
+REPLACE aws.quicksight.default_q_business_applications
 SET 
 ApplicationId = '{{ ApplicationId }}'
 WHERE 

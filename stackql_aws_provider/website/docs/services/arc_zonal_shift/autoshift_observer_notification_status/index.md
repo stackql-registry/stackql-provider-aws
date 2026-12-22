@@ -83,7 +83,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_autoshift_observer_notification_status"><CopyableCode code="update_autoshift_observer_notification_status" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-status"><code>status</code></a></td>
     <td></td>
     <td>Update the status of autoshift observer notification. Autoshift observer notification enables you to be notified, through Amazon EventBridge, when there is an autoshift event for zonal autoshift. If the status is ENABLED, ARC includes all autoshift events when you use the EventBridge pattern Autoshift In Progress. When the status is DISABLED, ARC includes only autoshift events for autoshifts when one or more of your resources is included in the autoshift. For more information, see Notifications for practice runs and autoshifts in the Amazon Application Recovery Controller Developer Guide.</td>
@@ -135,7 +135,7 @@ WHERE region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_autoshift_observer_notification_status"
@@ -148,7 +148,7 @@ WHERE region = '{{ region }}' -- required
 Update the status of autoshift observer notification. Autoshift observer notification enables you to be notified, through Amazon EventBridge, when there is an autoshift event for zonal autoshift. If the status is ENABLED, ARC includes all autoshift events when you use the EventBridge pattern Autoshift In Progress. When the status is DISABLED, ARC includes only autoshift events for autoshifts when one or more of your resources is included in the autoshift. For more information, see Notifications for practice runs and autoshifts in the Amazon Application Recovery Controller Developer Guide.
 
 ```sql
-UPDATE aws.arc_zonal_shift.autoshift_observer_notification_status
+REPLACE aws.arc_zonal_shift.autoshift_observer_notification_status
 SET 
 status = '{{ status }}'
 WHERE 

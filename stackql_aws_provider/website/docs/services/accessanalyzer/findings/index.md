@@ -250,7 +250,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_findings"><CopyableCode code="update_findings" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-analyzerArn"><code>analyzerArn</code></a>, <a href="#parameter-status"><code>status</code></a></td>
     <td></td>
     <td>Updates the status for the specified findings.</td>
@@ -362,7 +362,7 @@ WHERE region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_findings"
@@ -375,7 +375,7 @@ WHERE region = '{{ region }}' -- required
 Updates the status for the specified findings.
 
 ```sql
-UPDATE aws.accessanalyzer.findings
+REPLACE aws.accessanalyzer.findings
 SET 
 analyzerArn = '{{ analyzerArn }}',
 status = '{{ status }}',

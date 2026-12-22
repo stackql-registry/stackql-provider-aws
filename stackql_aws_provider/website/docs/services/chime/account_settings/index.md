@@ -88,7 +88,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_account_settings"><CopyableCode code="update_account_settings" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-account_id"><code>account_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-AccountSettings"><code>AccountSettings</code></a></td>
     <td></td>
     <td>Updates the settings for the specified Amazon Chime account. You can update settings for remote control of shared screens, or for the dial-out option. For more information about these settings, see Use the Policies Page in the Amazon Chime Administration Guide.</td>
@@ -147,7 +147,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_account_settings"
@@ -160,7 +160,7 @@ AND region = '{{ region }}' -- required
 Updates the settings for the specified Amazon Chime account. You can update settings for remote control of shared screens, or for the dial-out option. For more information about these settings, see Use the Policies Page in the Amazon Chime Administration Guide.
 
 ```sql
-UPDATE aws.chime.account_settings
+REPLACE aws.chime.account_settings
 SET 
 AccountSettings = '{{ AccountSettings }}'
 WHERE 

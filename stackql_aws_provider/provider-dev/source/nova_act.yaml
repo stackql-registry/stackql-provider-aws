@@ -436,7 +436,7 @@ paths:
                 $ref: '#/components/schemas/UpdateWorkflowRunResponse'
       x-stackql-resource: workflow_runs
       x-stackql-method: update_workflow_run
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   ? /workflow-definitions/{workflow_definition_name}/workflow-runs/{workflow_run_id}/sessions/{session_id}/acts/{act_id}/invoke-step/
   : put:
       operationId: InvokeActStep
@@ -620,7 +620,7 @@ paths:
                 $ref: '#/components/schemas/UpdateActResponse'
       x-stackql-resource: acts
       x-stackql-method: update_act
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
 components:
   parameters:
     X-Amz-Content-Sha256:

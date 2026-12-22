@@ -88,14 +88,14 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#tag_resource"><CopyableCode code="tag_resource" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ResourceArn"><code>ResourceArn</code></a>, <a href="#parameter-Tags"><code>Tags</code></a></td>
     <td></td>
     <td>An API operation for adding tags to a resource.</td>
 </tr>
 <tr>
     <td><a href="#untag_resource"><CopyableCode code="untag_resource" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ResourceArn"><code>ResourceArn</code></a>, <a href="#parameter-TagKeys"><code>TagKeys</code></a></td>
     <td></td>
     <td>An API operation for removing tags from a resource.</td>
@@ -148,7 +148,7 @@ WHERE region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="tag_resource"
@@ -162,7 +162,7 @@ WHERE region = '{{ region }}' -- required
 An API operation for adding tags to a resource.
 
 ```sql
-UPDATE aws.clouddirectory.tags
+REPLACE aws.clouddirectory.tags
 SET 
 ResourceArn = '{{ ResourceArn }}',
 Tags = '{{ Tags }}'
@@ -177,7 +177,7 @@ AND Tags = '{{ Tags }}' --required;
 An API operation for removing tags from a resource.
 
 ```sql
-UPDATE aws.clouddirectory.tags
+REPLACE aws.clouddirectory.tags
 SET 
 ResourceArn = '{{ ResourceArn }}',
 TagKeys = '{{ TagKeys }}'

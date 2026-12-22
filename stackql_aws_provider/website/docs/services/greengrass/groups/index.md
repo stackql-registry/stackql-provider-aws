@@ -182,14 +182,14 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#associate_role_to_group"><CopyableCode code="associate_role_to_group" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-group_id"><code>group_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-RoleArn"><code>RoleArn</code></a></td>
     <td></td>
     <td>Associates a role with a group. Your Greengrass core will use the role to access AWS cloud services. The role's permissions should allow Greengrass core Lambda functions to perform actions against the cloud.</td>
 </tr>
 <tr>
     <td><a href="#update_group"><CopyableCode code="update_group" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-group_id"><code>group_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a group.</td>
@@ -377,7 +377,7 @@ name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="associate_role_to_group"
@@ -391,7 +391,7 @@ name
 Associates a role with a group. Your Greengrass core will use the role to access AWS cloud services. The role's permissions should allow Greengrass core Lambda functions to perform actions against the cloud.
 
 ```sql
-UPDATE aws.greengrass.groups
+REPLACE aws.greengrass.groups
 SET 
 RoleArn = '{{ RoleArn }}'
 WHERE 
@@ -407,7 +407,7 @@ associated_at;
 Updates a group.
 
 ```sql
-UPDATE aws.greengrass.groups
+REPLACE aws.greengrass.groups
 SET 
 Name = '{{ Name }}'
 WHERE 

@@ -167,7 +167,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_infrastructure_configuration"><CopyableCode code="update_infrastructure_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-infrastructureConfigurationArn"><code>infrastructureConfigurationArn</code></a>, <a href="#parameter-instanceProfileName"><code>instanceProfileName</code></a>, <a href="#parameter-clientToken"><code>clientToken</code></a></td>
     <td></td>
     <td>Updates a new infrastructure configuration. An infrastructure configuration defines the environment in which your image will be built and tested.</td>
@@ -379,7 +379,7 @@ request_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_infrastructure_configuration"
@@ -392,7 +392,7 @@ request_id
 Updates a new infrastructure configuration. An infrastructure configuration defines the environment in which your image will be built and tested.
 
 ```sql
-UPDATE aws.imagebuilder.infrastructure_configurations
+REPLACE aws.imagebuilder.infrastructure_configurations
 SET 
 infrastructureConfigurationArn = '{{ infrastructureConfigurationArn }}',
 description = '{{ description }}',

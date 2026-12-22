@@ -222,7 +222,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_ota_task"><CopyableCode code="update_ota_task" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-identifier"><code>identifier</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Update an over-the-air (OTA) task.</td>
@@ -438,7 +438,7 @@ task_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_ota_task"
@@ -451,7 +451,7 @@ task_id
 Update an over-the-air (OTA) task.
 
 ```sql
-UPDATE aws.iot_managed_integrations.ota_tasks
+REPLACE aws.iot_managed_integrations.ota_tasks
 SET 
 Description = '{{ Description }}',
 TaskConfigurationId = '{{ TaskConfigurationId }}'

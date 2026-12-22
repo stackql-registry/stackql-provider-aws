@@ -844,7 +844,7 @@ paths:
                 $ref: '#/components/schemas/UpdateBridgeResponse'
       x-stackql-resource: bridges
       x-stackql-method: update_bridge
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/flows/{flow_arn}:
     delete:
       operationId: DeleteFlow
@@ -930,7 +930,7 @@ paths:
                 $ref: '#/components/schemas/UpdateFlowResponse'
       x-stackql-resource: flows
       x-stackql-method: update_flow
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/gateways/{gateway_arn}:
     delete:
       operationId: DeleteGateway
@@ -1058,7 +1058,7 @@ paths:
                 $ref: '#/components/schemas/UpdateRouterInputResponse'
       x-stackql-resource: router_inputs
       x-stackql-method: update_router_input
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/routerNetworkInterface/{arn}:
     delete:
       operationId: DeleteRouterNetworkInterface
@@ -1132,7 +1132,7 @@ paths:
                 $ref: '#/components/schemas/UpdateRouterNetworkInterfaceResponse'
       x-stackql-resource: router_network_interfaces
       x-stackql-method: update_router_network_interface
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/routerOutput/{arn}:
     delete:
       operationId: DeleteRouterOutput
@@ -1215,7 +1215,7 @@ paths:
                 $ref: '#/components/schemas/UpdateRouterOutputResponse'
       x-stackql-resource: router_outputs
       x-stackql-method: update_router_output
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/gateway-instances/{gateway_instance_arn}:
     delete:
       operationId: DeregisterGatewayInstance
@@ -1294,7 +1294,7 @@ paths:
                 $ref: '#/components/schemas/UpdateGatewayInstanceResponse'
       x-stackql-resource: gateway_instances
       x-stackql-method: update_gateway_instance
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/flows/{flow_arn}/source-metadata:
     get:
       operationId: DescribeFlowSourceMetadata
@@ -1867,7 +1867,7 @@ paths:
                 $ref: '#/components/schemas/UpdateBridgeOutputResponse'
       x-stackql-resource: bridges
       x-stackql-method: update_bridge_output
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/bridges/{bridge_arn}/sources/{source_name}:
     delete:
       operationId: RemoveBridgeSource
@@ -1931,7 +1931,7 @@ paths:
                 $ref: '#/components/schemas/UpdateBridgeSourceResponse'
       x-stackql-resource: bridges
       x-stackql-method: update_bridge_source
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/flows/{flow_arn}/mediaStreams/{media_stream_name}:
     delete:
       operationId: RemoveFlowMediaStream
@@ -2002,7 +2002,7 @@ paths:
                 $ref: '#/components/schemas/UpdateFlowMediaStreamResponse'
       x-stackql-resource: flows
       x-stackql-method: update_flow_media_stream
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/flows/{flow_arn}/outputs/{output_arn}:
     delete:
       operationId: RemoveFlowOutput
@@ -2106,7 +2106,7 @@ paths:
                 $ref: '#/components/schemas/UpdateFlowOutputResponse'
       x-stackql-resource: flows
       x-stackql-method: update_flow_output
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/flows/{flow_arn}/source/{source_arn}:
     delete:
       operationId: RemoveFlowSource
@@ -2214,7 +2214,7 @@ paths:
                 $ref: '#/components/schemas/UpdateFlowSourceResponse'
       x-stackql-resource: flows
       x-stackql-method: update_flow_source
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/flows/{flow_arn}/vpcInterfaces/{vpc_interface_name}:
     delete:
       operationId: RemoveFlowVpcInterface
@@ -2355,7 +2355,7 @@ paths:
                 $ref: '#/components/schemas/UpdateFlowEntitlementResponse'
       x-stackql-resource: entitlements
       x-stackql-method: update_flow_entitlement
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/flows/start/{flow_arn}:
     post:
       operationId: StartFlow
@@ -2543,7 +2543,7 @@ paths:
                 $ref: '#/components/schemas/UpdateBridgeStateResponse'
       x-stackql-resource: bridges
       x-stackql-method: update_bridge_state
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
 components:
   parameters:
     X-Amz-Content-Sha256:

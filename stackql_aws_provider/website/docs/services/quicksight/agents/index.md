@@ -169,7 +169,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_agent"><CopyableCode code="update_agent" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-Name"><code>Name</code></a></td>
     <td></td>
     <td>Updates an existing agent.</td>
@@ -390,7 +390,7 @@ request_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_agent"
@@ -403,7 +403,7 @@ request_id
 Updates an existing agent.
 
 ```sql
-UPDATE aws.quicksight.agents
+REPLACE aws.quicksight.agents
 SET 
 Name = '{{ Name }}',
 Description = '{{ Description }}',

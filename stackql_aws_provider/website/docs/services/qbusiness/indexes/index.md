@@ -150,7 +150,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_index"><CopyableCode code="update_index" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-application_id"><code>application_id</code></a>, <a href="#parameter-index_id"><code>index_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an Amazon Q Business index.</td>
@@ -307,7 +307,7 @@ index_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_index"
@@ -320,7 +320,7 @@ index_id
 Updates an Amazon Q Business index.
 
 ```sql
-UPDATE aws.qbusiness.indexes
+REPLACE aws.qbusiness.indexes
 SET 
 displayName = '{{ displayName }}',
 description = '{{ description }}',

@@ -90,7 +90,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#tag_resource"><CopyableCode code="tag_resource" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-resource_arn"><code>resource_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>The resource you want to tag.</td>
@@ -158,8 +158,7 @@ AND region = '{{ region }}' -- required
 <Tabs
     defaultValue="untag_resource"
     values={[
-        { label: 'untag_resource', value: 'untag_resource' },
-        { label: 'tag_resource', value: 'tag_resource' }
+        { label: 'untag_resource', value: 'untag_resource' }
     ]}
 >
 <TabItem value="untag_resource">
@@ -176,12 +175,23 @@ AND tagKeys = '{{ tagKeys }}' --required
 AND region = '{{ region }}' --required;
 ```
 </TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="tag_resource"
+    values={[
+        { label: 'tag_resource', value: 'tag_resource' }
+    ]}
+>
 <TabItem value="tag_resource">
 
 The resource you want to tag.
 
 ```sql
-UPDATE aws.sagemaker_geospatial.tags
+REPLACE aws.sagemaker_geospatial.tags
 SET 
 Tags = '{{ Tags }}'
 WHERE 

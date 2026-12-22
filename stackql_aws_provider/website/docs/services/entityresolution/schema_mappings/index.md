@@ -172,7 +172,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_schema_mapping"><CopyableCode code="update_schema_mapping" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-schema_name"><code>schema_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-mappedInputFields"><code>mappedInputFields</code></a></td>
     <td></td>
     <td>Updates a schema mapping. A schema is immutable if it is being used by a workflow. Therefore, you can't update a schema mapping if it's associated with a workflow.</td>
@@ -336,7 +336,7 @@ schema_name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_schema_mapping"
@@ -349,7 +349,7 @@ schema_name
 Updates a schema mapping. A schema is immutable if it is being used by a workflow. Therefore, you can't update a schema mapping if it's associated with a workflow.
 
 ```sql
-UPDATE aws.entityresolution.schema_mappings
+REPLACE aws.entityresolution.schema_mappings
 SET 
 description = '{{ description }}',
 mappedInputFields = '{{ mappedInputFields }}'

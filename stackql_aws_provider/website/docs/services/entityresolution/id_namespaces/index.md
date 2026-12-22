@@ -192,7 +192,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_id_namespace"><CopyableCode code="update_id_namespace" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id_namespace_name"><code>id_namespace_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing ID namespace.</td>
@@ -388,7 +388,7 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_id_namespace"
@@ -401,7 +401,7 @@ updated_at
 Updates an existing ID namespace.
 
 ```sql
-UPDATE aws.entityresolution.id_namespaces
+REPLACE aws.entityresolution.id_namespaces
 SET 
 description = '{{ description }}',
 inputSourceConfig = '{{ inputSourceConfig }}',

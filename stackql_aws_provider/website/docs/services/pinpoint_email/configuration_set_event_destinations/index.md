@@ -90,7 +90,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_configuration_set_event_destination"><CopyableCode code="update_configuration_set_event_destination" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-configuration_set_name"><code>configuration_set_name</code></a>, <a href="#parameter-event_destination_name"><code>event_destination_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-EventDestination"><code>EventDestination</code></a></td>
     <td></td>
     <td>Update the configuration of an event destination for a configuration set. In Amazon Pinpoint, events include message sends, deliveries, opens, clicks, bounces, and complaints. Event destinations are places that you can send information about these events to. For example, you can send event data to Amazon SNS to receive notifications when you receive bounces or complaints, or you can use Amazon Kinesis Data Firehose to stream data to Amazon S3 for long-term storage.</td>
@@ -228,7 +228,7 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_configuration_set_event_destination"
@@ -241,7 +241,7 @@ SELECT
 Update the configuration of an event destination for a configuration set. In Amazon Pinpoint, events include message sends, deliveries, opens, clicks, bounces, and complaints. Event destinations are places that you can send information about these events to. For example, you can send event data to Amazon SNS to receive notifications when you receive bounces or complaints, or you can use Amazon Kinesis Data Firehose to stream data to Amazon S3 for long-term storage.
 
 ```sql
-UPDATE aws.pinpoint_email.configuration_set_event_destinations
+REPLACE aws.pinpoint_email.configuration_set_event_destinations
 SET 
 EventDestination = '{{ EventDestination }}'
 WHERE 

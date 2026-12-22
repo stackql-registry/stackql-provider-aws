@@ -187,7 +187,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_function_definition"><CopyableCode code="update_function_definition" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-function_definition_id"><code>function_definition_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a Lambda function definition.</td>
@@ -388,7 +388,7 @@ name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_function_definition"
@@ -401,7 +401,7 @@ name
 Updates a Lambda function definition.
 
 ```sql
-UPDATE aws.greengrass.function_definitions
+REPLACE aws.greengrass.function_definitions
 SET 
 Name = '{{ Name }}'
 WHERE 

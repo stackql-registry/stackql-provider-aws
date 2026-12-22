@@ -172,7 +172,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_configuration_manager"><CopyableCode code="update_configuration_manager" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-manager_arn"><code>manager_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a Quick Setup configuration manager.</td>
@@ -320,7 +320,7 @@ manager_arn
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_configuration_manager"
@@ -333,7 +333,7 @@ manager_arn
 Updates a Quick Setup configuration manager.
 
 ```sql
-UPDATE aws.ssm_quicksetup.configuration_managers
+REPLACE aws.ssm_quicksetup.configuration_managers
 SET 
 Description = '{{ Description }}',
 Name = '{{ Name }}'

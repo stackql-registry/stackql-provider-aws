@@ -227,14 +227,14 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_journey"><CopyableCode code="update_journey" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-application-id"><code>application-id</code></a>, <a href="#parameter-journey-id"><code>journey-id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-WriteJourneyRequest"><code>WriteJourneyRequest</code></a></td>
     <td></td>
     <td>Updates the configuration and other settings for a journey.</td>
 </tr>
 <tr>
     <td><a href="#update_journey_state"><CopyableCode code="update_journey_state" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-application-id"><code>application-id</code></a>, <a href="#parameter-journey-id"><code>journey-id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-JourneyStateRequest"><code>JourneyStateRequest</code></a></td>
     <td></td>
     <td>Cancels (stops) an active journey.</td>
@@ -473,7 +473,7 @@ journey_response
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_journey"
@@ -487,7 +487,7 @@ journey_response
 Updates the configuration and other settings for a journey.
 
 ```sql
-UPDATE aws.pinpoint.journeys
+REPLACE aws.pinpoint.journeys
 SET 
 WriteJourneyRequest = '{{ WriteJourneyRequest }}'
 WHERE 
@@ -504,7 +504,7 @@ journey_response;
 Cancels (stops) an active journey.
 
 ```sql
-UPDATE aws.pinpoint.journeys
+REPLACE aws.pinpoint.journeys
 SET 
 JourneyStateRequest = '{{ JourneyStateRequest }}'
 WHERE 

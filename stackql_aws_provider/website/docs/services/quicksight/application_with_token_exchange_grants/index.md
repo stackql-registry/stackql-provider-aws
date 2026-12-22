@@ -52,7 +52,7 @@ The following methods are available for this resource:
 <tbody>
 <tr>
     <td><a href="#update_application_with_token_exchange_grant"><CopyableCode code="update_application_with_token_exchange_grant" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-namespace"><code>namespace</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an Quick application with a token exchange grant. This operation only supports Quick applications that are registered with IAM Identity Center.</td>
@@ -91,7 +91,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </tbody>
 </table>
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_application_with_token_exchange_grant"
@@ -104,7 +104,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 Updates an Quick application with a token exchange grant. This operation only supports Quick applications that are registered with IAM Identity Center.
 
 ```sql
-UPDATE aws.quicksight.application_with_token_exchange_grants
+REPLACE aws.quicksight.application_with_token_exchange_grants
 SET 
 -- No updatable properties
 WHERE 

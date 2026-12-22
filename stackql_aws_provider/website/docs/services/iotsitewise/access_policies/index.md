@@ -172,7 +172,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_access_policy"><CopyableCode code="update_access_policy" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-access_policy_id"><code>access_policy_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-accessPolicyIdentity"><code>accessPolicyIdentity</code></a>, <a href="#parameter-accessPolicyResource"><code>accessPolicyResource</code></a>, <a href="#parameter-accessPolicyPermission"><code>accessPolicyPermission</code></a></td>
     <td></td>
     <td>The IoT SiteWise Monitor feature will no longer be open to new customers starting November 7, 2025. If you would like to use the IoT SiteWise Monitor feature, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see IoT SiteWise Monitor availability change. Updates an existing access policy that specifies an identity's access to an IoT SiteWise Monitor portal or project resource.</td>
@@ -384,7 +384,7 @@ access_policy_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_access_policy"
@@ -397,7 +397,7 @@ access_policy_id
 The IoT SiteWise Monitor feature will no longer be open to new customers starting November 7, 2025. If you would like to use the IoT SiteWise Monitor feature, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see IoT SiteWise Monitor availability change. Updates an existing access policy that specifies an identity's access to an IoT SiteWise Monitor portal or project resource.
 
 ```sql
-UPDATE aws.iotsitewise.access_policies
+REPLACE aws.iotsitewise.access_policies
 SET 
 accessPolicyIdentity = '{{ accessPolicyIdentity }}',
 accessPolicyResource = '{{ accessPolicyResource }}',

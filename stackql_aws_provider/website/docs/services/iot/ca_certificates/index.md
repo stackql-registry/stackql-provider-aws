@@ -137,7 +137,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_ca_certificate"><CopyableCode code="update_ca_certificate" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-ca_certificate_id"><code>ca_certificate_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td><a href="#parameter-newStatus"><code>newStatus</code></a>, <a href="#parameter-newAutoRegistrationStatus"><code>newAutoRegistrationStatus</code></a></td>
     <td>Updates a registered CA certificate. Requires permission to access the UpdateCACertificate action.</td>
@@ -346,7 +346,7 @@ certificate_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_ca_certificate"
@@ -359,7 +359,7 @@ certificate_id
 Updates a registered CA certificate. Requires permission to access the UpdateCACertificate action.
 
 ```sql
-UPDATE aws.iot.ca_certificates
+REPLACE aws.iot.ca_certificates
 SET 
 registrationConfig = '{{ registrationConfig }}',
 removeAutoRegistration = {{ removeAutoRegistration }}

@@ -59,14 +59,14 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#attach_object"><CopyableCode code="attach_object" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-x-amz-data-partition"><code>x-amz-data-partition</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ParentReference"><code>ParentReference</code></a>, <a href="#parameter-ChildReference"><code>ChildReference</code></a>, <a href="#parameter-LinkName"><code>LinkName</code></a></td>
     <td></td>
     <td>Attaches an existing object to another object. An object can be accessed in two ways: Using the path Using ObjectIdentifier</td>
 </tr>
 <tr>
     <td><a href="#detach_object"><CopyableCode code="detach_object" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-x-amz-data-partition"><code>x-amz-data-partition</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ParentReference"><code>ParentReference</code></a>, <a href="#parameter-LinkName"><code>LinkName</code></a></td>
     <td></td>
     <td>Detaches a given object from the parent object. The object that is to be detached from the parent is specified by the link name.</td>
@@ -181,7 +181,7 @@ object_identifier
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="attach_object"
@@ -195,7 +195,7 @@ object_identifier
 Attaches an existing object to another object. An object can be accessed in two ways: Using the path Using ObjectIdentifier
 
 ```sql
-UPDATE aws.clouddirectory.objects
+REPLACE aws.clouddirectory.objects
 SET 
 ParentReference = '{{ ParentReference }}',
 ChildReference = '{{ ChildReference }}',
@@ -215,7 +215,7 @@ attached_object_identifier;
 Detaches a given object from the parent object. The object that is to be detached from the parent is specified by the link name.
 
 ```sql
-UPDATE aws.clouddirectory.objects
+REPLACE aws.clouddirectory.objects
 SET 
 ParentReference = '{{ ParentReference }}',
 LinkName = '{{ LinkName }}'

@@ -178,18 +178,18 @@ The following methods are available for this resource:
     <td>Associates a resource with the feed. The resource provides the input that Elemental Inference needs in order to perform an Elemental Inference feature, such as cropping video. You always provide the resource by associating it with a feed. You can associate only one resource with each feed. With an association, a specific source media is claiming ownership of the feed. AssociateFeed is a PATCH operation, which means that you can include only parameters that you want to change. Parameters that you don't include will not be affected by the operation. Specifically: You can add more outputs to the existing outputs. New outputs will be appended. You can't modify an existing output (for example to change its name). Instead, use UpdateFeed. You can't delete an existing output. Instead, use UpdateFeed. Also note that you can't change the feed name with AssociateFeed. Instead, use UpdateFeed.</td>
 </tr>
 <tr>
-    <td><a href="#update_feed"><CopyableCode code="update_feed" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-outputs"><code>outputs</code></a></td>
-    <td></td>
-    <td>Updates the name and/or outputs in a feed. UpdateFeed is a PUT operation, which means that the payload that you specify completely overwrites the existing payload. This means that if you want to touch the array of outputs, you must pass in the full new list. So you must omit outputs you want to delete, and include outputs you want to add or modify. If you want to patch the array of outputs to make selective additions, use AssociateFeed.</td>
-</tr>
-<tr>
     <td><a href="#disassociate_feed"><CopyableCode code="disassociate_feed" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-associatedResourceName"><code>associatedResourceName</code></a></td>
     <td></td>
     <td>Releases the resource (the source media) that is associated with this feed. The outputs in the feed become DISABLED.</td>
+</tr>
+<tr>
+    <td><a href="#update_feed"><CopyableCode code="update_feed" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-outputs"><code>outputs</code></a></td>
+    <td></td>
+    <td>Updates the name and/or outputs in a feed. UpdateFeed is a PUT operation, which means that the payload that you specify completely overwrites the existing payload. This means that if you want to touch the array of outputs, you must pass in the full new list. So you must omit outputs you want to delete, and include outputs you want to add or modify. If you want to patch the array of outputs to make selective additions, use AssociateFeed.</td>
 </tr>
 <tr>
     <td><a href="#delete_feed"><CopyableCode code="delete_feed" /></a></td>
@@ -373,7 +373,6 @@ tags
     defaultValue="associate_feed"
     values={[
         { label: 'associate_feed', value: 'associate_feed' },
-        { label: 'update_feed', value: 'update_feed' },
         { label: 'disassociate_feed', value: 'disassociate_feed' }
     ]}
 >
@@ -397,12 +396,41 @@ id,
 arn;
 ```
 </TabItem>
+<TabItem value="disassociate_feed">
+
+Releases the resource (the source media) that is associated with this feed. The outputs in the feed become DISABLED.
+
+```sql
+UPDATE aws.elementalinference.feeds
+SET 
+associatedResourceName = '{{ associatedResourceName }}',
+dryRun = {{ dryRun }}
+WHERE 
+id = '{{ id }}' --required
+AND region = '{{ region }}' --required
+AND associatedResourceName = '{{ associatedResourceName }}' --required
+RETURNING
+id,
+arn;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="update_feed"
+    values={[
+        { label: 'update_feed', value: 'update_feed' }
+    ]}
+>
 <TabItem value="update_feed">
 
 Updates the name and/or outputs in a feed. UpdateFeed is a PUT operation, which means that the payload that you specify completely overwrites the existing payload. This means that if you want to touch the array of outputs, you must pass in the full new list. So you must omit outputs you want to delete, and include outputs you want to add or modify. If you want to patch the array of outputs to make selective additions, use AssociateFeed.
 
 ```sql
-UPDATE aws.elementalinference.feeds
+REPLACE aws.elementalinference.feeds
 SET 
 name = '{{ name }}',
 accessRoleArn = '{{ accessRoleArn }}',
@@ -421,24 +449,6 @@ data_endpoints,
 outputs,
 status,
 tags;
-```
-</TabItem>
-<TabItem value="disassociate_feed">
-
-Releases the resource (the source media) that is associated with this feed. The outputs in the feed become DISABLED.
-
-```sql
-UPDATE aws.elementalinference.feeds
-SET 
-associatedResourceName = '{{ associatedResourceName }}',
-dryRun = {{ dryRun }}
-WHERE 
-id = '{{ id }}' --required
-AND region = '{{ region }}' --required
-AND associatedResourceName = '{{ associatedResourceName }}' --required
-RETURNING
-id,
-arn;
 ```
 </TabItem>
 </Tabs>

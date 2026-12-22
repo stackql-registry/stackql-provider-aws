@@ -52,7 +52,7 @@ The following methods are available for this resource:
 <tbody>
 <tr>
     <td><a href="#revoke_signature"><CopyableCode code="revoke_signature" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-job_id"><code>job_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-reason"><code>reason</code></a></td>
     <td></td>
     <td>Changes the state of a signing job to REVOKED. This indicates that the signature is no longer valid.</td>
@@ -86,7 +86,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </tbody>
 </table>
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="revoke_signature"
@@ -99,7 +99,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 Changes the state of a signing job to REVOKED. This indicates that the signature is no longer valid.
 
 ```sql
-UPDATE aws.signer.signatures
+REPLACE aws.signer.signatures
 SET 
 jobOwner = '{{ jobOwner }}',
 reason = '{{ reason }}'

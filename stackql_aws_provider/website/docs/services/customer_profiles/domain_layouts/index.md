@@ -197,7 +197,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_domain_layout"><CopyableCode code="update_domain_layout" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain_name"><code>domain_name</code></a>, <a href="#parameter-layout_definition_name"><code>layout_definition_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the layout used to view data for a specific domain. This API can only be invoked from the Amazon Connect admin website.</td>
@@ -392,7 +392,7 @@ version
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_domain_layout"
@@ -405,7 +405,7 @@ version
 Updates the layout used to view data for a specific domain. This API can only be invoked from the Amazon Connect admin website.
 
 ```sql
-UPDATE aws.customer_profiles.domain_layouts
+REPLACE aws.customer_profiles.domain_layouts
 SET 
 Description = '{{ Description }}',
 DisplayName = '{{ DisplayName }}',

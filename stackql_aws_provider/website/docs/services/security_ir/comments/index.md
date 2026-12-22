@@ -115,7 +115,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_case_comment"><CopyableCode code="update_case_comment" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-comment_id"><code>comment_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-body"><code>body</code></a></td>
     <td></td>
     <td>Updates an existing case comment.</td>
@@ -234,7 +234,7 @@ comment_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_case_comment"
@@ -247,7 +247,7 @@ comment_id
 Updates an existing case comment.
 
 ```sql
-UPDATE aws.security_ir.comments
+REPLACE aws.security_ir.comments
 SET 
 body = '{{ body }}'
 WHERE 

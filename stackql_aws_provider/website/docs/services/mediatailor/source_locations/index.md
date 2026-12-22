@@ -197,7 +197,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_source_location"><CopyableCode code="update_source_location" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-source_location_name"><code>source_location_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-HttpConfiguration"><code>HttpConfiguration</code></a></td>
     <td></td>
     <td>Updates a source location. A source location is a container for sources. For more information about source locations, see Working with source locations in the MediaTailor User Guide.</td>
@@ -389,7 +389,7 @@ tags
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_source_location"
@@ -402,7 +402,7 @@ tags
 Updates a source location. A source location is a container for sources. For more information about source locations, see Working with source locations in the MediaTailor User Guide.
 
 ```sql
-UPDATE aws.mediatailor.source_locations
+REPLACE aws.mediatailor.source_locations
 SET 
 AccessConfiguration = '{{ AccessConfiguration }}',
 DefaultSegmentDeliveryConfiguration = '{{ DefaultSegmentDeliveryConfiguration }}',

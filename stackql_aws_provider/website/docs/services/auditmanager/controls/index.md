@@ -197,14 +197,14 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_control"><CopyableCode code="update_control" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-control_id"><code>control_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-controlMappingSources"><code>controlMappingSources</code></a></td>
     <td></td>
     <td>Updates a custom control in Audit Manager.</td>
 </tr>
 <tr>
     <td><a href="#update_assessment_control"><CopyableCode code="update_assessment_control" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-assessment_id"><code>assessment_id</code></a>, <a href="#parameter-control_set_id"><code>control_set_id</code></a>, <a href="#parameter-control_id"><code>control_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a control within an assessment in Audit Manager.</td>
@@ -407,7 +407,7 @@ control
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_control"
@@ -421,7 +421,7 @@ control
 Updates a custom control in Audit Manager.
 
 ```sql
-UPDATE aws.auditmanager.controls
+REPLACE aws.auditmanager.controls
 SET 
 name = '{{ name }}',
 description = '{{ description }}',
@@ -443,7 +443,7 @@ control;
 Updates a control within an assessment in Audit Manager.
 
 ```sql
-UPDATE aws.auditmanager.controls
+REPLACE aws.auditmanager.controls
 SET 
 controlStatus = '{{ controlStatus }}',
 commentBody = '{{ commentBody }}'

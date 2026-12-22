@@ -432,7 +432,7 @@ paths:
                 $ref: '#/components/schemas/UpdatePackageGroupResult'
       x-stackql-resource: package_groups
       x-stackql-method: update_package_group
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/repository:
     post:
       operationId: CreateRepository
@@ -590,7 +590,7 @@ paths:
                 $ref: '#/components/schemas/UpdateRepositoryResult'
       x-stackql-resource: repositories
       x-stackql-method: update_repository
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/domain/permissions/policy:
     delete:
       operationId: DeleteDomainPermissionsPolicy
@@ -2428,7 +2428,7 @@ paths:
                 $ref: '#/components/schemas/UpdatePackageGroupOriginConfigurationResult'
       x-stackql-resource: package_groups
       x-stackql-method: update_package_group_origin_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/package/versions/update_status:
     post:
       operationId: UpdatePackageVersionsStatus

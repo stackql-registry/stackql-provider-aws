@@ -322,7 +322,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_broker"><CopyableCode code="update_broker" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-broker-id"><code>broker-id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Adds a pending configuration change to a broker.</td>
@@ -633,7 +633,7 @@ broker_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_broker"
@@ -646,7 +646,7 @@ broker_id
 Adds a pending configuration change to a broker.
 
 ```sql
-UPDATE aws.mq.brokers
+REPLACE aws.mq.brokers
 SET 
 AuthenticationStrategy = '{{ AuthenticationStrategy }}',
 AutoMinorVersionUpgrade = {{ AutoMinorVersionUpgrade }},

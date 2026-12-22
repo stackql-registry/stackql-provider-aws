@@ -187,7 +187,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_resource_definition"><CopyableCode code="update_resource_definition" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-resource_definition_id"><code>resource_definition_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a resource definition.</td>
@@ -393,7 +393,7 @@ name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_resource_definition"
@@ -406,7 +406,7 @@ name
 Updates a resource definition.
 
 ```sql
-UPDATE aws.greengrass.resource_definitions
+REPLACE aws.greengrass.resource_definitions
 SET 
 Name = '{{ Name }}'
 WHERE 

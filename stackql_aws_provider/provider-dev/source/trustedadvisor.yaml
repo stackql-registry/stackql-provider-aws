@@ -588,7 +588,7 @@ paths:
           description: Success
       x-stackql-resource: organization_recommendations
       x-stackql-method: update_organization_recommendation_lifecycle
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/recommendations/{recommendation_identifier}/lifecycle:
     put:
       operationId: UpdateRecommendationLifecycle
@@ -621,7 +621,7 @@ paths:
           description: Success
       x-stackql-resource: recommendations
       x-stackql-method: update_recommendation_lifecycle
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
 components:
   parameters:
     X-Amz-Content-Sha256:

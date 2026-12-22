@@ -88,7 +88,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#attach_principal_policy"><CopyableCode code="attach_principal_policy" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-policy_name"><code>policy_name</code></a>, <a href="#parameter-x-amzn-iot-principal"><code>x-amzn-iot-principal</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Attaches the specified policy to the specified principal (certificate or other credential). Note: This action is deprecated and works as expected for backward compatibility, but we won't add enhancements. Use AttachPolicy instead. Requires permission to access the AttachPrincipalPolicy action.</td>
@@ -177,7 +177,7 @@ AND isAscendingOrder = '{{ isAscendingOrder }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="attach_principal_policy"
@@ -190,7 +190,7 @@ AND isAscendingOrder = '{{ isAscendingOrder }}'
 Attaches the specified policy to the specified principal (certificate or other credential). Note: This action is deprecated and works as expected for backward compatibility, but we won't add enhancements. Use AttachPolicy instead. Requires permission to access the AttachPrincipalPolicy action.
 
 ```sql
-UPDATE aws.iot.principal_policies
+REPLACE aws.iot.principal_policies
 SET 
 -- No updatable properties
 WHERE 

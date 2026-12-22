@@ -151,18 +151,18 @@ The following methods are available for this resource:
     <td>Creates an Amazon Chime SDK Voice Connector group under the administrator's AWS account. You can associate Amazon Chime SDK Voice Connectors with the Voice Connector group by including VoiceConnectorItems in the request. You can include Voice Connectors from different AWS Regions in your group. This creates a fault tolerant mechanism for fallback in case of availability events.</td>
 </tr>
 <tr>
-    <td><a href="#update_voice_connector_group"><CopyableCode code="update_voice_connector_group" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-voice_connector_group_id"><code>voice_connector_group_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-Name"><code>Name</code></a>, <a href="#parameter-VoiceConnectorItems"><code>VoiceConnectorItems</code></a></td>
-    <td></td>
-    <td>Updates the settings for the specified Amazon Chime SDK Voice Connector group.</td>
-</tr>
-<tr>
     <td><a href="#associate_phone_numbers_with_voice_connector_group"><CopyableCode code="associate_phone_numbers_with_voice_connector_group" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-voice_connector_group_id"><code>voice_connector_group_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-E164PhoneNumbers"><code>E164PhoneNumbers</code></a></td>
     <td></td>
     <td>Associates phone numbers with the specified Amazon Chime SDK Voice Connector group.</td>
+</tr>
+<tr>
+    <td><a href="#update_voice_connector_group"><CopyableCode code="update_voice_connector_group" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-voice_connector_group_id"><code>voice_connector_group_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-Name"><code>Name</code></a>, <a href="#parameter-VoiceConnectorItems"><code>VoiceConnectorItems</code></a></td>
+    <td></td>
+    <td>Updates the settings for the specified Amazon Chime SDK Voice Connector group.</td>
 </tr>
 <tr>
     <td><a href="#delete_voice_connector_group"><CopyableCode code="delete_voice_connector_group" /></a></td>
@@ -319,31 +319,11 @@ voice_connector_group
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="update_voice_connector_group"
+    defaultValue="associate_phone_numbers_with_voice_connector_group"
     values={[
-        { label: 'update_voice_connector_group', value: 'update_voice_connector_group' },
         { label: 'associate_phone_numbers_with_voice_connector_group', value: 'associate_phone_numbers_with_voice_connector_group' }
     ]}
 >
-<TabItem value="update_voice_connector_group">
-
-Updates the settings for the specified Amazon Chime SDK Voice Connector group.
-
-```sql
-UPDATE aws.chime_sdk_voice.voice_connector_groups
-SET 
-Name = '{{ Name }}',
-VoiceConnectorItems = '{{ VoiceConnectorItems }}',
-CallDistributionType = '{{ CallDistributionType }}'
-WHERE 
-voice_connector_group_id = '{{ voice_connector_group_id }}' --required
-AND region = '{{ region }}' --required
-AND Name = '{{ Name }}' --required
-AND VoiceConnectorItems = '{{ VoiceConnectorItems }}' --required
-RETURNING
-voice_connector_group;
-```
-</TabItem>
 <TabItem value="associate_phone_numbers_with_voice_connector_group">
 
 Associates phone numbers with the specified Amazon Chime SDK Voice Connector group.
@@ -359,6 +339,36 @@ AND region = '{{ region }}' --required
 AND E164PhoneNumbers = '{{ E164PhoneNumbers }}' --required
 RETURNING
 phone_number_errors;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="update_voice_connector_group"
+    values={[
+        { label: 'update_voice_connector_group', value: 'update_voice_connector_group' }
+    ]}
+>
+<TabItem value="update_voice_connector_group">
+
+Updates the settings for the specified Amazon Chime SDK Voice Connector group.
+
+```sql
+REPLACE aws.chime_sdk_voice.voice_connector_groups
+SET 
+Name = '{{ Name }}',
+VoiceConnectorItems = '{{ VoiceConnectorItems }}',
+CallDistributionType = '{{ CallDistributionType }}'
+WHERE 
+voice_connector_group_id = '{{ voice_connector_group_id }}' --required
+AND region = '{{ region }}' --required
+AND Name = '{{ Name }}' --required
+AND VoiceConnectorItems = '{{ VoiceConnectorItems }}' --required
+RETURNING
+voice_connector_group;
 ```
 </TabItem>
 </Tabs>

@@ -172,7 +172,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_chat_response_configuration"><CopyableCode code="update_chat_response_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-application_id"><code>application_id</code></a>, <a href="#parameter-chat_response_configuration_id"><code>chat_response_configuration_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-responseConfigurations"><code>responseConfigurations</code></a></td>
     <td></td>
     <td>Updates an existing chat response configuration in an Amazon Q Business application. This operation allows administrators to modify configuration settings, display name, and response parameters to refine how the system generates responses.</td>
@@ -342,7 +342,7 @@ chat_response_configuration_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_chat_response_configuration"
@@ -355,7 +355,7 @@ chat_response_configuration_id
 Updates an existing chat response configuration in an Amazon Q Business application. This operation allows administrators to modify configuration settings, display name, and response parameters to refine how the system generates responses.
 
 ```sql
-UPDATE aws.qbusiness.chat_response_configurations
+REPLACE aws.qbusiness.chat_response_configurations
 SET 
 displayName = '{{ displayName }}',
 responseConfigurations = '{{ responseConfigurations }}',

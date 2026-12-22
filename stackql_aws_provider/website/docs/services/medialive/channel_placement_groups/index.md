@@ -177,7 +177,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_channel_placement_group"><CopyableCode code="update_channel_placement_group" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-channel_placement_group_id"><code>channel_placement_group_id</code></a>, <a href="#parameter-cluster_id"><code>cluster_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Change the settings for a ChannelPlacementGroup.</td>
@@ -360,7 +360,7 @@ state
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_channel_placement_group"
@@ -373,7 +373,7 @@ state
 Change the settings for a ChannelPlacementGroup.
 
 ```sql
-UPDATE aws.medialive.channel_placement_groups
+REPLACE aws.medialive.channel_placement_groups
 SET 
 Name = '{{ Name }}',
 Nodes = '{{ Nodes }}'

@@ -167,7 +167,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_app_instance_user_endpoint"><CopyableCode code="update_app_instance_user_endpoint" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-app_instance_user_arn"><code>app_instance_user_arn</code></a>, <a href="#parameter-endpoint_id"><code>endpoint_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the details of an AppInstanceUserEndpoint. You can update the name and AllowMessage values.</td>
@@ -348,7 +348,7 @@ endpoint_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_app_instance_user_endpoint"
@@ -361,7 +361,7 @@ endpoint_id
 Updates the details of an AppInstanceUserEndpoint. You can update the name and AllowMessage values.
 
 ```sql
-UPDATE aws.chime_sdk_identity.app_instance_user_endpoints
+REPLACE aws.chime_sdk_identity.app_instance_user_endpoints
 SET 
 Name = '{{ Name }}',
 AllowMessages = '{{ AllowMessages }}'

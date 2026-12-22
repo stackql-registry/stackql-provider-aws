@@ -81,7 +81,7 @@ paths:
                 $ref: '#/components/schemas/AssociateManagedNotificationAccountContactResponse'
       x-stackql-resource: managed_notification_configurations
       x-stackql-method: associate_managed_notification_account_contact
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /channels/associate-managed-notification/{channel_arn}:
     put:
       operationId: AssociateManagedNotificationAdditionalChannel
@@ -115,7 +115,7 @@ paths:
                 $ref: '#/components/schemas/AssociateManagedNotificationAdditionalChannelResponse'
       x-stackql-resource: channels
       x-stackql-method: associate_managed_notification_additional_channel
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /organizational-units/associate/{organizational_unit_id}:
     post:
       operationId: AssociateOrganizationalUnit
@@ -387,7 +387,7 @@ paths:
                 $ref: '#/components/schemas/UpdateEventRuleResponse'
       x-stackql-resource: event_rules
       x-stackql-method: update_event_rule
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /notification-configurations/{arn}:
     delete:
       operationId: DeleteNotificationConfiguration
@@ -461,7 +461,7 @@ paths:
                 $ref: '#/components/schemas/UpdateNotificationConfigurationResponse'
       x-stackql-resource: notification_configurations
       x-stackql-method: update_notification_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /notification-hubs/{notification_hub_region}:
     delete:
       operationId: DeregisterNotificationHub
@@ -593,7 +593,7 @@ paths:
                 $ref: '#/components/schemas/DisassociateManagedNotificationAccountContactResponse'
       x-stackql-resource: managed_notification_configurations
       x-stackql-method: disassociate_managed_notification_account_contact
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /channels/disassociate-managed-notification/{channel_arn}:
     put:
       operationId: DisassociateManagedNotificationAdditionalChannel
@@ -626,7 +626,7 @@ paths:
                 $ref: '#/components/schemas/DisassociateManagedNotificationAdditionalChannelResponse'
       x-stackql-resource: channels
       x-stackql-method: disassociate_managed_notification_additional_channel
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /organizational-units/disassociate/{organizational_unit_id}:
     post:
       operationId: DisassociateOrganizationalUnit

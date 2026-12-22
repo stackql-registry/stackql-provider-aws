@@ -187,7 +187,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_connector_definition"><CopyableCode code="update_connector_definition" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-connector_definition_id"><code>connector_definition_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a connector definition.</td>
@@ -366,7 +366,7 @@ name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_connector_definition"
@@ -379,7 +379,7 @@ name
 Updates a connector definition.
 
 ```sql
-UPDATE aws.greengrass.connector_definitions
+REPLACE aws.greengrass.connector_definitions
 SET 
 Name = '{{ Name }}'
 WHERE 

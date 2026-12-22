@@ -142,7 +142,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_multiplex_program"><CopyableCode code="update_multiplex_program" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-multiplex_id"><code>multiplex_id</code></a>, <a href="#parameter-program_name"><code>program_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Update a program in a multiplex.</td>
@@ -316,7 +316,7 @@ multiplex_program
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_multiplex_program"
@@ -329,7 +329,7 @@ multiplex_program
 Update a program in a multiplex.
 
 ```sql
-UPDATE aws.medialive.multiplex_programs
+REPLACE aws.medialive.multiplex_programs
 SET 
 MultiplexProgramSettings = '{{ MultiplexProgramSettings }}'
 WHERE 

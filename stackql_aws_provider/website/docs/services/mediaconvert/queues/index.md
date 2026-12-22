@@ -247,7 +247,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_queue"><CopyableCode code="update_queue" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Modify one of your existing queues.</td>
@@ -456,7 +456,7 @@ queue
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_queue"
@@ -469,7 +469,7 @@ queue
 Modify one of your existing queues.
 
 ```sql
-UPDATE aws.mediaconvert.queues
+REPLACE aws.mediaconvert.queues
 SET 
 ConcurrentJobs = {{ ConcurrentJobs }},
 Description = '{{ Description }}',

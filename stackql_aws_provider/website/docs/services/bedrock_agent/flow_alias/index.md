@@ -130,7 +130,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_flow_alias"><CopyableCode code="update_flow_alias" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-flow_identifier"><code>flow_identifier</code></a>, <a href="#parameter-alias_identifier"><code>alias_identifier</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-routingConfiguration"><code>routingConfiguration</code></a></td>
     <td></td>
     <td>Modifies the alias of a flow. Include both fields that you want to keep and ones that you want to change. For more information, see Deploy a flow in Amazon Bedrock in the Amazon Bedrock User Guide.</td>
@@ -289,7 +289,7 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_flow_alias"
@@ -302,7 +302,7 @@ updated_at
 Modifies the alias of a flow. Include both fields that you want to keep and ones that you want to change. For more information, see Deploy a flow in Amazon Bedrock in the Amazon Bedrock User Guide.
 
 ```sql
-UPDATE aws.bedrock_agent.flow_alias
+REPLACE aws.bedrock_agent.flow_alias
 SET 
 name = '{{ name }}',
 description = '{{ description }}',

@@ -521,7 +521,7 @@ paths:
                 $ref: '#/components/schemas/UpdateCaseResponse'
       x-stackql-resource: cases
       x-stackql-method: update_case
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /domains/{domain_id}/case-rules/{case_rule_id}:
     delete:
       operationId: DeleteCaseRule
@@ -589,7 +589,7 @@ paths:
                 $ref: '#/components/schemas/UpdateCaseRuleResponse'
       x-stackql-resource: case_rules
       x-stackql-method: update_case_rule
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /domains/{domain_id}:
     delete:
       operationId: DeleteDomain
@@ -709,7 +709,7 @@ paths:
                 $ref: '#/components/schemas/UpdateFieldResponse'
       x-stackql-resource: fields
       x-stackql-method: update_field
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /domains/{domain_id}/layouts/{layout_id}:
     delete:
       operationId: DeleteLayout
@@ -803,7 +803,7 @@ paths:
                 $ref: '#/components/schemas/UpdateLayoutResponse'
       x-stackql-resource: layouts
       x-stackql-method: update_layout
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /domains/{domain_id}/cases/{case_id}/related-items/{related_item_id}:
     delete:
       operationId: DeleteRelatedItem
@@ -889,7 +889,7 @@ paths:
                 $ref: '#/components/schemas/UpdateRelatedItemResponse'
       x-stackql-resource: related_items
       x-stackql-method: update_related_item
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /domains/{domain_id}/templates/{template_id}:
     delete:
       operationId: DeleteTemplate
@@ -995,7 +995,7 @@ paths:
                 $ref: '#/components/schemas/UpdateTemplateResponse'
       x-stackql-resource: templates
       x-stackql-method: update_template
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /domains/{domain_id}/cases/{case_id}/audit-history:
     post:
       operationId: GetCaseAuditEvents

@@ -177,7 +177,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_segment"><CopyableCode code="update_segment" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-application-id"><code>application-id</code></a>, <a href="#parameter-segment-id"><code>segment-id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-WriteSegmentRequest"><code>WriteSegmentRequest</code></a></td>
     <td></td>
     <td>Creates a new segment for an application or updates the configuration, dimension, and other settings for an existing segment that's associated with an application.</td>
@@ -387,7 +387,7 @@ segment_response
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_segment"
@@ -400,7 +400,7 @@ segment_response
 Creates a new segment for an application or updates the configuration, dimension, and other settings for an existing segment that's associated with an application.
 
 ```sql
-UPDATE aws.pinpoint.segments
+REPLACE aws.pinpoint.segments
 SET 
 WriteSegmentRequest = '{{ WriteSegmentRequest }}'
 WHERE 

@@ -147,7 +147,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_certificate_provider"><CopyableCode code="update_certificate_provider" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-certificate_provider_name"><code>certificate_provider_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a certificate provider. Requires permission to access the UpdateCertificateProvider action.</td>
@@ -306,7 +306,7 @@ certificate_provider_name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_certificate_provider"
@@ -319,7 +319,7 @@ certificate_provider_name
 Updates a certificate provider. Requires permission to access the UpdateCertificateProvider action.
 
 ```sql
-UPDATE aws.iot.certificate_providers
+REPLACE aws.iot.certificate_providers
 SET 
 lambdaFunctionArn = '{{ lambdaFunctionArn }}',
 accountDefaultForOperations = '{{ accountDefaultForOperations }}'

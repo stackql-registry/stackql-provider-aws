@@ -274,7 +274,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_flow"><CopyableCode code="update_flow" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-flow_id"><code>flow_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing flow. Supply only the fields you want to change. Updates both DRAFT and PUBLISHED versions. When FlowDefinition is provided, all existing steps are replaced with the new definition.</td>
@@ -485,7 +485,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_flow"
@@ -498,7 +498,7 @@ status
 Updates an existing flow. Supply only the fields you want to change. Updates both DRAFT and PUBLISHED versions. When FlowDefinition is provided, all existing steps are replaced with the new definition.
 
 ```sql
-UPDATE aws.quicksight.flows
+REPLACE aws.quicksight.flows
 SET 
 Name = '{{ Name }}',
 Description = '{{ Description }}',

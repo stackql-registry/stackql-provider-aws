@@ -187,7 +187,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_preset"><CopyableCode code="update_preset" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Modify one of your existing presets.</td>
@@ -1145,7 +1145,7 @@ preset
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_preset"
@@ -1158,7 +1158,7 @@ preset
 Modify one of your existing presets.
 
 ```sql
-UPDATE aws.mediaconvert.presets
+REPLACE aws.mediaconvert.presets
 SET 
 Category = '{{ Category }}',
 Description = '{{ Description }}',

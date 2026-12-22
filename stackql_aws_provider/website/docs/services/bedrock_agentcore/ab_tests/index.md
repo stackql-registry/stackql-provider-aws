@@ -247,7 +247,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_ab_test"><CopyableCode code="update_ab_test" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-ab_test_id"><code>ab_test_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an A/B test's configuration, including variants, traffic allocation, evaluation settings, or execution status.</td>
@@ -464,7 +464,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_ab_test"
@@ -477,7 +477,7 @@ status
 Updates an A/B test's configuration, including variants, traffic allocation, evaluation settings, or execution status.
 
 ```sql
-UPDATE aws.bedrock_agentcore.ab_tests
+REPLACE aws.bedrock_agentcore.ab_tests
 SET 
 clientToken = '{{ clientToken }}',
 name = '{{ name }}',

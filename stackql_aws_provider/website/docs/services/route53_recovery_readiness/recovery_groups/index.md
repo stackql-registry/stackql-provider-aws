@@ -147,7 +147,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_recovery_group"><CopyableCode code="update_recovery_group" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-recovery_group_name"><code>recovery_group_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a recovery group.</td>
@@ -299,7 +299,7 @@ tags
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_recovery_group"
@@ -312,7 +312,7 @@ tags
 Updates a recovery group.
 
 ```sql
-UPDATE aws.route53_recovery_readiness.recovery_groups
+REPLACE aws.route53_recovery_readiness.recovery_groups
 SET 
 Cells = '{{ Cells }}'
 WHERE 

@@ -141,13 +141,6 @@ The following methods are available for this resource:
     <td>Creates a network settings resource that can be associated with a web portal. Once associated with a web portal, network settings define how streaming instances will connect with your specified VPC.</td>
 </tr>
 <tr>
-    <td><a href="#associate_network_settings"><CopyableCode code="associate_network_settings" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-portal_arn"><code>portal_arn</code></a>, <a href="#parameter-networkSettingsArn"><code>networkSettingsArn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td></td>
-    <td>Associates a network settings resource with a web portal.</td>
-</tr>
-<tr>
     <td><a href="#disassociate_network_settings"><CopyableCode code="disassociate_network_settings" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-portal_arn"><code>portal_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
@@ -160,6 +153,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-network_settings_arn"><code>network_settings_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates network settings.</td>
+</tr>
+<tr>
+    <td><a href="#associate_network_settings"><CopyableCode code="associate_network_settings" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-portal_arn"><code>portal_arn</code></a>, <a href="#parameter-networkSettingsArn"><code>networkSettingsArn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
+    <td></td>
+    <td>Associates a network settings resource with a web portal.</td>
 </tr>
 <tr>
     <td><a href="#delete_network_settings"><CopyableCode code="delete_network_settings" /></a></td>
@@ -326,30 +326,12 @@ network_settings_arn
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="associate_network_settings"
+    defaultValue="disassociate_network_settings"
     values={[
-        { label: 'associate_network_settings', value: 'associate_network_settings' },
         { label: 'disassociate_network_settings', value: 'disassociate_network_settings' },
         { label: 'update_network_settings', value: 'update_network_settings' }
     ]}
 >
-<TabItem value="associate_network_settings">
-
-Associates a network settings resource with a web portal.
-
-```sql
-UPDATE aws.workspaces_web.network_settings
-SET 
--- No updatable properties
-WHERE 
-portal_arn = '{{ portal_arn }}' --required
-AND networkSettingsArn = '{{ networkSettingsArn }}' --required
-AND region = '{{ region }}' --required
-RETURNING
-network_settings_arn,
-portal_arn;
-```
-</TabItem>
 <TabItem value="disassociate_network_settings">
 
 Disassociates network settings from a web portal.
@@ -379,6 +361,34 @@ network_settings_arn = '{{ network_settings_arn }}' --required
 AND region = '{{ region }}' --required
 RETURNING
 network_settings;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_network_settings"
+    values={[
+        { label: 'associate_network_settings', value: 'associate_network_settings' }
+    ]}
+>
+<TabItem value="associate_network_settings">
+
+Associates a network settings resource with a web portal.
+
+```sql
+REPLACE aws.workspaces_web.network_settings
+SET 
+-- No updatable properties
+WHERE 
+portal_arn = '{{ portal_arn }}' --required
+AND networkSettingsArn = '{{ networkSettingsArn }}' --required
+AND region = '{{ region }}' --required
+RETURNING
+network_settings_arn,
+portal_arn;
 ```
 </TabItem>
 </Tabs>

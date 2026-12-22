@@ -772,7 +772,7 @@ paths:
                 $ref: '#/components/schemas/PutNotificationSettingsResponse'
       x-stackql-resource: trust_anchors
       x-stackql-method: put_notification_settings
-      x-stackql-verb: REPLACE
+      x-stackql-verb: UPDATE
   /reset-notifications-settings:
     patch:
       operationId: ResetNotificationSettings

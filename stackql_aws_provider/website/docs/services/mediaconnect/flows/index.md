@@ -194,7 +194,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_flow"><CopyableCode code="update_flow" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-flow_arn"><code>flow_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing flow. Because UpdateFlowSources and UpdateFlow are separate operations, you can't change both the source type AND the flow size in a single request. If you have a MEDIUM flow and you want to change the flow source to NDI®: First, use the UpdateFlow operation to upgrade the flow size to LARGE. After that, you can then use the UpdateFlowSource operation to configure the NDI source. If you're switching from an NDI source to a transport stream (TS) source and want to downgrade the flow size: First, use the UpdateFlowSource operation to change the flow source type. After that, you can then use the UpdateFlow operation to downgrade the flow size to MEDIUM.</td>
@@ -673,8 +673,7 @@ flow
         { label: 'remove_flow_media_stream', value: 'remove_flow_media_stream' },
         { label: 'remove_flow_output', value: 'remove_flow_output' },
         { label: 'remove_flow_source', value: 'remove_flow_source' },
-        { label: 'remove_flow_vpc_interface', value: 'remove_flow_vpc_interface' },
-        { label: 'update_flow', value: 'update_flow' }
+        { label: 'remove_flow_vpc_interface', value: 'remove_flow_vpc_interface' }
     ]}
 >
 <TabItem value="add_flow_media_streams">
@@ -780,12 +779,23 @@ non_deleted_network_interface_ids,
 vpc_interface_name;
 ```
 </TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="update_flow"
+    values={[
+        { label: 'update_flow', value: 'update_flow' }
+    ]}
+>
 <TabItem value="update_flow">
 
 Updates an existing flow. Because UpdateFlowSources and UpdateFlow are separate operations, you can't change both the source type AND the flow size in a single request. If you have a MEDIUM flow and you want to change the flow source to NDI®: First, use the UpdateFlow operation to upgrade the flow size to LARGE. After that, you can then use the UpdateFlowSource operation to configure the NDI source. If you're switching from an NDI source to a transport stream (TS) source and want to downgrade the flow size: First, use the UpdateFlowSource operation to change the flow source type. After that, you can then use the UpdateFlow operation to downgrade the flow size to MEDIUM.
 
 ```sql
-UPDATE aws.mediaconnect.flows
+REPLACE aws.mediaconnect.flows
 SET 
 SourceFailoverConfig = '{{ SourceFailoverConfig }}',
 Maintenance = '{{ Maintenance }}',

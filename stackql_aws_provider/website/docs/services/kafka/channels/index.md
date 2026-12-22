@@ -182,7 +182,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_channel"><CopyableCode code="update_channel" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-channel_arn"><code>channel_arn</code></a>, <a href="#parameter-cluster_arn"><code>cluster_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the destination configuration of an existing channel. Exactly one of icebergDestinationUpdate or s3DestinationUpdate must be supplied.</td>
@@ -429,7 +429,7 @@ cluster_operation_arn
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_channel"
@@ -442,7 +442,7 @@ cluster_operation_arn
 Updates the destination configuration of an existing channel. Exactly one of icebergDestinationUpdate or s3DestinationUpdate must be supplied.
 
 ```sql
-UPDATE aws.kafka.channels
+REPLACE aws.kafka.channels
 SET 
 IcebergDestinationUpdate = '{{ IcebergDestinationUpdate }}',
 S3DestinationUpdate = '{{ S3DestinationUpdate }}'

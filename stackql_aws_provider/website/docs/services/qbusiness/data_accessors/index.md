@@ -197,7 +197,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_data_accessor"><CopyableCode code="update_data_accessor" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-application_id"><code>application_id</code></a>, <a href="#parameter-data_accessor_id"><code>data_accessor_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-actionConfigurations"><code>actionConfigurations</code></a></td>
     <td></td>
     <td>Updates an existing data accessor. This operation allows modifying the action configurations (the allowed actions and associated filters) and the display name of the data accessor. It does not allow changing the IAM role associated with the data accessor or other core properties of the data accessor.</td>
@@ -614,7 +614,7 @@ idc_application_arn
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_data_accessor"
@@ -627,7 +627,7 @@ idc_application_arn
 Updates an existing data accessor. This operation allows modifying the action configurations (the allowed actions and associated filters) and the display name of the data accessor. It does not allow changing the IAM role associated with the data accessor or other core properties of the data accessor.
 
 ```sql
-UPDATE aws.qbusiness.data_accessors
+REPLACE aws.qbusiness.data_accessors
 SET 
 actionConfigurations = '{{ actionConfigurations }}',
 authenticationDetail = '{{ authenticationDetail }}',

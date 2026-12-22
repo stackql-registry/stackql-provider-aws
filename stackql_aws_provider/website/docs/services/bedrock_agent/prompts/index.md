@@ -199,7 +199,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_prompt"><CopyableCode code="update_prompt" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-prompt_identifier"><code>prompt_identifier</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td></td>
     <td>Modifies a prompt in your prompt library. Include both fields that you want to keep and fields that you want to replace. For more information, see Prompt management in Amazon Bedrock and Edit prompts in your prompt library in the Amazon Bedrock User Guide.</td>
@@ -478,7 +478,7 @@ version
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_prompt"
@@ -491,7 +491,7 @@ version
 Modifies a prompt in your prompt library. Include both fields that you want to keep and fields that you want to replace. For more information, see Prompt management in Amazon Bedrock and Edit prompts in your prompt library in the Amazon Bedrock User Guide.
 
 ```sql
-UPDATE aws.bedrock_agent.prompts
+REPLACE aws.bedrock_agent.prompts
 SET 
 name = '{{ name }}',
 description = '{{ description }}',

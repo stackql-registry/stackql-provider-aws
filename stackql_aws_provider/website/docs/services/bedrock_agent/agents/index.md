@@ -257,7 +257,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_agent"><CopyableCode code="update_agent" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-agentName"><code>agentName</code></a>, <a href="#parameter-foundationModel"><code>foundationModel</code></a>, <a href="#parameter-agentResourceRoleArn"><code>agentResourceRoleArn</code></a></td>
     <td></td>
     <td>Updates the configuration of an agent.</td>
@@ -508,7 +508,7 @@ agent
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_agent"
@@ -521,7 +521,7 @@ agent
 Updates the configuration of an agent.
 
 ```sql
-UPDATE aws.bedrock_agent.agents
+REPLACE aws.bedrock_agent.agents
 SET 
 agentName = '{{ agentName }}',
 instruction = '{{ instruction }}',

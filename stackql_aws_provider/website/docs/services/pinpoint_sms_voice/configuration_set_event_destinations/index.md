@@ -90,7 +90,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_configuration_set_event_destination"><CopyableCode code="update_configuration_set_event_destination" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-configuration_set_name"><code>configuration_set_name</code></a>, <a href="#parameter-event_destination_name"><code>event_destination_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Update an event destination in a configuration set. An event destination is a location that you publish information about your voice calls to. For example, you can log an event to an Amazon CloudWatch destination when a call fails.</td>
@@ -222,7 +222,7 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_configuration_set_event_destination"
@@ -235,7 +235,7 @@ SELECT
 Update an event destination in a configuration set. An event destination is a location that you publish information about your voice calls to. For example, you can log an event to an Amazon CloudWatch destination when a call fails.
 
 ```sql
-UPDATE aws.pinpoint_sms_voice.configuration_set_event_destinations
+REPLACE aws.pinpoint_sms_voice.configuration_set_event_destinations
 SET 
 EventDestination = '{{ EventDestination }}'
 WHERE 

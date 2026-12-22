@@ -93,7 +93,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_q_personalization_configuration"><CopyableCode code="update_q_personalization_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-PersonalizationMode"><code>PersonalizationMode</code></a></td>
     <td></td>
     <td>Updates a personalization configuration.</td>
@@ -153,7 +153,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_q_personalization_configuration"
@@ -166,7 +166,7 @@ AND region = '{{ region }}' -- required
 Updates a personalization configuration.
 
 ```sql
-UPDATE aws.quicksight.q_personalization_configurations
+REPLACE aws.quicksight.q_personalization_configurations
 SET 
 PersonalizationMode = '{{ PersonalizationMode }}'
 WHERE 

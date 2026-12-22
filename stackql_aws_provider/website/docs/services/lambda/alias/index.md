@@ -115,7 +115,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_alias"><CopyableCode code="update_alias" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-function_name"><code>function_name</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the configuration of a Lambda function alias.</td>
@@ -258,7 +258,7 @@ routing_config
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_alias"
@@ -271,7 +271,7 @@ routing_config
 Updates the configuration of a Lambda function alias.
 
 ```sql
-UPDATE aws.lambda.alias
+REPLACE aws.lambda.alias
 SET 
 FunctionVersion = '{{ FunctionVersion }}',
 Description = '{{ Description }}',

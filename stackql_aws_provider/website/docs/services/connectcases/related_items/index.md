@@ -115,7 +115,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_related_item"><CopyableCode code="update_related_item" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain_id"><code>domain_id</code></a>, <a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-related_item_id"><code>related_item_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-content"><code>content</code></a></td>
     <td></td>
     <td>Updates the content of a related item associated with a case. The following related item types are supported: Comment - Update the text content of an existing comment Custom - Update the fields of a custom related item. You can add, modify, and remove fields from a custom related item. There's a quota for the number of fields allowed in a Custom type related item. See Amazon Connect Cases quotas. Important things to know When updating a Custom related item, all existing and new fields, and their associated values should be included in the request. Fields not included as part of this request will be removed. If you provide a value for performedBy.userArn you must also have DescribeUser permission on the ARN of the user that you provide. System case fields cannot be used in a custom related item. Endpoints: See Amazon Connect endpoints and quotas.</td>
@@ -294,7 +294,7 @@ related_item_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_related_item"
@@ -307,7 +307,7 @@ related_item_id
 Updates the content of a related item associated with a case. The following related item types are supported: Comment - Update the text content of an existing comment Custom - Update the fields of a custom related item. You can add, modify, and remove fields from a custom related item. There's a quota for the number of fields allowed in a Custom type related item. See Amazon Connect Cases quotas. Important things to know When updating a Custom related item, all existing and new fields, and their associated values should be included in the request. Fields not included as part of this request will be removed. If you provide a value for performedBy.userArn you must also have DescribeUser permission on the ARN of the user that you provide. System case fields cannot be used in a custom related item. Endpoints: See Amazon Connect endpoints and quotas.
 
 ```sql
-UPDATE aws.connectcases.related_items
+REPLACE aws.connectcases.related_items
 SET 
 content = '{{ content }}',
 performedBy = '{{ performedBy }}'

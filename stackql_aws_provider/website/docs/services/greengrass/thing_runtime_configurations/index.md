@@ -83,7 +83,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_thing_runtime_configuration"><CopyableCode code="update_thing_runtime_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-thing_name"><code>thing_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the runtime configuration of a thing.</td>
@@ -141,7 +141,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_thing_runtime_configuration"
@@ -154,7 +154,7 @@ AND region = '{{ region }}' -- required
 Updates the runtime configuration of a thing.
 
 ```sql
-UPDATE aws.greengrass.thing_runtime_configurations
+REPLACE aws.greengrass.thing_runtime_configurations
 SET 
 TelemetryConfiguration = '{{ TelemetryConfiguration }}'
 WHERE 

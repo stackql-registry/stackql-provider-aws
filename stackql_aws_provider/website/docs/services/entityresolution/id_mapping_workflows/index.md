@@ -182,7 +182,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_id_mapping_workflow"><CopyableCode code="update_id_mapping_workflow" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-workflow_name"><code>workflow_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-inputSourceConfig"><code>inputSourceConfig</code></a>, <a href="#parameter-idMappingTechniques"><code>idMappingTechniques</code></a></td>
     <td></td>
     <td>Updates an existing IdMappingWorkflow. This method is identical to CreateIdMappingWorkflow, except it uses an HTTP PUT request instead of a POST request, and the IdMappingWorkflow must already exist for the method to succeed. Incremental processing is not supported for ID mapping workflows.</td>
@@ -385,7 +385,7 @@ workflow_name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_id_mapping_workflow"
@@ -398,7 +398,7 @@ workflow_name
 Updates an existing IdMappingWorkflow. This method is identical to CreateIdMappingWorkflow, except it uses an HTTP PUT request instead of a POST request, and the IdMappingWorkflow must already exist for the method to succeed. Incremental processing is not supported for ID mapping workflows.
 
 ```sql
-UPDATE aws.entityresolution.id_mapping_workflows
+REPLACE aws.entityresolution.id_mapping_workflows
 SET 
 description = '{{ description }}',
 inputSourceConfig = '{{ inputSourceConfig }}',

@@ -340,7 +340,7 @@ paths:
                 $ref: '#/components/schemas/UpdateConnectorResponse'
       x-stackql-resource: connectors
       x-stackql-method: update_connector
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/custom-plugins/{custom_plugin_arn}:
     delete:
       operationId: DeleteCustomPlugin

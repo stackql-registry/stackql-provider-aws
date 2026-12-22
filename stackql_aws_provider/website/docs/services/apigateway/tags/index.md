@@ -82,18 +82,18 @@ The following methods are available for this resource:
     <td>Gets the Tags collection for a given resource.</td>
 </tr>
 <tr>
-    <td><a href="#tag_resource"><CopyableCode code="tag_resource" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-resource_arn"><code>resource_arn</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-tags"><code>tags</code></a></td>
-    <td></td>
-    <td>Adds or updates a tag on a given resource.</td>
-</tr>
-<tr>
     <td><a href="#untag_resource"><CopyableCode code="untag_resource" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-resource_arn"><code>resource_arn</code></a>, <a href="#parameter-tagKeys"><code>tagKeys</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Removes a tag from a given resource.</td>
+</tr>
+<tr>
+    <td><a href="#tag_resource"><CopyableCode code="tag_resource" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-resource_arn"><code>resource_arn</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-tags"><code>tags</code></a></td>
+    <td></td>
+    <td>Adds or updates a tag on a given resource.</td>
 </tr>
 </tbody>
 </table>
@@ -168,26 +168,11 @@ AND limit = '{{ limit }}'
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="tag_resource"
+    defaultValue="untag_resource"
     values={[
-        { label: 'tag_resource', value: 'tag_resource' },
         { label: 'untag_resource', value: 'untag_resource' }
     ]}
 >
-<TabItem value="tag_resource">
-
-Adds or updates a tag on a given resource.
-
-```sql
-UPDATE aws.apigateway.tags
-SET 
-tags = '{{ tags }}'
-WHERE 
-resource_arn = '{{ resource_arn }}' --required
-AND region = '{{ region }}' --required
-AND tags = '{{ tags }}' --required;
-```
-</TabItem>
 <TabItem value="untag_resource">
 
 Removes a tag from a given resource.
@@ -200,6 +185,31 @@ WHERE
 resource_arn = '{{ resource_arn }}' --required
 AND tagKeys = '{{ tagKeys }}' --required
 AND region = '{{ region }}' --required;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="tag_resource"
+    values={[
+        { label: 'tag_resource', value: 'tag_resource' }
+    ]}
+>
+<TabItem value="tag_resource">
+
+Adds or updates a tag on a given resource.
+
+```sql
+REPLACE aws.apigateway.tags
+SET 
+tags = '{{ tags }}'
+WHERE 
+resource_arn = '{{ resource_arn }}' --required
+AND region = '{{ region }}' --required
+AND tags = '{{ tags }}' --required;
 ```
 </TabItem>
 </Tabs>

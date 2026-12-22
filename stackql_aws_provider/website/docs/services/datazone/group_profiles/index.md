@@ -167,7 +167,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_group_profile"><CopyableCode code="update_group_profile" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain_identifier"><code>domain_identifier</code></a>, <a href="#parameter-group_identifier"><code>group_identifier</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-status"><code>status</code></a></td>
     <td></td>
     <td>Updates the specified group profile in Amazon DataZone.</td>
@@ -315,7 +315,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_group_profile"
@@ -328,7 +328,7 @@ status
 Updates the specified group profile in Amazon DataZone.
 
 ```sql
-UPDATE aws.datazone.group_profiles
+REPLACE aws.datazone.group_profiles
 SET 
 status = '{{ status }}'
 WHERE 

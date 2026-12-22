@@ -162,7 +162,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_report_plan"><CopyableCode code="update_report_plan" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-report_plan_name"><code>report_plan_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the specified report plan.</td>
@@ -350,7 +350,7 @@ report_plan_name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_report_plan"
@@ -363,7 +363,7 @@ report_plan_name
 Updates the specified report plan.
 
 ```sql
-UPDATE aws.backup.report_plans
+REPLACE aws.backup.report_plans
 SET 
 ReportPlanDescription = '{{ ReportPlanDescription }}',
 ReportDeliveryChannel = '{{ ReportDeliveryChannel }}',

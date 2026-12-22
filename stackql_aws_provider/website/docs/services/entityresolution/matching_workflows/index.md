@@ -187,7 +187,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_matching_workflow"><CopyableCode code="update_matching_workflow" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-workflow_name"><code>workflow_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-inputSourceConfig"><code>inputSourceConfig</code></a>, <a href="#parameter-outputSourceConfig"><code>outputSourceConfig</code></a>, <a href="#parameter-resolutionTechniques"><code>resolutionTechniques</code></a>, <a href="#parameter-roleArn"><code>roleArn</code></a></td>
     <td></td>
     <td>Updates an existing matching workflow. The workflow must already exist for this operation to succeed. For workflows where resolutionType is PROVIDER, incremental processing is not supported.</td>
@@ -402,7 +402,7 @@ workflow_name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_matching_workflow"
@@ -415,7 +415,7 @@ workflow_name
 Updates an existing matching workflow. The workflow must already exist for this operation to succeed. For workflows where resolutionType is PROVIDER, incremental processing is not supported.
 
 ```sql
-UPDATE aws.entityresolution.matching_workflows
+REPLACE aws.entityresolution.matching_workflows
 SET 
 description = '{{ description }}',
 inputSourceConfig = '{{ inputSourceConfig }}',

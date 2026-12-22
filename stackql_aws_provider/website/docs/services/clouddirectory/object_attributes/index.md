@@ -115,7 +115,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_object_attributes"><CopyableCode code="update_object_attributes" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-x-amz-data-partition"><code>x-amz-data-partition</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ObjectReference"><code>ObjectReference</code></a>, <a href="#parameter-AttributeUpdates"><code>AttributeUpdates</code></a></td>
     <td></td>
     <td>Updates a given object's attributes.</td>
@@ -195,7 +195,7 @@ AND `x-amz-consistency-level` = '{{ x-amz-consistency-level }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_object_attributes"
@@ -208,7 +208,7 @@ AND `x-amz-consistency-level` = '{{ x-amz-consistency-level }}'
 Updates a given object's attributes.
 
 ```sql
-UPDATE aws.clouddirectory.object_attributes
+REPLACE aws.clouddirectory.object_attributes
 SET 
 ObjectReference = '{{ ObjectReference }}',
 AttributeUpdates = '{{ AttributeUpdates }}'

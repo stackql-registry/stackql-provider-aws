@@ -182,7 +182,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_link_routing_rule"><CopyableCode code="update_link_routing_rule" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-gateway_id"><code>gateway_id</code></a>, <a href="#parameter-link_id"><code>link_id</code></a>, <a href="#parameter-rule_id"><code>rule_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-priority"><code>priority</code></a>, <a href="#parameter-conditions"><code>conditions</code></a></td>
     <td></td>
     <td>Updates a routing rule for a link.</td>
@@ -377,7 +377,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_link_routing_rule"
@@ -390,7 +390,7 @@ status
 Updates a routing rule for a link.
 
 ```sql
-UPDATE aws.rtbfabric.link_routing_rules
+REPLACE aws.rtbfabric.link_routing_rules
 SET 
 priority = {{ priority }},
 conditions = '{{ conditions }}'

@@ -216,7 +216,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_certificate"><CopyableCode code="update_certificate" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-certificate_id"><code>certificate_id</code></a>, <a href="#parameter-newStatus"><code>newStatus</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the status of the specified certificate. This operation is idempotent. Requires permission to access the UpdateCertificate action. Certificates must be in the ACTIVE state to authenticate devices that use a certificate to connect to IoT. Within a few minutes of updating a certificate from the ACTIVE state to any other state, IoT disconnects all devices that used that certificate to connect. Devices cannot use a certificate that is not in the ACTIVE state to reconnect.</td>
@@ -491,7 +491,7 @@ key_pair
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_certificate"
@@ -504,7 +504,7 @@ key_pair
 Updates the status of the specified certificate. This operation is idempotent. Requires permission to access the UpdateCertificate action. Certificates must be in the ACTIVE state to authenticate devices that use a certificate to connect to IoT. Within a few minutes of updating a certificate from the ACTIVE state to any other state, IoT disconnects all devices that used that certificate to connect. Devices cannot use a certificate that is not in the ACTIVE state to reconnect.
 
 ```sql
-UPDATE aws.iot.certificates
+REPLACE aws.iot.certificates
 SET 
 -- No updatable properties
 WHERE 

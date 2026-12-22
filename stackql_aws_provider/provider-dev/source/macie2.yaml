@@ -627,7 +627,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAllowListResponse'
       x-stackql-resource: allow_lists
       x-stackql-method: update_allow_list
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /custom-data-identifiers/{id}:
     delete:
       operationId: DeleteCustomDataIdentifier
@@ -1213,7 +1213,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAutomatedDiscoveryConfigurationResponse'
       x-stackql-resource: automated_discovery_configurations
       x-stackql-method: update_automated_discovery_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /datasources/s3/statistics:
     post:
       operationId: GetBucketStatistics
@@ -1556,7 +1556,7 @@ paths:
                 $ref: '#/components/schemas/UpdateRevealConfigurationResponse'
       x-stackql-resource: reveal_configurations
       x-stackql-method: update_reveal_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /findings/{finding_id}/reveal:
     get:
       operationId: GetSensitiveDataOccurrences
@@ -1652,7 +1652,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSensitivityInspectionTemplateResponse'
       x-stackql-resource: sensitivity_inspection_templates
       x-stackql-method: update_sensitivity_inspection_template
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /usage/statistics:
     post:
       operationId: GetUsageStatistics

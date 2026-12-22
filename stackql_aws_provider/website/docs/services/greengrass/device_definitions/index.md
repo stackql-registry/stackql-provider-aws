@@ -187,7 +187,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_device_definition"><CopyableCode code="update_device_definition" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-device_definition_id"><code>device_definition_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a device definition.</td>
@@ -367,7 +367,7 @@ name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_device_definition"
@@ -380,7 +380,7 @@ name
 Updates a device definition.
 
 ```sql
-UPDATE aws.greengrass.device_definitions
+REPLACE aws.greengrass.device_definitions
 SET 
 Name = '{{ Name }}'
 WHERE 

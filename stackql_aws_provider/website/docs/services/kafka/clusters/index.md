@@ -317,28 +317,28 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_broker_count"><CopyableCode code="update_broker_count" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-cluster_arn"><code>cluster_arn</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-CurrentVersion"><code>CurrentVersion</code></a>, <a href="#parameter-TargetNumberOfBrokerNodes"><code>TargetNumberOfBrokerNodes</code></a></td>
     <td></td>
     <td>Updates the number of broker nodes in the cluster.</td>
 </tr>
 <tr>
     <td><a href="#update_broker_storage"><CopyableCode code="update_broker_storage" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-cluster_arn"><code>cluster_arn</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-CurrentVersion"><code>CurrentVersion</code></a>, <a href="#parameter-TargetBrokerEBSVolumeInfo"><code>TargetBrokerEBSVolumeInfo</code></a></td>
     <td></td>
     <td>Updates the EBS storage associated with MSK brokers.</td>
 </tr>
 <tr>
     <td><a href="#update_broker_type"><CopyableCode code="update_broker_type" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-cluster_arn"><code>cluster_arn</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-CurrentVersion"><code>CurrentVersion</code></a>, <a href="#parameter-TargetInstanceType"><code>TargetInstanceType</code></a></td>
     <td></td>
     <td>Updates EC2 instance type.</td>
 </tr>
 <tr>
     <td><a href="#update_connectivity"><CopyableCode code="update_connectivity" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-cluster_arn"><code>cluster_arn</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-CurrentVersion"><code>CurrentVersion</code></a></td>
     <td></td>
     <td>Updates the cluster's connectivity configuration.</td>
@@ -709,7 +709,7 @@ state
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_broker_count"
@@ -725,7 +725,7 @@ state
 Updates the number of broker nodes in the cluster.
 
 ```sql
-UPDATE aws.kafka.clusters
+REPLACE aws.kafka.clusters
 SET 
 CurrentVersion = '{{ CurrentVersion }}',
 TargetNumberOfBrokerNodes = {{ TargetNumberOfBrokerNodes }}
@@ -744,7 +744,7 @@ cluster_operation_arn;
 Updates the EBS storage associated with MSK brokers.
 
 ```sql
-UPDATE aws.kafka.clusters
+REPLACE aws.kafka.clusters
 SET 
 CurrentVersion = '{{ CurrentVersion }}',
 TargetBrokerEBSVolumeInfo = '{{ TargetBrokerEBSVolumeInfo }}'
@@ -763,7 +763,7 @@ cluster_operation_arn;
 Updates EC2 instance type.
 
 ```sql
-UPDATE aws.kafka.clusters
+REPLACE aws.kafka.clusters
 SET 
 CurrentVersion = '{{ CurrentVersion }}',
 TargetInstanceType = '{{ TargetInstanceType }}'
@@ -782,7 +782,7 @@ cluster_operation_arn;
 Updates the cluster's connectivity configuration.
 
 ```sql
-UPDATE aws.kafka.clusters
+REPLACE aws.kafka.clusters
 SET 
 ConnectivityInfo = '{{ ConnectivityInfo }}',
 CurrentVersion = '{{ CurrentVersion }}',

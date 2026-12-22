@@ -251,7 +251,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_application"><CopyableCode code="update_application" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-application_id"><code>application_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing Amazon Q Business application. Amazon Q Business applications may securely transmit data for processing across Amazon Web Services Regions within your geography. For more information, see Cross region inference in Amazon Q Business. An Amazon Q Apps service-linked role will be created if it's absent in the Amazon Web Services account when QAppsConfiguration is enabled in the request. For more information, see Using service-linked roles for Q Apps.</td>
@@ -570,8 +570,7 @@ application_id
     defaultValue="associate_permission"
     values={[
         { label: 'associate_permission', value: 'associate_permission' },
-        { label: 'disassociate_permission', value: 'disassociate_permission' },
-        { label: 'update_application', value: 'update_application' }
+        { label: 'disassociate_permission', value: 'disassociate_permission' }
     ]}
 >
 <TabItem value="associate_permission">
@@ -609,12 +608,23 @@ AND statement_id = '{{ statement_id }}' --required
 AND region = '{{ region }}' --required;
 ```
 </TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="update_application"
+    values={[
+        { label: 'update_application', value: 'update_application' }
+    ]}
+>
 <TabItem value="update_application">
 
 Updates an existing Amazon Q Business application. Amazon Q Business applications may securely transmit data for processing across Amazon Web Services Regions within your geography. For more information, see Cross region inference in Amazon Q Business. An Amazon Q Apps service-linked role will be created if it's absent in the Amazon Web Services account when QAppsConfiguration is enabled in the request. For more information, see Using service-linked roles for Q Apps.
 
 ```sql
-UPDATE aws.qbusiness.applications
+REPLACE aws.qbusiness.applications
 SET 
 identityCenterInstanceArn = '{{ identityCenterInstanceArn }}',
 displayName = '{{ displayName }}',

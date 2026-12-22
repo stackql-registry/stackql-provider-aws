@@ -172,7 +172,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_discoverer"><CopyableCode code="update_discoverer" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-discoverer_id"><code>discoverer_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the discoverer</td>
@@ -361,7 +361,7 @@ tags
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_discoverer"
@@ -374,7 +374,7 @@ tags
 Updates the discoverer
 
 ```sql
-UPDATE aws.schemas.discoverers
+REPLACE aws.schemas.discoverers
 SET 
 Description = '{{ Description }}',
 CrossAccount = {{ CrossAccount }}

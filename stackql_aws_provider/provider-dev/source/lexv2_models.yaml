@@ -312,7 +312,7 @@ paths:
                 $ref: '#/components/schemas/UpdateBotLocaleResponse'
       x-stackql-resource: bot_locales
       x-stackql-method: update_bot_locale
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /bots/:
     put:
       operationId: CreateBot
@@ -1008,7 +1008,7 @@ paths:
                 $ref: '#/components/schemas/UpdateResourcePolicyResponse'
       x-stackql-resource: resource_policies
       x-stackql-method: update_resource_policy
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /policy/{resource_arn}/statements/:
     post:
       operationId: CreateResourcePolicyStatement
@@ -1438,7 +1438,7 @@ paths:
                 $ref: '#/components/schemas/UpdateBotResponse'
       x-stackql-resource: bots
       x-stackql-method: update_bot
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /bots/{bot_id}/botaliases/{bot_alias_id}/:
     delete:
       operationId: DeleteBotAlias
@@ -1546,7 +1546,7 @@ paths:
                 $ref: '#/components/schemas/UpdateBotAliasResponse'
       x-stackql-resource: bot_alias
       x-stackql-method: update_bot_alias
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /bots/{bot_id}/botanalyzer/{bot_analyzer_request_id}/:
     delete:
       operationId: DeleteBotAnalyzerRecommendation
@@ -1796,7 +1796,7 @@ paths:
                 $ref: '#/components/schemas/UpdateExportResponse'
       x-stackql-resource: exports
       x-stackql-method: update_export
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /imports/{import_id}/:
     delete:
       operationId: DeleteImport
@@ -1992,7 +1992,7 @@ paths:
                 $ref: '#/components/schemas/UpdateIntentResponse'
       x-stackql-resource: intents
       x-stackql-method: update_intent
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /policy/{resource_arn}/statements/{statement_id}/:
     delete:
       operationId: DeleteResourcePolicyStatement
@@ -2186,7 +2186,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSlotResponse'
       x-stackql-resource: slots
       x-stackql-method: update_slot
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /bots/{bot_id}/botversions/{bot_version}/botlocales/{locale_id}/slottypes/{slot_type_id}/:
     delete:
       operationId: DeleteSlotType
@@ -2332,7 +2332,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSlotTypeResponse'
       x-stackql-resource: slot_types
       x-stackql-method: update_slot_type
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /testsets/{test_set_id}:
     delete:
       operationId: DeleteTestSet
@@ -2402,7 +2402,7 @@ paths:
                 $ref: '#/components/schemas/UpdateTestSetResponse'
       x-stackql-resource: test_sets
       x-stackql-method: update_test_set
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /bots/{bot_id}/utterances/:
     delete:
       operationId: DeleteUtterances
@@ -2578,7 +2578,7 @@ paths:
                 $ref: '#/components/schemas/UpdateBotRecommendationResponse'
       x-stackql-resource: bot_recommendations
       x-stackql-method: update_bot_recommendation
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /bots/{bot_id}/botversions/{bot_version}/botlocales/{locale_id}/generations/{generation_id}:
     get:
       operationId: DescribeBotResourceGeneration

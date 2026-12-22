@@ -916,7 +916,7 @@ paths:
           description: Success
       x-stackql-resource: account_associations
       x-stackql-method: update_account_association
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /cloud-connectors/{identifier}:
     delete:
       operationId: DeleteCloudConnector
@@ -980,7 +980,7 @@ paths:
           description: Success
       x-stackql-resource: cloud_connectors
       x-stackql-method: update_cloud_connector
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /connector-destinations/{identifier}:
     delete:
       operationId: DeleteConnectorDestination
@@ -1051,7 +1051,7 @@ paths:
           description: Success
       x-stackql-resource: connector_destinations
       x-stackql-method: update_connector_destination
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /credential-lockers/{identifier}:
     delete:
       operationId: DeleteCredentialLocker
@@ -1157,7 +1157,7 @@ paths:
           description: Success
       x-stackql-resource: destinations
       x-stackql-method: update_destination
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /event-log-configurations/{id}:
     delete:
       operationId: DeleteEventLogConfiguration
@@ -1316,7 +1316,7 @@ paths:
           description: Success
       x-stackql-resource: managed_things
       x-stackql-method: update_managed_thing
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /notification-configurations/{event_type}:
     delete:
       operationId: DeleteNotificationConfiguration
@@ -1380,7 +1380,7 @@ paths:
           description: Success
       x-stackql-resource: notification_configurations
       x-stackql-method: update_notification_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /ota-tasks/{identifier}:
     delete:
       operationId: DeleteOtaTask
@@ -1444,7 +1444,7 @@ paths:
           description: Success
       x-stackql-resource: ota_tasks
       x-stackql-method: update_ota_task
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /ota-task-configurations/{identifier}:
     delete:
       operationId: DeleteOtaTaskConfiguration

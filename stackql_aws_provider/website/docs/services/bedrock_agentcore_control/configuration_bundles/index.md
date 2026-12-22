@@ -182,7 +182,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_configuration_bundle"><CopyableCode code="update_configuration_bundle" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-bundle_id"><code>bundle_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a configuration bundle by creating a new version with the specified changes. Each update creates a new version in the version history.</td>
@@ -372,7 +372,7 @@ version_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_configuration_bundle"
@@ -385,7 +385,7 @@ version_id
 Updates a configuration bundle by creating a new version with the specified changes. Each update creates a new version in the version history.
 
 ```sql
-UPDATE aws.bedrock_agentcore_control.configuration_bundles
+REPLACE aws.bedrock_agentcore_control.configuration_bundles
 SET 
 clientToken = '{{ clientToken }}',
 bundleName = '{{ bundleName }}',

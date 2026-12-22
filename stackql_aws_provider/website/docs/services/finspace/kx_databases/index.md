@@ -167,7 +167,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_kx_database"><CopyableCode code="update_kx_database" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-environment_id"><code>environment_id</code></a>, <a href="#parameter-database_name"><code>database_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-clientToken"><code>clientToken</code></a></td>
     <td></td>
     <td>Updates information for the given kdb database.</td>
@@ -343,7 +343,7 @@ last_modified_timestamp
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_kx_database"
@@ -356,7 +356,7 @@ last_modified_timestamp
 Updates information for the given kdb database.
 
 ```sql
-UPDATE aws.finspace.kx_databases
+REPLACE aws.finspace.kx_databases
 SET 
 description = '{{ description }}',
 clientToken = '{{ clientToken }}'

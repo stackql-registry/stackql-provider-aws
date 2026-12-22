@@ -153,14 +153,14 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_endpoint"><CopyableCode code="update_endpoint" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-application-id"><code>application-id</code></a>, <a href="#parameter-endpoint-id"><code>endpoint-id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-EndpointRequest"><code>EndpointRequest</code></a></td>
     <td></td>
     <td>Creates a new endpoint for an application or updates the settings and attributes of an existing endpoint for an application. You can also use this operation to define custom attributes for an endpoint. If an update includes one or more values for a custom attribute, Amazon Pinpoint replaces (overwrites) any existing values with the new values.</td>
 </tr>
 <tr>
     <td><a href="#update_endpoints_batch"><CopyableCode code="update_endpoints_batch" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-application-id"><code>application-id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-EndpointBatchRequest"><code>EndpointBatchRequest</code></a></td>
     <td></td>
     <td>Creates a new batch of endpoints for an application or updates the settings and attributes of a batch of existing endpoints for an application. You can also use this operation to define custom attributes for a batch of endpoints. If an update includes one or more values for a custom attribute, Amazon Pinpoint replaces (overwrites) any existing values with the new values.</td>
@@ -245,7 +245,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_endpoint"
@@ -259,7 +259,7 @@ AND region = '{{ region }}' -- required
 Creates a new endpoint for an application or updates the settings and attributes of an existing endpoint for an application. You can also use this operation to define custom attributes for an endpoint. If an update includes one or more values for a custom attribute, Amazon Pinpoint replaces (overwrites) any existing values with the new values.
 
 ```sql
-UPDATE aws.pinpoint.endpoints
+REPLACE aws.pinpoint.endpoints
 SET 
 EndpointRequest = '{{ EndpointRequest }}'
 WHERE 
@@ -276,7 +276,7 @@ message_body;
 Creates a new batch of endpoints for an application or updates the settings and attributes of a batch of existing endpoints for an application. You can also use this operation to define custom attributes for a batch of endpoints. If an update includes one or more values for a custom attribute, Amazon Pinpoint replaces (overwrites) any existing values with the new values.
 
 ```sql
-UPDATE aws.pinpoint.endpoints
+REPLACE aws.pinpoint.endpoints
 SET 
 EndpointBatchRequest = '{{ EndpointBatchRequest }}'
 WHERE 

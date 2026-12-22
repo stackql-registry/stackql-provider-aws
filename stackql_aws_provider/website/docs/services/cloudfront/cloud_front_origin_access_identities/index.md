@@ -152,7 +152,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_cloud_front_origin_access_identity"><CopyableCode code="update_cloud_front_origin_access_identity" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-CloudFrontOriginAccessIdentityConfig"><code>CloudFrontOriginAccessIdentityConfig</code></a></td>
     <td><a href="#parameter-If-Match"><code>If-Match</code></a></td>
     <td>Update an origin access identity.</td>
@@ -302,7 +302,7 @@ s3_canonical_user_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_cloud_front_origin_access_identity"
@@ -315,7 +315,7 @@ s3_canonical_user_id
 Update an origin access identity.
 
 ```sql
-UPDATE aws.cloudfront.cloud_front_origin_access_identities
+REPLACE aws.cloudfront.cloud_front_origin_access_identities
 SET 
 CloudFrontOriginAccessIdentityConfig = '{{ CloudFrontOriginAccessIdentityConfig }}'
 WHERE 

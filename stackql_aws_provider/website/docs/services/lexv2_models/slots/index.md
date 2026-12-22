@@ -207,7 +207,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_slot"><CopyableCode code="update_slot" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-slot_id"><code>slot_id</code></a>, <a href="#parameter-bot_id"><code>bot_id</code></a>, <a href="#parameter-bot_version"><code>bot_version</code></a>, <a href="#parameter-locale_id"><code>locale_id</code></a>, <a href="#parameter-intent_id"><code>intent_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-slotName"><code>slotName</code></a>, <a href="#parameter-valueElicitationSetting"><code>valueElicitationSetting</code></a></td>
     <td></td>
     <td>Updates the settings for a slot.</td>
@@ -619,7 +619,7 @@ value_elicitation_setting
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_slot"
@@ -632,7 +632,7 @@ value_elicitation_setting
 Updates the settings for a slot.
 
 ```sql
-UPDATE aws.lexv2_models.slots
+REPLACE aws.lexv2_models.slots
 SET 
 slotName = '{{ slotName }}',
 description = '{{ description }}',

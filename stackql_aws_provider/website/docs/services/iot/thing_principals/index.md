@@ -83,7 +83,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#attach_thing_principal"><CopyableCode code="attach_thing_principal" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-thing_name"><code>thing_name</code></a>, <a href="#parameter-x-amzn-principal"><code>x-amzn-principal</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td><a href="#parameter-thingPrincipalType"><code>thingPrincipalType</code></a></td>
     <td>Attaches the specified principal to the specified thing. A principal can be X.509 certificates, Amazon Cognito identities or federated identities. Requires permission to access the AttachThingPrincipal action.</td>
@@ -170,7 +170,7 @@ AND maxResults = '{{ maxResults }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="attach_thing_principal"
@@ -183,7 +183,7 @@ AND maxResults = '{{ maxResults }}'
 Attaches the specified principal to the specified thing. A principal can be X.509 certificates, Amazon Cognito identities or federated identities. Requires permission to access the AttachThingPrincipal action.
 
 ```sql
-UPDATE aws.iot.thing_principals
+REPLACE aws.iot.thing_principals
 SET 
 -- No updatable properties
 WHERE 

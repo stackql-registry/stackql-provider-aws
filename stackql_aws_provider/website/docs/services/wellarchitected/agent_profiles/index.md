@@ -277,7 +277,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_agent_profile"><CopyableCode code="update_agent_profile" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-profile_arn"><code>profile_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing optimization profile's configuration, including its pillars, execution role, and aggregation settings.</td>
@@ -499,7 +499,7 @@ tags
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_agent_profile"
@@ -512,7 +512,7 @@ tags
 Updates an existing optimization profile's configuration, including its pillars, execution role, and aggregation settings.
 
 ```sql
-UPDATE aws.wellarchitected.agent_profiles
+REPLACE aws.wellarchitected.agent_profiles
 SET 
 clientToken = '{{ clientToken }}',
 displayName = '{{ displayName }}',

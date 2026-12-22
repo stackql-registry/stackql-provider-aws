@@ -247,7 +247,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_agent_runtime"><CopyableCode code="update_agent_runtime" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-agent_runtime_id"><code>agent_runtime_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-agentRuntimeArtifact"><code>agentRuntimeArtifact</code></a>, <a href="#parameter-roleArn"><code>roleArn</code></a></td>
     <td></td>
     <td>Updates an existing Amazon Secure Agent.</td>
@@ -568,7 +568,7 @@ workload_identity_details
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_agent_runtime"
@@ -581,7 +581,7 @@ workload_identity_details
 Updates an existing Amazon Secure Agent.
 
 ```sql
-UPDATE aws.bedrock_agentcore_control.agent_runtimes
+REPLACE aws.bedrock_agentcore_control.agent_runtimes
 SET 
 agentRuntimeArtifact = '{{ agentRuntimeArtifact }}',
 roleArn = '{{ roleArn }}',

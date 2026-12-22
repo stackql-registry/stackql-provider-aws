@@ -187,7 +187,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_capacity_provider"><CopyableCode code="update_capacity_provider" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-capacity_provider_id"><code>capacity_provider_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a capacity provider. Only the description can be changed. To change other configuration, such as instance types, networking, or storage, create a new capacity provider.</td>
@@ -419,7 +419,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_capacity_provider"
@@ -432,7 +432,7 @@ status
 Updates a capacity provider. Only the description can be changed. To change other configuration, such as instance types, networking, or storage, create a new capacity provider.
 
 ```sql
-UPDATE aws.bedrock_agentcore_control.capacity_providers
+REPLACE aws.bedrock_agentcore_control.capacity_providers
 SET 
 description = '{{ description }}',
 clientToken = '{{ clientToken }}'

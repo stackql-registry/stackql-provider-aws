@@ -147,7 +147,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_field_level_encryption_config"><CopyableCode code="update_field_level_encryption_config" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-FieldLevelEncryptionConfig"><code>FieldLevelEncryptionConfig</code></a></td>
     <td><a href="#parameter-If-Match"><code>If-Match</code></a></td>
     <td>Update a field-level encryption configuration.</td>
@@ -311,7 +311,7 @@ location
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_field_level_encryption_config"
@@ -324,7 +324,7 @@ location
 Update a field-level encryption configuration.
 
 ```sql
-UPDATE aws.cloudfront.field_level_encryption_configs
+REPLACE aws.cloudfront.field_level_encryption_configs
 SET 
 FieldLevelEncryptionConfig = '{{ FieldLevelEncryptionConfig }}'
 WHERE 

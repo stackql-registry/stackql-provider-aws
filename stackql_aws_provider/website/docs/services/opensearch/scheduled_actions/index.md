@@ -88,7 +88,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_scheduled_action"><CopyableCode code="update_scheduled_action" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain_name"><code>domain_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ActionID"><code>ActionID</code></a>, <a href="#parameter-ActionType"><code>ActionType</code></a>, <a href="#parameter-ScheduleAt"><code>ScheduleAt</code></a></td>
     <td></td>
     <td>Reschedules a planned domain configuration change for a later time. This change can be a scheduled service software update or a blue/green Auto-Tune enhancement.</td>
@@ -159,7 +159,7 @@ AND nextToken = '{{ nextToken }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_scheduled_action"
@@ -172,7 +172,7 @@ AND nextToken = '{{ nextToken }}'
 Reschedules a planned domain configuration change for a later time. This change can be a scheduled service software update or a blue/green Auto-Tune enhancement.
 
 ```sql
-UPDATE aws.opensearch.scheduled_actions
+REPLACE aws.opensearch.scheduled_actions
 SET 
 ActionID = '{{ ActionID }}',
 ActionType = '{{ ActionType }}',

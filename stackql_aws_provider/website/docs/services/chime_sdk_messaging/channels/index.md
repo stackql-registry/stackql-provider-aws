@@ -209,7 +209,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_channel"><CopyableCode code="update_channel" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-channel_arn"><code>channel_arn</code></a>, <a href="#parameter-x-amz-chime-bearer"><code>x-amz-chime-bearer</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Update a channel's attributes. Restriction: You can't change a channel's privacy. The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.</td>
@@ -498,12 +498,13 @@ channel_arn
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_channel"
     values={[
-        { label: 'update_channel', value: 'update_channel' }
+        { label: 'update_channel', value: 'update_channel' },
+        { label: 'put_channel_expiration_settings', value: 'put_channel_expiration_settings' }
     ]}
 >
 <TabItem value="update_channel">
@@ -511,7 +512,7 @@ channel_arn
 Update a channel's attributes. Restriction: You can't change a channel's privacy. The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
 
 ```sql
-UPDATE aws.chime_sdk_messaging.channels
+REPLACE aws.chime_sdk_messaging.channels
 SET 
 Name = '{{ Name }}',
 Mode = '{{ Mode }}',
@@ -524,17 +525,6 @@ RETURNING
 channel_arn;
 ```
 </TabItem>
-</Tabs>
-
-
-## `REPLACE` examples
-
-<Tabs
-    defaultValue="put_channel_expiration_settings"
-    values={[
-        { label: 'put_channel_expiration_settings', value: 'put_channel_expiration_settings' }
-    ]}
->
 <TabItem value="put_channel_expiration_settings">
 
 Sets the number of days before the channel is automatically deleted. A background process deletes expired channels within 6 hours of expiration. Actual deletion times may vary. Expired channels that have not yet been deleted appear as active, and you can update their expiration settings. The system honors the new settings. The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.

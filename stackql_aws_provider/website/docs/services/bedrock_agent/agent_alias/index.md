@@ -150,7 +150,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_agent_alias"><CopyableCode code="update_agent_alias" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-agent_alias_id"><code>agent_alias_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-agentAliasName"><code>agentAliasName</code></a></td>
     <td></td>
     <td>Updates configurations for an alias of an agent.</td>
@@ -298,7 +298,7 @@ agent_alias
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_agent_alias"
@@ -311,7 +311,7 @@ agent_alias
 Updates configurations for an alias of an agent.
 
 ```sql
-UPDATE aws.bedrock_agent.agent_alias
+REPLACE aws.bedrock_agent.agent_alias
 SET 
 agentAliasName = '{{ agentAliasName }}',
 description = '{{ description }}',

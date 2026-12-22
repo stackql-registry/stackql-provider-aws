@@ -237,7 +237,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_asset_model"><CopyableCode code="update_asset_model" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-asset_model_id"><code>asset_model_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-assetModelName"><code>assetModelName</code></a></td>
     <td><a href="#parameter-If-Match"><code>If-Match</code></a>, <a href="#parameter-If-None-Match"><code>If-None-Match</code></a>, <a href="#parameter-Match-For-Version-Type"><code>Match-For-Version-Type</code></a></td>
     <td>Updates an asset model and all of the assets that were created from the model. Each asset created from the model inherits the updated asset model's property and hierarchy definitions. For more information, see Updating assets and models in the IoT SiteWise User Guide. If you remove a property from an asset model, IoT SiteWise deletes all previous data for that property. You can’t change the type or data type of an existing property. To replace an existing asset model property with a new one with the same name, do the following: Submit an UpdateAssetModel request with the entire existing property removed. Submit a second UpdateAssetModel request that includes the new property. The new asset property will have the same name as the previous one and IoT SiteWise will generate a new unique id.</td>
@@ -520,7 +520,7 @@ asset_model_status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_asset_model"
@@ -533,7 +533,7 @@ asset_model_status
 Updates an asset model and all of the assets that were created from the model. Each asset created from the model inherits the updated asset model's property and hierarchy definitions. For more information, see Updating assets and models in the IoT SiteWise User Guide. If you remove a property from an asset model, IoT SiteWise deletes all previous data for that property. You can’t change the type or data type of an existing property. To replace an existing asset model property with a new one with the same name, do the following: Submit an UpdateAssetModel request with the entire existing property removed. Submit a second UpdateAssetModel request that includes the new property. The new asset property will have the same name as the previous one and IoT SiteWise will generate a new unique id.
 
 ```sql
-UPDATE aws.iotsitewise.asset_models
+REPLACE aws.iotsitewise.asset_models
 SET 
 assetModelExternalId = '{{ assetModelExternalId }}',
 assetModelName = '{{ assetModelName }}',

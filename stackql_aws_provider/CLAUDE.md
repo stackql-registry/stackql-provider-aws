@@ -88,6 +88,8 @@ Do not auto-promote POST to GET. Emit whatever `service-2.json -> operations[X].
 
 `VERB_PREFIXES` in `botocore_to_openapi.py`. EXEC is reserved for **lifecycle / state-machine transitions** (Start, Stop, Reboot, Run, Enable, Disable, Activate, Deactivate, Accept, Reject, Reset, Restore, Import, Export, Copy, Move, Migrate, ...). UPDATE covers **field / relation changes** (Update, Modify, Patch, Set, Tag, Untag, Add, Remove, Attach, Detach, Associate, Disassociate, Assign, Unassign, Authorize, Revoke, Allocate, Release, ...). SELECT verbs: Describe, List, BatchGet, Get, Search, Lookup.
 
+**HTTP method decides UPDATE vs REPLACE (fleet rule, 2026-12-22).** On a rest-json / rest-xml operation that the prefix maps to a write verb, an HTTP `PUT` is `REPLACE` and an HTTP `PATCH` is `UPDATE`, whatever the prefix says (`UpdateAlias` is `PUT` -> REPLACE; iot `ReplaceTopicRule` is `PATCH` -> UPDATE). Only UPDATE/REPLACE move; EXEC stays reserved for lifecycle operations whatever their method. aws-json and query/ec2 operations are always POST/GET, so the prefix alone decides there. Applied in `infer_stackql_tags(http_method=...)` for new operations and, for pinned operations, by a one-off edit of the CSV `stackql_verb` column (522 PUT rows update -> replace, 2 PATCH rows replace -> update).
+
 ### 7. Resource grouping — pluralise, co-locate CRUD
 
 Resource name = pluralised noun after verb-prefix strip. `DescribeVolumes` → `volumes`, `CreateVolume` → `volumes`, `AttachVolume` → `volumes`. Full CRUD-and-lifecycle co-located.

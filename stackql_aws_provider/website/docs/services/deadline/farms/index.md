@@ -186,13 +186,6 @@ The following methods are available for this resource:
     <td>Creates a farm to allow space for queues and fleets. Farms are the space where the components of your renders gather and are pieced together in the cloud. Farms contain budgets and allow you to enforce permissions. Deadline Cloud farms are a useful container for large projects.</td>
 </tr>
 <tr>
-    <td><a href="#associate_member_to_farm"><CopyableCode code="associate_member_to_farm" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-farm_id"><code>farm_id</code></a>, <a href="#parameter-principal_id"><code>principal_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-principalType"><code>principalType</code></a>, <a href="#parameter-identityStoreId"><code>identityStoreId</code></a>, <a href="#parameter-membershipLevel"><code>membershipLevel</code></a></td>
-    <td></td>
-    <td>Assigns a farm membership level to a member.</td>
-</tr>
-<tr>
     <td><a href="#disassociate_member_from_farm"><CopyableCode code="disassociate_member_from_farm" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-farm_id"><code>farm_id</code></a>, <a href="#parameter-principal_id"><code>principal_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
@@ -205,6 +198,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-farm_id"><code>farm_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a farm.</td>
+</tr>
+<tr>
+    <td><a href="#associate_member_to_farm"><CopyableCode code="associate_member_to_farm" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-farm_id"><code>farm_id</code></a>, <a href="#parameter-principal_id"><code>principal_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-principalType"><code>principalType</code></a>, <a href="#parameter-identityStoreId"><code>identityStoreId</code></a>, <a href="#parameter-membershipLevel"><code>membershipLevel</code></a></td>
+    <td></td>
+    <td>Assigns a farm membership level to a member.</td>
 </tr>
 <tr>
     <td><a href="#delete_farm"><CopyableCode code="delete_farm" /></a></td>
@@ -237,7 +237,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-principal_id">
     <td><CopyableCode code="principal_id" /></td>
     <td><code>string</code></td>
-    <td>A member's principal ID to disassociate from a farm.</td>
+    <td>The member's principal ID to associate with the farm.</td>
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
@@ -388,33 +388,12 @@ farm_id
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="associate_member_to_farm"
+    defaultValue="disassociate_member_from_farm"
     values={[
-        { label: 'associate_member_to_farm', value: 'associate_member_to_farm' },
         { label: 'disassociate_member_from_farm', value: 'disassociate_member_from_farm' },
         { label: 'update_farm', value: 'update_farm' }
     ]}
 >
-<TabItem value="associate_member_to_farm">
-
-Assigns a farm membership level to a member.
-
-```sql
-UPDATE aws.deadline.farms
-SET 
-principalType = '{{ principalType }}',
-identityStoreId = '{{ identityStoreId }}',
-membershipLevel = '{{ membershipLevel }}',
-identityCenterRegion = '{{ identityCenterRegion }}'
-WHERE 
-farm_id = '{{ farm_id }}' --required
-AND principal_id = '{{ principal_id }}' --required
-AND region = '{{ region }}' --required
-AND principalType = '{{ principalType }}' --required
-AND identityStoreId = '{{ identityStoreId }}' --required
-AND membershipLevel = '{{ membershipLevel }}' --required;
-```
-</TabItem>
 <TabItem value="disassociate_member_from_farm">
 
 Disassociates a member from a farm.
@@ -442,6 +421,37 @@ costScaleFactor = {{ costScaleFactor }}
 WHERE 
 farm_id = '{{ farm_id }}' --required
 AND region = '{{ region }}' --required;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_member_to_farm"
+    values={[
+        { label: 'associate_member_to_farm', value: 'associate_member_to_farm' }
+    ]}
+>
+<TabItem value="associate_member_to_farm">
+
+Assigns a farm membership level to a member.
+
+```sql
+REPLACE aws.deadline.farms
+SET 
+principalType = '{{ principalType }}',
+identityStoreId = '{{ identityStoreId }}',
+membershipLevel = '{{ membershipLevel }}',
+identityCenterRegion = '{{ identityCenterRegion }}'
+WHERE 
+farm_id = '{{ farm_id }}' --required
+AND principal_id = '{{ principal_id }}' --required
+AND region = '{{ region }}' --required
+AND principalType = '{{ principalType }}' --required
+AND identityStoreId = '{{ identityStoreId }}' --required
+AND membershipLevel = '{{ membershipLevel }}' --required;
 ```
 </TabItem>
 </Tabs>

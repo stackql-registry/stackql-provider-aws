@@ -187,7 +187,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_trust_store"><CopyableCode code="update_trust_store" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-If-Match"><code>If-Match</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td><a href="#parameter-UseClientCertificateOCSPEndpoint"><code>UseClientCertificateOCSPEndpoint</code></a></td>
     <td>Updates a trust store.</td>
@@ -367,7 +367,7 @@ use_client_certificate_ocsp_endpoint
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_trust_store"
@@ -380,7 +380,7 @@ use_client_certificate_ocsp_endpoint
 Updates a trust store.
 
 ```sql
-UPDATE aws.cloudfront.trust_stores
+REPLACE aws.cloudfront.trust_stores
 SET 
 CaCertificatesBundleSource = '{{ CaCertificatesBundleSource }}'
 WHERE 

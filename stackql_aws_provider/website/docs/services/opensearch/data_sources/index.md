@@ -124,13 +124,6 @@ The following methods are available for this resource:
     <td>Lists direct-query data sources for a specific domain. For more information, see For more information, see Working with Amazon OpenSearch Service direct queries with Amazon S3.</td>
 </tr>
 <tr>
-    <td><a href="#update_data_source"><CopyableCode code="update_data_source" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-domain_name"><code>domain_name</code></a>, <a href="#parameter-data_source_name"><code>data_source_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-DataSourceType"><code>DataSourceType</code></a></td>
-    <td></td>
-    <td>Updates a direct-query data source. For more information, see Working with Amazon OpenSearch Service data source integrations with Amazon S3.</td>
-</tr>
-<tr>
     <td><a href="#add_data_source"><CopyableCode code="add_data_source" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-domain_name"><code>domain_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-DataSourceType"><code>DataSourceType</code></a></td>
@@ -143,6 +136,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-dataSourceArn"><code>dataSourceArn</code></a></td>
     <td></td>
     <td>Attaches a data source to an OpenSearch application. The data source can be an Amazon OpenSearch Service domain or an Amazon OpenSearch Serverless collection. If both the application and data source are in the ACTIVE state, the attachment completes immediately and returns a status of ATTACHED. If either resource is not yet active, the operation stores the request and returns a status of PENDING. A background process then completes the attachment when both resources become active. Pending attachments that are not completed within 24 hours are marked as FAILED. This operation is idempotent. If a data source is already attached or pending for the same application, the existing attachment is returned.</td>
+</tr>
+<tr>
+    <td><a href="#update_data_source"><CopyableCode code="update_data_source" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-domain_name"><code>domain_name</code></a>, <a href="#parameter-data_source_name"><code>data_source_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-DataSourceType"><code>DataSourceType</code></a></td>
+    <td></td>
+    <td>Updates a direct-query data source. For more information, see Working with Amazon OpenSearch Service data source integrations with Amazon S3.</td>
 </tr>
 <tr>
     <td><a href="#delete_data_source"><CopyableCode code="delete_data_source" /></a></td>
@@ -242,32 +242,12 @@ AND region = '{{ region }}' -- required
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="update_data_source"
+    defaultValue="add_data_source"
     values={[
-        { label: 'update_data_source', value: 'update_data_source' },
         { label: 'add_data_source', value: 'add_data_source' },
         { label: 'attach_data_source', value: 'attach_data_source' }
     ]}
 >
-<TabItem value="update_data_source">
-
-Updates a direct-query data source. For more information, see Working with Amazon OpenSearch Service data source integrations with Amazon S3.
-
-```sql
-UPDATE aws.opensearch.data_sources
-SET 
-DataSourceType = '{{ DataSourceType }}',
-Description = '{{ Description }}',
-Status = '{{ Status }}'
-WHERE 
-domain_name = '{{ domain_name }}' --required
-AND data_source_name = '{{ data_source_name }}' --required
-AND region = '{{ region }}' --required
-AND DataSourceType = '{{ DataSourceType }}' --required
-RETURNING
-message;
-```
-</TabItem>
 <TabItem value="add_data_source">
 
 Creates a new direct-query data source to the specified domain. For more information, see Creating Amazon OpenSearch Service data source integrations with Amazon S3.
@@ -307,6 +287,36 @@ arn,
 attachment_id,
 data_source_arn,
 status;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="update_data_source"
+    values={[
+        { label: 'update_data_source', value: 'update_data_source' }
+    ]}
+>
+<TabItem value="update_data_source">
+
+Updates a direct-query data source. For more information, see Working with Amazon OpenSearch Service data source integrations with Amazon S3.
+
+```sql
+REPLACE aws.opensearch.data_sources
+SET 
+DataSourceType = '{{ DataSourceType }}',
+Description = '{{ Description }}',
+Status = '{{ Status }}'
+WHERE 
+domain_name = '{{ domain_name }}' --required
+AND data_source_name = '{{ data_source_name }}' --required
+AND region = '{{ region }}' --required
+AND DataSourceType = '{{ DataSourceType }}' --required
+RETURNING
+message;
 ```
 </TabItem>
 </Tabs>

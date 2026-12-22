@@ -120,7 +120,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_role_alias"><CopyableCode code="update_role_alias" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-role_alias"><code>role_alias</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a role alias. Requires permission to access the UpdateRoleAlias action. The value of credentialDurationSeconds must be less than or equal to the maximum session duration of the IAM role that the role alias references. For more information, see Modifying a role maximum session duration (Amazon Web Services API) from the Amazon Web Services Identity and Access Management User Guide.</td>
@@ -249,7 +249,7 @@ role_alias_arn
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_role_alias"
@@ -262,7 +262,7 @@ role_alias_arn
 Updates a role alias. Requires permission to access the UpdateRoleAlias action. The value of credentialDurationSeconds must be less than or equal to the maximum session duration of the IAM role that the role alias references. For more information, see Modifying a role maximum session duration (Amazon Web Services API) from the Amazon Web Services Identity and Access Management User Guide.
 
 ```sql
-UPDATE aws.iot.role_alias
+REPLACE aws.iot.role_alias
 SET 
 roleArn = '{{ roleArn }}',
 credentialDurationSeconds = {{ credentialDurationSeconds }}

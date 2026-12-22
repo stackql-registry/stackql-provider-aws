@@ -157,7 +157,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_connection_function"><CopyableCode code="update_connection_function" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-If-Match"><code>If-Match</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ConnectionFunctionConfig"><code>ConnectionFunctionConfig</code></a>, <a href="#parameter-ConnectionFunctionCode"><code>ConnectionFunctionCode</code></a></td>
     <td></td>
     <td>Updates a connection function.</td>
@@ -335,7 +335,7 @@ location
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_connection_function"
@@ -348,7 +348,7 @@ location
 Updates a connection function.
 
 ```sql
-UPDATE aws.cloudfront.connection_functions
+REPLACE aws.cloudfront.connection_functions
 SET 
 ConnectionFunctionConfig = '{{ ConnectionFunctionConfig }}',
 ConnectionFunctionCode = '{{ ConnectionFunctionCode }}'

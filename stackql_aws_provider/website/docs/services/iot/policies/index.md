@@ -152,7 +152,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#attach_policy"><CopyableCode code="attach_policy" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-policy_name"><code>policy_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-target"><code>target</code></a></td>
     <td></td>
     <td>Attaches the specified policy to the specified principal (certificate or other credential). Requires permission to access the AttachPolicy action.</td>
@@ -318,7 +318,7 @@ policy_version_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="attach_policy"
@@ -331,7 +331,7 @@ policy_version_id
 Attaches the specified policy to the specified principal (certificate or other credential). Requires permission to access the AttachPolicy action.
 
 ```sql
-UPDATE aws.iot.policies
+REPLACE aws.iot.policies
 SET 
 target = '{{ target }}'
 WHERE 

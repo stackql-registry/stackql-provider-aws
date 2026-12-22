@@ -222,7 +222,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_data_source"><CopyableCode code="update_data_source" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-application_id"><code>application_id</code></a>, <a href="#parameter-index_id"><code>index_id</code></a>, <a href="#parameter-data_source_id"><code>data_source_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing Amazon Q Business data source connector.</td>
@@ -516,7 +516,7 @@ data_source_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_data_source"
@@ -529,7 +529,7 @@ data_source_id
 Updates an existing Amazon Q Business data source connector.
 
 ```sql
-UPDATE aws.qbusiness.data_sources
+REPLACE aws.qbusiness.data_sources
 SET 
 displayName = '{{ displayName }}',
 configuration = '{{ configuration }}',

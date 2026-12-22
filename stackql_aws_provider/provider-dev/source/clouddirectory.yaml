@@ -53,7 +53,7 @@ paths:
                 $ref: '#/components/schemas/AddFacetToObjectResponse'
       x-stackql-resource: facets
       x-stackql-method: add_facet_to_object
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /amazonclouddirectory/2017-01-11/schema/apply:
     put:
       operationId: ApplySchema
@@ -127,7 +127,7 @@ paths:
                 $ref: '#/components/schemas/AttachObjectResponse'
       x-stackql-resource: objects
       x-stackql-method: attach_object
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /amazonclouddirectory/2017-01-11/policy/attach:
     put:
       operationId: AttachPolicy
@@ -163,7 +163,7 @@ paths:
                 $ref: '#/components/schemas/AttachPolicyResponse'
       x-stackql-resource: policies
       x-stackql-method: attach_policy
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /amazonclouddirectory/2017-01-11/index/attach:
     put:
       operationId: AttachToIndex
@@ -198,7 +198,7 @@ paths:
                 $ref: '#/components/schemas/AttachToIndexResponse'
       x-stackql-resource: indexes
       x-stackql-method: attach_to_index
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /amazonclouddirectory/2017-01-11/typedlink/attach:
     put:
       operationId: AttachTypedLink
@@ -239,7 +239,7 @@ paths:
                 $ref: '#/components/schemas/AttachTypedLinkResponse'
       x-stackql-resource: typed_links
       x-stackql-method: attach_typed_link
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /amazonclouddirectory/2017-01-11/batchread:
     post:
       operationId: BatchRead
@@ -703,7 +703,7 @@ paths:
                 $ref: '#/components/schemas/DetachFromIndexResponse'
       x-stackql-resource: indexes
       x-stackql-method: detach_from_index
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /amazonclouddirectory/2017-01-11/object/detach:
     put:
       operationId: DetachObject
@@ -740,7 +740,7 @@ paths:
                 $ref: '#/components/schemas/DetachObjectResponse'
       x-stackql-resource: objects
       x-stackql-method: detach_object
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /amazonclouddirectory/2017-01-11/policy/detach:
     put:
       operationId: DetachPolicy
@@ -776,7 +776,7 @@ paths:
                 $ref: '#/components/schemas/DetachPolicyResponse'
       x-stackql-resource: policies
       x-stackql-method: detach_policy
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /amazonclouddirectory/2017-01-11/typedlink/detach:
     put:
       operationId: DetachTypedLink
@@ -804,7 +804,7 @@ paths:
           description: Success
       x-stackql-resource: typed_links
       x-stackql-method: detach_typed_link
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /amazonclouddirectory/2017-01-11/directory/disable:
     put:
       operationId: DisableDirectory
@@ -966,7 +966,7 @@ paths:
                 $ref: '#/components/schemas/UpdateFacetResponse'
       x-stackql-resource: facets
       x-stackql-method: update_facet
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /amazonclouddirectory/2017-01-11/typedlink/attributes/get:
     post:
       operationId: GetLinkAttributes
@@ -2154,7 +2154,7 @@ paths:
                 $ref: '#/components/schemas/RemoveFacetFromObjectResponse'
       x-stackql-resource: facets
       x-stackql-method: remove_facet_from_object
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /amazonclouddirectory/2017-01-11/tags/add:
     put:
       operationId: TagResource
@@ -2183,7 +2183,7 @@ paths:
                 $ref: '#/components/schemas/TagResourceResponse'
       x-stackql-resource: tags
       x-stackql-method: tag_resource
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /amazonclouddirectory/2017-01-11/tags/remove:
     put:
       operationId: UntagResource
@@ -2212,7 +2212,7 @@ paths:
                 $ref: '#/components/schemas/UntagResourceResponse'
       x-stackql-resource: tags
       x-stackql-method: untag_resource
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /amazonclouddirectory/2017-01-11/typedlink/attributes/update:
     post:
       operationId: UpdateLinkAttributes
@@ -2285,7 +2285,7 @@ paths:
                 $ref: '#/components/schemas/UpdateObjectAttributesResponse'
       x-stackql-resource: object_attributes
       x-stackql-method: update_object_attributes
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /amazonclouddirectory/2017-01-11/schema/update:
     put:
       operationId: UpdateSchema
@@ -2317,7 +2317,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSchemaResponse'
       x-stackql-resource: schemas
       x-stackql-method: update_schema
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /amazonclouddirectory/2017-01-11/typedlink/facet:
     put:
       operationId: UpdateTypedLinkFacet
@@ -2355,7 +2355,7 @@ paths:
                 $ref: '#/components/schemas/UpdateTypedLinkFacetResponse'
       x-stackql-resource: facets
       x-stackql-method: update_typed_link_facet
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /amazonclouddirectory/2017-01-11/schema/upgradeapplied:
     put:
       operationId: UpgradeAppliedSchema

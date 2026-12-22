@@ -2118,7 +2118,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAccessPolicyResponse'
       x-stackql-resource: access_policies
       x-stackql-method: update_access_policy
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /workspaces/{workspace_name}/applications/{id}:
     delete:
       operationId: DeleteApplication
@@ -2271,7 +2271,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAssetResponse'
       x-stackql-resource: assets
       x-stackql-method: update_asset
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /asset-models/{asset_model_id}:
     delete:
       operationId: DeleteAssetModel
@@ -2435,7 +2435,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAssetModelResponse'
       x-stackql-resource: asset_models
       x-stackql-method: update_asset_model
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /asset-models/{asset_model_id}/composite-models/{asset_model_composite_model_id}:
     delete:
       operationId: DeleteAssetModelCompositeModel
@@ -2606,7 +2606,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAssetModelCompositeModelResponse'
       x-stackql-resource: asset_model_composite_models
       x-stackql-method: update_asset_model_composite_model
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /asset-models/{asset_model_id}/interface/{interface_asset_model_id}/asset-model-interface-relationship:
     delete:
       operationId: DeleteAssetModelInterfaceRelationship
@@ -2896,7 +2896,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDashboardResponse'
       x-stackql-resource: dashboards
       x-stackql-method: update_dashboard
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /datasets/{dataset_id}:
     delete:
       operationId: DeleteDataset
@@ -3009,7 +3009,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDatasetResponse'
       x-stackql-resource: datasets
       x-stackql-method: update_dataset
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /20200301/gateways/{gateway_id}:
     delete:
       operationId: DeleteGateway
@@ -3074,7 +3074,7 @@ paths:
           description: Success
       x-stackql-resource: gateways
       x-stackql-method: update_gateway
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /workspaces/{workspace_name}/pipelines/{pipeline_name}:
     delete:
       operationId: DeletePipeline
@@ -3176,7 +3176,7 @@ paths:
                 $ref: '#/components/schemas/UpdatePipelineResponse'
       x-stackql-resource: pipelines
       x-stackql-method: update_pipeline
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /portals/{portal_id}:
     delete:
       operationId: DeletePortal
@@ -3278,7 +3278,7 @@ paths:
                 $ref: '#/components/schemas/UpdatePortalResponse'
       x-stackql-resource: portals
       x-stackql-method: update_portal
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /projects/{project_id}:
     delete:
       operationId: DeleteProject
@@ -3364,7 +3364,7 @@ paths:
                 $ref: '#/components/schemas/UpdateProjectResponse'
       x-stackql-resource: projects
       x-stackql-method: update_project
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /workspaces/{workspace_name}/tasks/{task_name}:
     delete:
       operationId: DeleteTask
@@ -3462,7 +3462,7 @@ paths:
                 $ref: '#/components/schemas/UpdateTaskResponse'
       x-stackql-resource: tasks
       x-stackql-method: update_task
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /timeseries/delete/:
     post:
       operationId: DeleteTimeSeries
@@ -3600,7 +3600,7 @@ paths:
                 $ref: '#/components/schemas/UpdateWorkspaceResponse'
       x-stackql-resource: workspaces
       x-stackql-method: update_workspace
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /actions/{action_id}:
     get:
       operationId: DescribeAction
@@ -3731,7 +3731,7 @@ paths:
           description: Success
       x-stackql-resource: asset_properties
       x-stackql-method: update_asset_property
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /jobs/{job_id}:
     get:
       operationId: DescribeBulkImportJob

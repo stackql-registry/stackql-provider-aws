@@ -232,7 +232,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_channel"><CopyableCode code="update_channel" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-channel_name"><code>channel_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide.</td>
@@ -471,7 +471,7 @@ time_shift_configuration
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_channel"
@@ -484,7 +484,7 @@ time_shift_configuration
 Updates a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide.
 
 ```sql
-UPDATE aws.mediatailor.channels
+REPLACE aws.mediatailor.channels
 SET 
 FillerSlate = '{{ FillerSlate }}',
 Outputs = '{{ Outputs }}',

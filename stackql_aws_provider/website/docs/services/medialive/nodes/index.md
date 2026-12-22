@@ -222,7 +222,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_node"><CopyableCode code="update_node" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-cluster_id"><code>cluster_id</code></a>, <a href="#parameter-node_id"><code>node_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Change the settings for a Node.</td>
@@ -441,7 +441,7 @@ state
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_node"
@@ -454,7 +454,7 @@ state
 Change the settings for a Node.
 
 ```sql
-UPDATE aws.medialive.nodes
+REPLACE aws.medialive.nodes
 SET 
 Name = '{{ Name }}',
 Role = '{{ Role }}',

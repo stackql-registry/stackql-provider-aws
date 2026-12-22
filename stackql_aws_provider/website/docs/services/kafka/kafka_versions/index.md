@@ -88,7 +88,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_cluster_kafka_version"><CopyableCode code="update_cluster_kafka_version" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-cluster_arn"><code>cluster_arn</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-CurrentVersion"><code>CurrentVersion</code></a>, <a href="#parameter-TargetKafkaVersion"><code>TargetKafkaVersion</code></a></td>
     <td></td>
     <td>Updates the Apache Kafka version for the cluster.</td>
@@ -158,7 +158,7 @@ AND nextToken = '{{ nextToken }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_cluster_kafka_version"
@@ -171,7 +171,7 @@ AND nextToken = '{{ nextToken }}'
 Updates the Apache Kafka version for the cluster.
 
 ```sql
-UPDATE aws.kafka.kafka_versions
+REPLACE aws.kafka.kafka_versions
 SET 
 ConfigurationInfo = '{{ ConfigurationInfo }}',
 CurrentVersion = '{{ CurrentVersion }}',

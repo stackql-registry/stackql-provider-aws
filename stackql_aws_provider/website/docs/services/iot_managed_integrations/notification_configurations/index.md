@@ -142,7 +142,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_notification_configuration"><CopyableCode code="update_notification_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-event_type"><code>event_type</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-DestinationName"><code>DestinationName</code></a></td>
     <td></td>
     <td>Update a notification configuration.</td>
@@ -292,7 +292,7 @@ event_type
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_notification_configuration"
@@ -305,7 +305,7 @@ event_type
 Update a notification configuration.
 
 ```sql
-UPDATE aws.iot_managed_integrations.notification_configurations
+REPLACE aws.iot_managed_integrations.notification_configurations
 SET 
 DestinationName = '{{ DestinationName }}'
 WHERE 

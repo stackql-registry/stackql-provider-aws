@@ -242,7 +242,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_scraper"><CopyableCode code="update_scraper" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-scraper_id"><code>scraper_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing scraper. You can't use this function to update the source from which the scraper is collecting metrics. To change the source, delete the scraper and create a new one.</td>
@@ -477,7 +477,7 @@ tags
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_scraper"
@@ -490,7 +490,7 @@ tags
 Updates an existing scraper. You can't use this function to update the source from which the scraper is collecting metrics. To change the source, delete the scraper and create a new one.
 
 ```sql
-UPDATE aws.amp.scrapers
+REPLACE aws.amp.scrapers
 SET 
 alias = '{{ alias }}',
 scrapeConfiguration = '{{ scrapeConfiguration }}',

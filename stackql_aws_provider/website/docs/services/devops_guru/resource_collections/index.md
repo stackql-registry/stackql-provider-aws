@@ -88,7 +88,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_resource_collection"><CopyableCode code="update_resource_collection" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-Action"><code>Action</code></a>, <a href="#parameter-ResourceCollection"><code>ResourceCollection</code></a></td>
     <td></td>
     <td>Updates the collection of resources that DevOps Guru analyzes. The two types of Amazon Web Services resource collections supported are Amazon Web Services CloudFormation stacks and Amazon Web Services resources that contain the same Amazon Web Services tag. DevOps Guru can be configured to analyze the Amazon Web Services resources that are defined in the stacks or that are tagged using the same tag key. You can specify up to 500 Amazon Web Services CloudFormation stacks. This method also creates the IAM role required for you to use DevOps Guru.</td>
@@ -153,7 +153,7 @@ AND NextToken = '{{ NextToken }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_resource_collection"
@@ -166,7 +166,7 @@ AND NextToken = '{{ NextToken }}'
 Updates the collection of resources that DevOps Guru analyzes. The two types of Amazon Web Services resource collections supported are Amazon Web Services CloudFormation stacks and Amazon Web Services resources that contain the same Amazon Web Services tag. DevOps Guru can be configured to analyze the Amazon Web Services resources that are defined in the stacks or that are tagged using the same tag key. You can specify up to 500 Amazon Web Services CloudFormation stacks. This method also creates the IAM role required for you to use DevOps Guru.
 
 ```sql
-UPDATE aws.devops_guru.resource_collections
+REPLACE aws.devops_guru.resource_collections
 SET 
 Action = '{{ Action }}',
 ResourceCollection = '{{ ResourceCollection }}'

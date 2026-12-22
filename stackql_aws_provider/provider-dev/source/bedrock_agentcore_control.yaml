@@ -2087,7 +2087,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAgentRuntimeResponse'
       x-stackql-resource: agent_runtimes
       x-stackql-method: update_agent_runtime
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /runtimes/{agent_runtime_id}/runtime-endpoints/{endpoint_name}/:
     delete:
       operationId: DeleteAgentRuntimeEndpoint
@@ -2185,7 +2185,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAgentRuntimeEndpointResponse'
       x-stackql-resource: agent_runtime_endpoints
       x-stackql-method: update_agent_runtime_endpoint
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /identities/DeleteApiKeyCredentialProvider:
     post:
       operationId: DeleteApiKeyCredentialProvider
@@ -2388,7 +2388,7 @@ paths:
                 $ref: '#/components/schemas/UpdateCapacityProviderOutput'
       x-stackql-resource: capacity_providers
       x-stackql-method: update_capacity_provider
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /code-interpreters/{code_interpreter_id}:
     delete:
       operationId: DeleteCodeInterpreter
@@ -2530,7 +2530,7 @@ paths:
                 $ref: '#/components/schemas/UpdateConfigurationBundleResponse'
       x-stackql-resource: configuration_bundles
       x-stackql-method: update_configuration_bundle
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /datasets/{dataset_id}:
     delete:
       operationId: DeleteDataset
@@ -2618,7 +2618,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDatasetResponse'
       x-stackql-resource: datasets
       x-stackql-method: update_dataset
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /datasets/{dataset_id}/examples/delete:
     post:
       operationId: DeleteDatasetExamples
@@ -2744,7 +2744,7 @@ paths:
                 $ref: '#/components/schemas/UpdateEvaluatorResponse'
       x-stackql-resource: evaluators
       x-stackql-method: update_evaluator
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /gateways/{gateway_identifier}/:
     delete:
       operationId: DeleteGateway
@@ -2842,7 +2842,7 @@ paths:
                 $ref: '#/components/schemas/UpdateGatewayResponse'
       x-stackql-resource: gateways
       x-stackql-method: update_gateway
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /gateways/{gateway_identifier}/rate-limits/{rate_limit_id}:
     delete:
       operationId: DeleteGatewayRateLimit
@@ -3132,7 +3132,7 @@ paths:
                 $ref: '#/components/schemas/UpdateGatewayTargetResponse'
       x-stackql-resource: gateway_targets
       x-stackql-method: update_gateway_target
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /harnesses/{harness_id}:
     delete:
       operationId: DeleteHarness
@@ -3494,7 +3494,7 @@ paths:
                 $ref: '#/components/schemas/UpdateOnlineEvaluationConfigResponse'
       x-stackql-resource: online_evaluation_configs
       x-stackql-method: update_online_evaluation_config
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /payments/managers/{payment_manager_id}/connectors/{payment_connector_id}:
     delete:
       operationId: DeletePaymentConnector
@@ -5582,7 +5582,7 @@ paths:
                 $ref: '#/components/schemas/UpdateMemoryOutput'
       x-stackql-resource: memories
       x-stackql-method: update_memory
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /identities/UpdateOauth2CredentialProvider:
     post:
       operationId: UpdateOauth2CredentialProvider

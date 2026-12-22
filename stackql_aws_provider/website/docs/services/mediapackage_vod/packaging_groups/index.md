@@ -187,7 +187,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_packaging_group"><CopyableCode code="update_packaging_group" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a specific packaging group. You can't change the id attribute or any other system-generated attributes.</td>
@@ -360,7 +360,7 @@ tags
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_packaging_group"
@@ -373,7 +373,7 @@ tags
 Updates a specific packaging group. You can't change the id attribute or any other system-generated attributes.
 
 ```sql
-UPDATE aws.mediapackage_vod.packaging_groups
+REPLACE aws.mediapackage_vod.packaging_groups
 SET 
 Authorization = '{{ Authorization }}'
 WHERE 

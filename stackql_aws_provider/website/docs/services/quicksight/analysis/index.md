@@ -100,7 +100,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_analysis"><CopyableCode code="update_analysis" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-analysis_id"><code>analysis_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-Name"><code>Name</code></a></td>
     <td></td>
     <td>Updates an analysis in Amazon Quick Sight</td>
@@ -521,7 +521,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_analysis"
@@ -534,7 +534,7 @@ status
 Updates an analysis in Amazon Quick Sight
 
 ```sql
-UPDATE aws.quicksight.analysis
+REPLACE aws.quicksight.analysis
 SET 
 Name = '{{ Name }}',
 Parameters = '{{ Parameters }}',

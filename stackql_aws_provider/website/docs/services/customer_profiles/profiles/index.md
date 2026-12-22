@@ -134,7 +134,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_profile"><CopyableCode code="update_profile" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain_name"><code>domain_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ProfileId"><code>ProfileId</code></a></td>
     <td></td>
     <td>Updates the properties of a profile. The ProfileId is required for updating a customer profile. When calling the UpdateProfile API, specifying an empty string value means that any existing value will be removed. Not specifying a string value means that any value already there will be kept.</td>
@@ -452,8 +452,7 @@ profile_id
 <Tabs
     defaultValue="add_profile_key"
     values={[
-        { label: 'add_profile_key', value: 'add_profile_key' },
-        { label: 'update_profile', value: 'update_profile' }
+        { label: 'add_profile_key', value: 'add_profile_key' }
     ]}
 >
 <TabItem value="add_profile_key">
@@ -476,12 +475,23 @@ key_name,
 values;
 ```
 </TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="update_profile"
+    values={[
+        { label: 'update_profile', value: 'update_profile' }
+    ]}
+>
 <TabItem value="update_profile">
 
 Updates the properties of a profile. The ProfileId is required for updating a customer profile. When calling the UpdateProfile API, specifying an empty string value means that any existing value will be removed. Not specifying a string value means that any value already there will be kept.
 
 ```sql
-UPDATE aws.customer_profiles.profiles
+REPLACE aws.customer_profiles.profiles
 SET 
 ProfileId = '{{ ProfileId }}',
 AdditionalInformation = '{{ AdditionalInformation }}',

@@ -187,7 +187,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_subscription_definition"><CopyableCode code="update_subscription_definition" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-subscription_definition_id"><code>subscription_definition_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a subscription definition.</td>
@@ -367,7 +367,7 @@ name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_subscription_definition"
@@ -380,7 +380,7 @@ name
 Updates a subscription definition.
 
 ```sql
-UPDATE aws.greengrass.subscription_definitions
+REPLACE aws.greengrass.subscription_definitions
 SET 
 Name = '{{ Name }}'
 WHERE 

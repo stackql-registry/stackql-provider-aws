@@ -127,7 +127,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_field"><CopyableCode code="update_field" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain_id"><code>domain_id</code></a>, <a href="#parameter-field_id"><code>field_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the properties of an existing field.</td>
@@ -290,7 +290,7 @@ field_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_field"
@@ -303,7 +303,7 @@ field_id
 Updates the properties of an existing field.
 
 ```sql
-UPDATE aws.connectcases.fields
+REPLACE aws.connectcases.fields
 SET 
 name = '{{ name }}',
 description = '{{ description }}',

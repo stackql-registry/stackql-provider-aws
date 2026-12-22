@@ -93,7 +93,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_role_custom_permission"><CopyableCode code="update_role_custom_permission" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-role"><code>role</code></a>, <a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-namespace"><code>namespace</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-CustomPermissionsName"><code>CustomPermissionsName</code></a></td>
     <td></td>
     <td>Updates the custom permissions that are associated with a role.</td>
@@ -172,7 +172,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_role_custom_permission"
@@ -185,7 +185,7 @@ AND region = '{{ region }}' -- required
 Updates the custom permissions that are associated with a role.
 
 ```sql
-UPDATE aws.quicksight.role_custom_permissions
+REPLACE aws.quicksight.role_custom_permissions
 SET 
 CustomPermissionsName = '{{ CustomPermissionsName }}'
 WHERE 

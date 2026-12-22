@@ -177,7 +177,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_input_security_group"><CopyableCode code="update_input_security_group" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-input_security_group_id"><code>input_security_group_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Update an Input Security Group's Whilelists.</td>
@@ -330,7 +330,7 @@ security_group
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_input_security_group"
@@ -343,7 +343,7 @@ security_group
 Update an Input Security Group's Whilelists.
 
 ```sql
-UPDATE aws.medialive.input_security_groups
+REPLACE aws.medialive.input_security_groups
 SET 
 Tags = '{{ Tags }}',
 WhitelistRules = '{{ WhitelistRules }}'

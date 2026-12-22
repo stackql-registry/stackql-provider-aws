@@ -172,7 +172,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_vpc_origin"><CopyableCode code="update_vpc_origin" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-If-Match"><code>If-Match</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-VpcOriginEndpointConfig"><code>VpcOriginEndpointConfig</code></a></td>
     <td></td>
     <td>Update an Amazon CloudFront VPC origin in your account.</td>
@@ -346,7 +346,7 @@ vpc_origin_endpoint_config
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_vpc_origin"
@@ -359,7 +359,7 @@ vpc_origin_endpoint_config
 Update an Amazon CloudFront VPC origin in your account.
 
 ```sql
-UPDATE aws.cloudfront.vpc_origins
+REPLACE aws.cloudfront.vpc_origins
 SET 
 VpcOriginEndpointConfig = '{{ VpcOriginEndpointConfig }}'
 WHERE 

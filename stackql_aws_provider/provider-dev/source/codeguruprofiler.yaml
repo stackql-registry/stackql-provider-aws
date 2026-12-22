@@ -317,7 +317,7 @@ paths:
                 $ref: '#/components/schemas/UpdateProfilingGroupResponse'
       x-stackql-resource: profiling_groups
       x-stackql-method: update_profiling_group
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /internal/findingsReports:
     get:
       operationId: GetFindingsReportAccountSummary

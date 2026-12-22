@@ -229,7 +229,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_asset"><CopyableCode code="update_asset" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-asset_id"><code>asset_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-assetName"><code>assetName</code></a></td>
     <td></td>
     <td>Updates an asset's name. For more information, see Updating assets and models in the IoT SiteWise User Guide.</td>
@@ -443,8 +443,7 @@ asset_status
 <Tabs
     defaultValue="associate_assets"
     values={[
-        { label: 'associate_assets', value: 'associate_assets' },
-        { label: 'update_asset', value: 'update_asset' }
+        { label: 'associate_assets', value: 'associate_assets' }
     ]}
 >
 <TabItem value="associate_assets">
@@ -464,12 +463,23 @@ AND hierarchyId = '{{ hierarchyId }}' --required
 AND childAssetId = '{{ childAssetId }}' --required;
 ```
 </TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="update_asset"
+    values={[
+        { label: 'update_asset', value: 'update_asset' }
+    ]}
+>
 <TabItem value="update_asset">
 
 Updates an asset's name. For more information, see Updating assets and models in the IoT SiteWise User Guide.
 
 ```sql
-UPDATE aws.iotsitewise.assets
+REPLACE aws.iotsitewise.assets
 SET 
 assetExternalId = '{{ assetExternalId }}',
 assetName = '{{ assetName }}',

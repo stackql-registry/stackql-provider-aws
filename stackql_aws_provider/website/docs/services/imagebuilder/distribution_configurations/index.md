@@ -152,7 +152,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_distribution_configuration"><CopyableCode code="update_distribution_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-distributionConfigurationArn"><code>distributionConfigurationArn</code></a>, <a href="#parameter-distributions"><code>distributions</code></a>, <a href="#parameter-clientToken"><code>clientToken</code></a></td>
     <td></td>
     <td>Updates a new distribution configuration. Distribution configurations define and configure the outputs of your pipeline.</td>
@@ -337,7 +337,7 @@ request_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_distribution_configuration"
@@ -350,7 +350,7 @@ request_id
 Updates a new distribution configuration. Distribution configurations define and configure the outputs of your pipeline.
 
 ```sql
-UPDATE aws.imagebuilder.distribution_configurations
+REPLACE aws.imagebuilder.distribution_configurations
 SET 
 distributionConfigurationArn = '{{ distributionConfigurationArn }}',
 description = '{{ description }}',

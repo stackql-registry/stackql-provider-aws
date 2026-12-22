@@ -150,7 +150,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_bot_alias"><CopyableCode code="update_bot_alias" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-bot_alias_id"><code>bot_alias_id</code></a>, <a href="#parameter-bot_id"><code>bot_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-botAliasName"><code>botAliasName</code></a></td>
     <td></td>
     <td>Updates the configuration of an existing bot alias.</td>
@@ -339,7 +339,7 @@ tags
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_bot_alias"
@@ -352,7 +352,7 @@ tags
 Updates the configuration of an existing bot alias.
 
 ```sql
-UPDATE aws.lexv2_models.bot_alias
+REPLACE aws.lexv2_models.bot_alias
 SET 
 botAliasName = '{{ botAliasName }}',
 description = '{{ description }}',

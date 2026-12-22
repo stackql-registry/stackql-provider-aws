@@ -113,7 +113,7 @@ paths:
           description: Success
       x-stackql-resource: configuration_managers
       x-stackql-method: update_configuration_manager
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /getConfiguration/{configuration_id}:
     get:
       operationId: GetConfiguration
@@ -170,7 +170,7 @@ paths:
           description: Success
       x-stackql-resource: service_settings
       x-stackql-method: update_service_settings
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /listConfigurationManagers:
     post:
       operationId: ListConfigurationManagers
@@ -302,7 +302,7 @@ paths:
           description: Success
       x-stackql-resource: tags
       x-stackql-method: tag_resource
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: UntagResource
       description: Removes tags from the specified resource.
@@ -362,7 +362,7 @@ paths:
           description: Success
       x-stackql-resource: configurations
       x-stackql-method: update_configuration_definition
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
 components:
   parameters:
     X-Amz-Content-Sha256:

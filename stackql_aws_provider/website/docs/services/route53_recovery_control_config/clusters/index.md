@@ -167,7 +167,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_cluster"><CopyableCode code="update_cluster" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ClusterArn"><code>ClusterArn</code></a>, <a href="#parameter-NetworkType"><code>NetworkType</code></a></td>
     <td></td>
     <td>Updates an existing cluster. You can only update the network type of a cluster.</td>
@@ -324,7 +324,7 @@ cluster
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_cluster"
@@ -337,7 +337,7 @@ cluster
 Updates an existing cluster. You can only update the network type of a cluster.
 
 ```sql
-UPDATE aws.route53_recovery_control_config.clusters
+REPLACE aws.route53_recovery_control_config.clusters
 SET 
 ClusterArn = '{{ ClusterArn }}',
 NetworkType = '{{ NetworkType }}'

@@ -142,7 +142,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_function"><CopyableCode code="update_function" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-If-Match"><code>If-Match</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-FunctionConfig"><code>FunctionConfig</code></a>, <a href="#parameter-FunctionCode"><code>FunctionCode</code></a></td>
     <td></td>
     <td>Updates a CloudFront function. You can update a function's code or the comment that describes the function. You cannot update a function's name. To update a function, you provide the function's name and version (ETag value) along with the updated function code. To get the name and version, you can use ListFunctions and DescribeFunction.</td>
@@ -325,7 +325,7 @@ location
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_function"
@@ -338,7 +338,7 @@ location
 Updates a CloudFront function. You can update a function's code or the comment that describes the function. You cannot update a function's name. To update a function, you provide the function's name and version (ETag value) along with the updated function code. To get the name and version, you can use ListFunctions and DescribeFunction.
 
 ```sql
-UPDATE aws.cloudfront.functions
+REPLACE aws.cloudfront.functions
 SET 
 FunctionConfig = '{{ FunctionConfig }}',
 FunctionCode = '{{ FunctionCode }}'

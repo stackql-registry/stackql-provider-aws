@@ -192,7 +192,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_kx_dataview"><CopyableCode code="update_kx_dataview" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-environment_id"><code>environment_id</code></a>, <a href="#parameter-database_name"><code>database_name</code></a>, <a href="#parameter-dataview_name"><code>dataview_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-clientToken"><code>clientToken</code></a></td>
     <td></td>
     <td>Updates the specified dataview. The dataviews get automatically updated when any new changesets are ingested. Each update of the dataview creates a new version, including changeset details and cache configurations</td>
@@ -420,7 +420,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_kx_dataview"
@@ -433,7 +433,7 @@ status
 Updates the specified dataview. The dataviews get automatically updated when any new changesets are ingested. Each update of the dataview creates a new version, including changeset details and cache configurations
 
 ```sql
-UPDATE aws.finspace.kx_dataviews
+REPLACE aws.finspace.kx_dataviews
 SET 
 description = '{{ description }}',
 changesetId = '{{ changesetId }}',

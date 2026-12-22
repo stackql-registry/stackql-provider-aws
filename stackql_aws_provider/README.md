@@ -281,6 +281,8 @@ The Python generator maps operation-name prefixes to SQL verbs. The full mapping
 - `Delete`, `Deregister`, `Terminate` -> `DELETE`
 - everything else (`Modify`, `Attach`, `Detach`, `Enable`, `Disable`, `Tag`, `Allocate`, `Authorize`, `Start`, `Stop`, ...) -> `EXEC`
 
+On rest-json / rest-xml operations the HTTP method then decides between the two write verbs: a `PUT` is `REPLACE` and a `PATCH` is `UPDATE`, whatever the prefix says (`UpdateAlias` is a `PUT`, so `REPLACE aws.lambda.alias SET ...`). EXEC (lifecycle) operations are not affected.
+
 The resource name is the operation's *noun* part after the verb prefix is stripped, always pluralised (`DescribeVolumes` -> `volumes`, `CreateVolume` -> `volumes`, `AttachVolume` -> `volumes`). This co-locates the full CRUD-and-lifecycle surface for an entity under a single stackql resource - matching the convention used in `ref/iam.yaml`'s `access_keys` resource (Create + Delete + Update + List all together).
 
 EXEC verbs are kept off the CRUD verb lists so the test-meta-routes signature-uniqueness check passes - e.g. `AttachVolume`, `DetachVolume`, and `ModifyVolume` all require `[VolumeId]`, which would collide if they shared an `UPDATE` slot. They live in `methods:` and are callable via stackql's `EXEC` clause.

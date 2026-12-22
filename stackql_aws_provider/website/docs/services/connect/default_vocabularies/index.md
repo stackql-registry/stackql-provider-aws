@@ -98,7 +98,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#associate_default_vocabulary"><CopyableCode code="associate_default_vocabulary" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-language_code"><code>language_code</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Associates an existing vocabulary as the default. Contact Lens for Connect Customer uses the vocabulary in post-call and real-time analysis sessions for the given language.</td>
@@ -164,7 +164,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="associate_default_vocabulary"
@@ -177,7 +177,7 @@ AND region = '{{ region }}' -- required
 Associates an existing vocabulary as the default. Contact Lens for Connect Customer uses the vocabulary in post-call and real-time analysis sessions for the given language.
 
 ```sql
-UPDATE aws.connect.default_vocabularies
+REPLACE aws.connect.default_vocabularies
 SET 
 VocabularyId = '{{ VocabularyId }}'
 WHERE 

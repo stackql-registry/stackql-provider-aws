@@ -177,7 +177,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_user"><CopyableCode code="update_user" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-user_name"><code>user_name</code></a>, <a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-namespace"><code>namespace</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an Amazon Quick Sight user.</td>
@@ -411,7 +411,7 @@ user_invitation_url
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_user"
@@ -424,7 +424,7 @@ user_invitation_url
 Updates an Amazon Quick Sight user.
 
 ```sql
-UPDATE aws.quicksight.users
+REPLACE aws.quicksight.users
 SET 
 Email = '{{ Email }}',
 Role = '{{ Role }}',

@@ -950,7 +950,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSipMediaApplicationResponse'
       x-stackql-resource: sip_media_applications
       x-stackql-method: update_sip_media_application
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /sip-rules/{sip_rule_id}:
     delete:
       operationId: DeleteSipRule
@@ -1023,7 +1023,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSipRuleResponse'
       x-stackql-resource: sip_rules
       x-stackql-method: update_sip_rule
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /voice-connectors/{voice_connector_id}:
     delete:
       operationId: DeleteVoiceConnector
@@ -1097,7 +1097,7 @@ paths:
                 $ref: '#/components/schemas/UpdateVoiceConnectorResponse'
       x-stackql-resource: voice_connectors
       x-stackql-method: update_voice_connector
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /voice-connectors/{voice_connector_id}/emergency-calling-configuration:
     delete:
       operationId: DeleteVoiceConnectorEmergencyCallingConfiguration
@@ -1311,7 +1311,7 @@ paths:
                 $ref: '#/components/schemas/UpdateVoiceConnectorGroupResponse'
       x-stackql-resource: voice_connector_groups
       x-stackql-method: update_voice_connector_group
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /voice-connectors/{voice_connector_id}/origination:
     delete:
       operationId: DeleteVoiceConnectorOrigination
@@ -1704,7 +1704,7 @@ paths:
                 $ref: '#/components/schemas/UpdateVoiceProfileResponse'
       x-stackql-resource: voice_profiles
       x-stackql-method: update_voice_profile
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /voice-profile-domains/{voice_profile_domain_id}:
     delete:
       operationId: DeleteVoiceProfileDomain
@@ -1773,7 +1773,7 @@ paths:
                 $ref: '#/components/schemas/UpdateVoiceProfileDomainResponse'
       x-stackql-resource: voice_profile_domains
       x-stackql-method: update_voice_profile_domain
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /voice-connectors/{voice_connector_id}?operation=disassociate-phone-numbers:
     post:
       operationId: DisassociatePhoneNumbersFromVoiceConnector
@@ -1874,7 +1874,7 @@ paths:
           description: Success
       x-stackql-resource: global_settings
       x-stackql-method: update_global_settings
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /phone-number-orders/{phone_number_order_id}:
     get:
       operationId: GetPhoneNumberOrder
@@ -1936,7 +1936,7 @@ paths:
           description: Success
       x-stackql-resource: phone_number_settings
       x-stackql-method: update_phone_number_settings
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /sip-media-applications/{sip_media_application_id}/alexa-skill-configuration:
     get:
       operationId: GetSipMediaApplicationAlexaSkillConfiguration

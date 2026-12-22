@@ -167,7 +167,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_authorizer"><CopyableCode code="update_authorizer" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-authorizer_name"><code>authorizer_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an authorizer. Requires permission to access the UpdateAuthorizer action.</td>
@@ -361,7 +361,7 @@ authorizer_name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_authorizer"
@@ -374,7 +374,7 @@ authorizer_name
 Updates an authorizer. Requires permission to access the UpdateAuthorizer action.
 
 ```sql
-UPDATE aws.iot.authorizers
+REPLACE aws.iot.authorizers
 SET 
 authorizerFunctionArn = '{{ authorizerFunctionArn }}',
 tokenKeyName = '{{ tokenKeyName }}',

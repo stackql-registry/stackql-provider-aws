@@ -186,18 +186,18 @@ The following methods are available for this resource:
     <td>Creates a trust anchor to establish trust between IAM Roles Anywhere and your certificate authority (CA). You can define a trust anchor as a reference to an Private Certificate Authority (Private CA) or by uploading a CA certificate. Your Amazon Web Services workloads can authenticate with the trust anchor using certificates issued by the CA in exchange for temporary Amazon Web Services credentials. Required permissions: rolesanywhere:CreateTrustAnchor.</td>
 </tr>
 <tr>
+    <td><a href="#put_notification_settings"><CopyableCode code="put_notification_settings" /></a></td>
+    <td><CopyableCode code="update" /></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-trustAnchorId"><code>trustAnchorId</code></a>, <a href="#parameter-notificationSettings"><code>notificationSettings</code></a></td>
+    <td></td>
+    <td>Attaches a list of notification settings to a trust anchor. A notification setting includes information such as event name, threshold, status of the notification setting, and the channel to notify. Required permissions: rolesanywhere:PutNotificationSettings.</td>
+</tr>
+<tr>
     <td><a href="#update_trust_anchor"><CopyableCode code="update_trust_anchor" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-trust_anchor_id"><code>trust_anchor_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a trust anchor. You establish trust between IAM Roles Anywhere and your certificate authority (CA) by configuring a trust anchor. You can define a trust anchor as a reference to an Private Certificate Authority (Private CA) or by uploading a CA certificate. Your Amazon Web Services workloads can authenticate with the trust anchor using certificates issued by the CA in exchange for temporary Amazon Web Services credentials. Required permissions: rolesanywhere:UpdateTrustAnchor.</td>
-</tr>
-<tr>
-    <td><a href="#put_notification_settings"><CopyableCode code="put_notification_settings" /></a></td>
-    <td><CopyableCode code="replace" /></td>
-    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-trustAnchorId"><code>trustAnchorId</code></a>, <a href="#parameter-notificationSettings"><code>notificationSettings</code></a></td>
-    <td></td>
-    <td>Attaches a list of notification settings to a trust anchor. A notification setting includes information such as event name, threshold, status of the notification setting, and the channel to notify. Required permissions: rolesanywhere:PutNotificationSettings.</td>
 </tr>
 <tr>
     <td><a href="#delete_trust_anchor"><CopyableCode code="delete_trust_anchor" /></a></td>
@@ -392,11 +392,29 @@ trust_anchor
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="update_trust_anchor"
+    defaultValue="put_notification_settings"
     values={[
+        { label: 'put_notification_settings', value: 'put_notification_settings' },
         { label: 'update_trust_anchor', value: 'update_trust_anchor' }
     ]}
 >
+<TabItem value="put_notification_settings">
+
+Attaches a list of notification settings to a trust anchor. A notification setting includes information such as event name, threshold, status of the notification setting, and the channel to notify. Required permissions: rolesanywhere:PutNotificationSettings.
+
+```sql
+UPDATE aws.rolesanywhere.trust_anchors
+SET 
+trustAnchorId = '{{ trustAnchorId }}',
+notificationSettings = '{{ notificationSettings }}'
+WHERE 
+region = '{{ region }}' --required
+AND trustAnchorId = '{{ trustAnchorId }}' --required
+AND notificationSettings = '{{ notificationSettings }}' --required
+RETURNING
+trust_anchor;
+```
+</TabItem>
 <TabItem value="update_trust_anchor">
 
 Updates a trust anchor. You establish trust between IAM Roles Anywhere and your certificate authority (CA) by configuring a trust anchor. You can define a trust anchor as a reference to an Private Certificate Authority (Private CA) or by uploading a CA certificate. Your Amazon Web Services workloads can authenticate with the trust anchor using certificates issued by the CA in exchange for temporary Amazon Web Services credentials. Required permissions: rolesanywhere:UpdateTrustAnchor.
@@ -409,34 +427,6 @@ source = '{{ source }}'
 WHERE 
 trust_anchor_id = '{{ trust_anchor_id }}' --required
 AND region = '{{ region }}' --required
-RETURNING
-trust_anchor;
-```
-</TabItem>
-</Tabs>
-
-
-## `REPLACE` examples
-
-<Tabs
-    defaultValue="put_notification_settings"
-    values={[
-        { label: 'put_notification_settings', value: 'put_notification_settings' }
-    ]}
->
-<TabItem value="put_notification_settings">
-
-Attaches a list of notification settings to a trust anchor. A notification setting includes information such as event name, threshold, status of the notification setting, and the channel to notify. Required permissions: rolesanywhere:PutNotificationSettings.
-
-```sql
-REPLACE aws.rolesanywhere.trust_anchors
-SET 
-trustAnchorId = '{{ trustAnchorId }}',
-notificationSettings = '{{ notificationSettings }}'
-WHERE 
-region = '{{ region }}' --required
-AND trustAnchorId = '{{ trustAnchorId }}' --required
-AND notificationSettings = '{{ notificationSettings }}' --required
 RETURNING
 trust_anchor;
 ```

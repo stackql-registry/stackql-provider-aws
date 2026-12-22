@@ -743,7 +743,7 @@ paths:
                 $ref: '#/components/schemas/UpdateApplicationResponse'
       x-stackql-resource: applications
       x-stackql-method: update_application
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /2021-01-01/opensearch/domain/{domain_name}/dataSource/{data_source_name}:
     delete:
       operationId: DeleteDataSource
@@ -839,7 +839,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDataSourceResponse'
       x-stackql-resource: data_sources
       x-stackql-method: update_data_source
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /2021-01-01/opensearch/directQueryDataSource/{data_source_name}:
     delete:
       operationId: DeleteDirectQueryDataSource
@@ -914,7 +914,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDirectQueryDataSourceResponse'
       x-stackql-resource: direct_query_data_sources
       x-stackql-method: update_direct_query_data_source
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /2021-01-01/opensearch/domain/{domain_name}:
     delete:
       operationId: DeleteDomain
@@ -1070,7 +1070,7 @@ paths:
                 $ref: '#/components/schemas/UpdateIndexResponse'
       x-stackql-resource: indexes
       x-stackql-method: update_index
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /2021-01-01/opensearch/cc/outboundConnection/{connection_id}:
     delete:
       operationId: DeleteOutboundConnection
@@ -2958,7 +2958,7 @@ paths:
                 $ref: '#/components/schemas/UpdateScheduledActionResponse'
       x-stackql-resource: scheduled_actions
       x-stackql-method: update_scheduled_action
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /2021-01-01/opensearch/vpcEndpoints/update:
     post:
       operationId: UpdateVpcEndpoint

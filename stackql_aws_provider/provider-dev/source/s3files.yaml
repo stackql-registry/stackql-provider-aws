@@ -467,7 +467,7 @@ paths:
                 $ref: '#/components/schemas/UpdateMountTargetResponse'
       x-stackql-resource: mount_targets
       x-stackql-method: update_mount_target
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /file-systems/{file_system_id}/synchronization-configuration:
     get:
       operationId: GetSynchronizationConfiguration

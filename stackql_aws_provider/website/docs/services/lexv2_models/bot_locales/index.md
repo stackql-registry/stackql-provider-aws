@@ -232,7 +232,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_bot_locale"><CopyableCode code="update_bot_locale" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-bot_id"><code>bot_id</code></a>, <a href="#parameter-bot_version"><code>bot_version</code></a>, <a href="#parameter-locale_id"><code>locale_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-nluIntentConfidenceThreshold"><code>nluIntentConfidenceThreshold</code></a></td>
     <td></td>
     <td>Updates the settings that a bot has for a specific locale.</td>
@@ -508,7 +508,7 @@ voice_settings
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_bot_locale"
@@ -521,7 +521,7 @@ voice_settings
 Updates the settings that a bot has for a specific locale.
 
 ```sql
-UPDATE aws.lexv2_models.bot_locales
+REPLACE aws.lexv2_models.bot_locales
 SET 
 description = '{{ description }}',
 nluIntentConfidenceThreshold = {{ nluIntentConfidenceThreshold }},

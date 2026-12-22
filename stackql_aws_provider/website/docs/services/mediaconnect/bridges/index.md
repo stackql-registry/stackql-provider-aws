@@ -196,14 +196,14 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_bridge_state"><CopyableCode code="update_bridge_state" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-bridge_arn"><code>bridge_arn</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-DesiredState"><code>DesiredState</code></a></td>
     <td></td>
     <td>Updates the bridge state.</td>
 </tr>
 <tr>
     <td><a href="#update_bridge"><CopyableCode code="update_bridge" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-bridge_arn"><code>bridge_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the bridge.</td>
@@ -456,9 +456,7 @@ bridge
     defaultValue="remove_bridge_output"
     values={[
         { label: 'remove_bridge_output', value: 'remove_bridge_output' },
-        { label: 'remove_bridge_source', value: 'remove_bridge_source' },
-        { label: 'update_bridge_state', value: 'update_bridge_state' },
-        { label: 'update_bridge', value: 'update_bridge' }
+        { label: 'remove_bridge_source', value: 'remove_bridge_source' }
     ]}
 >
 <TabItem value="remove_bridge_output">
@@ -495,12 +493,24 @@ bridge_arn,
 source_name;
 ```
 </TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="update_bridge_state"
+    values={[
+        { label: 'update_bridge_state', value: 'update_bridge_state' },
+        { label: 'update_bridge', value: 'update_bridge' }
+    ]}
+>
 <TabItem value="update_bridge_state">
 
 Updates the bridge state.
 
 ```sql
-UPDATE aws.mediaconnect.bridges
+REPLACE aws.mediaconnect.bridges
 SET 
 DesiredState = '{{ DesiredState }}'
 WHERE 
@@ -517,7 +527,7 @@ desired_state;
 Updates the bridge.
 
 ```sql
-UPDATE aws.mediaconnect.bridges
+REPLACE aws.mediaconnect.bridges
 SET 
 EgressGatewayBridge = '{{ EgressGatewayBridge }}',
 IngressGatewayBridge = '{{ IngressGatewayBridge }}',

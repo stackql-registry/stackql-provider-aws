@@ -222,7 +222,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_mount_target"><CopyableCode code="update_mount_target" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-mount_target_id"><code>mount_target_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-securityGroups"><code>securityGroups</code></a></td>
     <td></td>
     <td>Updates the mount target resource, specifically security group configurations.</td>
@@ -420,7 +420,7 @@ vpc_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_mount_target"
@@ -433,7 +433,7 @@ vpc_id
 Updates the mount target resource, specifically security group configurations.
 
 ```sql
-UPDATE aws.s3files.mount_targets
+REPLACE aws.s3files.mount_targets
 SET 
 securityGroups = '{{ securityGroups }}'
 WHERE 

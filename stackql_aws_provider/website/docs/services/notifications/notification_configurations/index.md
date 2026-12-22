@@ -177,7 +177,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_notification_configuration"><CopyableCode code="update_notification_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-arn"><code>arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a NotificationConfiguration.</td>
@@ -359,7 +359,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_notification_configuration"
@@ -372,7 +372,7 @@ status
 Updates a NotificationConfiguration.
 
 ```sql
-UPDATE aws.notifications.notification_configurations
+REPLACE aws.notifications.notification_configurations
 SET 
 name = '{{ name }}',
 description = '{{ description }}',

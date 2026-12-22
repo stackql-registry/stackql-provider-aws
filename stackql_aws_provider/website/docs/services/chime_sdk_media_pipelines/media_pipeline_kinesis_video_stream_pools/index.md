@@ -157,7 +157,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_media_pipeline_kinesis_video_stream_pool"><CopyableCode code="update_media_pipeline_kinesis_video_stream_pool" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-identifier"><code>identifier</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an Amazon Kinesis Video Stream pool in a media pipeline.</td>
@@ -315,7 +315,7 @@ kinesis_video_stream_pool_configuration
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_media_pipeline_kinesis_video_stream_pool"
@@ -328,7 +328,7 @@ kinesis_video_stream_pool_configuration
 Updates an Amazon Kinesis Video Stream pool in a media pipeline.
 
 ```sql
-UPDATE aws.chime_sdk_media_pipelines.media_pipeline_kinesis_video_stream_pools
+REPLACE aws.chime_sdk_media_pipelines.media_pipeline_kinesis_video_stream_pools
 SET 
 StreamConfiguration = '{{ StreamConfiguration }}'
 WHERE 

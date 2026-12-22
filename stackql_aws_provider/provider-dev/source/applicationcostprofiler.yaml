@@ -98,7 +98,7 @@ paths:
                 $ref: '#/components/schemas/UpdateReportDefinitionResult'
       x-stackql-resource: report_definitions
       x-stackql-method: update_report_definition
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /importApplicationUsage:
     post:
       operationId: ImportApplicationUsage

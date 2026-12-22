@@ -192,7 +192,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_pipeline"><CopyableCode code="update_pipeline" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-workspace_name"><code>workspace_name</code></a>, <a href="#parameter-pipeline_name"><code>pipeline_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing pipeline in the specified workspace. Only the fields provided in the request are updated; fields not included in the request are preserved unchanged. You can update the pipeline description, environment variables, and the list of compute nodes independently.</td>
@@ -409,7 +409,7 @@ version
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_pipeline"
@@ -422,7 +422,7 @@ version
 Updates an existing pipeline in the specified workspace. Only the fields provided in the request are updated; fields not included in the request are preserved unchanged. You can update the pipeline description, environment variables, and the list of compute nodes independently.
 
 ```sql
-UPDATE aws.iotsitewise.pipelines
+REPLACE aws.iotsitewise.pipelines
 SET 
 description = '{{ description }}',
 environmentVariables = '{{ environmentVariables }}',

@@ -152,7 +152,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_app_instance_user"><CopyableCode code="update_app_instance_user" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-app_instance_user_arn"><code>app_instance_user_arn</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-Name"><code>Name</code></a>, <a href="#parameter-Metadata"><code>Metadata</code></a></td>
     <td></td>
     <td>Updates the details of an AppInstanceUser. You can update names and metadata.</td>
@@ -334,12 +334,13 @@ app_instance_user_arn
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_app_instance_user"
     values={[
-        { label: 'update_app_instance_user', value: 'update_app_instance_user' }
+        { label: 'update_app_instance_user', value: 'update_app_instance_user' },
+        { label: 'put_app_instance_user_expiration_settings', value: 'put_app_instance_user_expiration_settings' }
     ]}
 >
 <TabItem value="update_app_instance_user">
@@ -347,7 +348,7 @@ app_instance_user_arn
 Updates the details of an AppInstanceUser. You can update names and metadata.
 
 ```sql
-UPDATE aws.chime_sdk_identity.app_instance_users
+REPLACE aws.chime_sdk_identity.app_instance_users
 SET 
 Name = '{{ Name }}',
 Metadata = '{{ Metadata }}'
@@ -360,17 +361,6 @@ RETURNING
 app_instance_user_arn;
 ```
 </TabItem>
-</Tabs>
-
-
-## `REPLACE` examples
-
-<Tabs
-    defaultValue="put_app_instance_user_expiration_settings"
-    values={[
-        { label: 'put_app_instance_user_expiration_settings', value: 'put_app_instance_user_expiration_settings' }
-    ]}
->
 <TabItem value="put_app_instance_user_expiration_settings">
 
 Sets the number of days before the AppInstanceUser is automatically deleted. A background process deletes expired AppInstanceUsers within 6 hours of expiration. Actual deletion times may vary. Expired AppInstanceUsers that have not yet been deleted appear as active, and you can update their expiration settings. The system honors the new settings.

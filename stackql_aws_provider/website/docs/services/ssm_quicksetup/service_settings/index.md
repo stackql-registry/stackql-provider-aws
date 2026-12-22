@@ -83,7 +83,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_service_settings"><CopyableCode code="update_service_settings" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates settings configured for Quick Setup.</td>
@@ -135,7 +135,7 @@ WHERE region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_service_settings"
@@ -148,7 +148,7 @@ WHERE region = '{{ region }}' -- required
 Updates settings configured for Quick Setup.
 
 ```sql
-UPDATE aws.ssm_quicksetup.service_settings
+REPLACE aws.ssm_quicksetup.service_settings
 SET 
 ExplorerEnablingRoleArn = '{{ ExplorerEnablingRoleArn }}'
 WHERE 

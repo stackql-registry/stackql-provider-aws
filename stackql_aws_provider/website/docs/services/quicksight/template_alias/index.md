@@ -100,7 +100,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_template_alias"><CopyableCode code="update_template_alias" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-template_id"><code>template_id</code></a>, <a href="#parameter-alias_name"><code>alias_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-TemplateVersionNumber"><code>TemplateVersionNumber</code></a></td>
     <td></td>
     <td>Updates the template alias of a template.</td>
@@ -238,7 +238,7 @@ template_alias
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_template_alias"
@@ -251,7 +251,7 @@ template_alias
 Updates the template alias of a template.
 
 ```sql
-UPDATE aws.quicksight.template_alias
+REPLACE aws.quicksight.template_alias
 SET 
 TemplateVersionNumber = {{ TemplateVersionNumber }}
 WHERE 

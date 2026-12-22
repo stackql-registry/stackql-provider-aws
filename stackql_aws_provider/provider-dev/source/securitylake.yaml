@@ -161,7 +161,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDataLakeResponse'
       x-stackql-resource: data_lakes
       x-stackql-method: update_data_lake
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/datalake/exceptions/subscription:
     post:
       operationId: CreateDataLakeExceptionSubscription
@@ -252,7 +252,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDataLakeExceptionSubscriptionResponse'
       x-stackql-resource: data_lake_exception_subscriptions
       x-stackql-method: update_data_lake_exception_subscription
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/datalake/organization/configuration:
     post:
       operationId: CreateDataLakeOrganizationConfiguration
@@ -450,7 +450,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSubscriberNotificationResponse'
       x-stackql-resource: subscribers
       x-stackql-method: update_subscriber_notification
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/datalake/logsources/aws/delete:
     post:
       operationId: DeleteAwsLogSource
@@ -649,7 +649,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSubscriberResponse'
       x-stackql-resource: subscribers
       x-stackql-method: update_subscriber
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/datalake/delegate:
     delete:
       operationId: DeregisterDataLakeDelegatedAdministrator

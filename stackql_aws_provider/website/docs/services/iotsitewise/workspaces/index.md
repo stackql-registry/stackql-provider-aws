@@ -167,7 +167,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_workspace"><CopyableCode code="update_workspace" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-workspace_name"><code>workspace_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a workspace. You can update only workspaces in the ACTIVE or FAILED state. Fields that you omit from the request are left unchanged. To recover a workspace in the FAILED state, call this operation and supply its encryption configuration again.</td>
@@ -393,7 +393,7 @@ workspace_status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_workspace"
@@ -406,7 +406,7 @@ workspace_status
 Updates a workspace. You can update only workspaces in the ACTIVE or FAILED state. Fields that you omit from the request are left unchanged. To recover a workspace in the FAILED state, call this operation and supply its encryption configuration again.
 
 ```sql
-UPDATE aws.iotsitewise.workspaces
+REPLACE aws.iotsitewise.workspaces
 SET 
 workspaceDescription = '{{ workspaceDescription }}',
 encryptionConfiguration = '{{ encryptionConfiguration }}',

@@ -212,7 +212,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_pipeline"><CopyableCode code="update_pipeline" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-pipeline_name"><code>pipeline_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an OpenSearch Ingestion pipeline. For more information, see Updating Amazon OpenSearch Ingestion pipelines.</td>
@@ -422,7 +422,7 @@ pipeline
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_pipeline"
@@ -435,7 +435,7 @@ pipeline
 Updates an OpenSearch Ingestion pipeline. For more information, see Updating Amazon OpenSearch Ingestion pipelines.
 
 ```sql
-UPDATE aws.osis.pipelines
+REPLACE aws.osis.pipelines
 SET 
 MinUnits = {{ MinUnits }},
 MaxUnits = {{ MaxUnits }},

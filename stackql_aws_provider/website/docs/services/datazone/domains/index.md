@@ -283,7 +283,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_domain"><CopyableCode code="update_domain" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-identifier"><code>identifier</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td><a href="#parameter-clientToken"><code>clientToken</code></a></td>
     <td>Updates a Amazon DataZone domain.</td>
@@ -614,8 +614,7 @@ tags
     defaultValue="associate_governed_terms"
     values={[
         { label: 'associate_governed_terms', value: 'associate_governed_terms' },
-        { label: 'update_root_domain_unit_owner', value: 'update_root_domain_unit_owner' },
-        { label: 'update_domain', value: 'update_domain' }
+        { label: 'update_root_domain_unit_owner', value: 'update_root_domain_unit_owner' }
     ]}
 >
 <TabItem value="associate_governed_terms">
@@ -651,12 +650,23 @@ AND currentOwner = '{{ currentOwner }}' --required
 AND newOwner = '{{ newOwner }}' --required;
 ```
 </TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="update_domain"
+    values={[
+        { label: 'update_domain', value: 'update_domain' }
+    ]}
+>
 <TabItem value="update_domain">
 
 Updates a Amazon DataZone domain.
 
 ```sql
-UPDATE aws.datazone.domains
+REPLACE aws.datazone.domains
 SET 
 description = '{{ description }}',
 singleSignOn = '{{ singleSignOn }}',

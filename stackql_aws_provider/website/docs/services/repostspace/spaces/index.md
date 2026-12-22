@@ -319,7 +319,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_space"><CopyableCode code="update_space" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-space_id"><code>space_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Modifies an existing AWS re:Post Private private re:Post.</td>
@@ -579,7 +579,7 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_space"
@@ -592,7 +592,7 @@ SELECT
 Modifies an existing AWS re:Post Private private re:Post.
 
 ```sql
-UPDATE aws.repostspace.spaces
+REPLACE aws.repostspace.spaces
 SET 
 description = '{{ description }}',
 tier = '{{ tier }}',

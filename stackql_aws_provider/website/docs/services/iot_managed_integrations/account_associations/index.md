@@ -199,7 +199,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_account_association"><CopyableCode code="update_account_association" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-account_association_id"><code>account_association_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the properties of an existing account association.</td>
@@ -422,7 +422,7 @@ o_auth_authorization_url
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_account_association"
@@ -435,7 +435,7 @@ o_auth_authorization_url
 Updates the properties of an existing account association.
 
 ```sql
-UPDATE aws.iot_managed_integrations.account_associations
+REPLACE aws.iot_managed_integrations.account_associations
 SET 
 Name = '{{ Name }}',
 Description = '{{ Description }}'

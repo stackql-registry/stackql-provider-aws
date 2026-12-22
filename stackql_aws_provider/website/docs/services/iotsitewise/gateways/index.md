@@ -182,7 +182,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_gateway"><CopyableCode code="update_gateway" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-gateway_id"><code>gateway_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-gatewayName"><code>gatewayName</code></a></td>
     <td></td>
     <td>Updates a gateway's name.</td>
@@ -351,7 +351,7 @@ gateway_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_gateway"
@@ -364,7 +364,7 @@ gateway_id
 Updates a gateway's name.
 
 ```sql
-UPDATE aws.iotsitewise.gateways
+REPLACE aws.iotsitewise.gateways
 SET 
 gatewayName = '{{ gatewayName }}'
 WHERE 

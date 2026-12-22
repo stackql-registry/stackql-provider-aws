@@ -140,7 +140,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_in_app_template"><CopyableCode code="update_in_app_template" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-template-name"><code>template-name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-InAppTemplateRequest"><code>InAppTemplateRequest</code></a></td>
     <td><a href="#parameter-create-new-version"><code>create-new-version</code></a>, <a href="#parameter-version"><code>version</code></a></td>
     <td>Updates an existing message template for messages sent through the in-app message channel.</td>
@@ -324,7 +324,7 @@ template_create_message_body
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_in_app_template"
@@ -337,7 +337,7 @@ template_create_message_body
 Updates an existing message template for messages sent through the in-app message channel.
 
 ```sql
-UPDATE aws.pinpoint.in_app_templates
+REPLACE aws.pinpoint.in_app_templates
 SET 
 InAppTemplateRequest = '{{ InAppTemplateRequest }}'
 WHERE 

@@ -181,20 +181,6 @@ The following methods are available for this resource:
     <td>Creates a FUOTA task.</td>
 </tr>
 <tr>
-    <td><a href="#associate_multicast_group_with_fuota_task"><CopyableCode code="associate_multicast_group_with_fuota_task" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-MulticastGroupId"><code>MulticastGroupId</code></a></td>
-    <td></td>
-    <td>Associate a multicast group with a FUOTA task.</td>
-</tr>
-<tr>
-    <td><a href="#associate_wireless_device_with_fuota_task"><CopyableCode code="associate_wireless_device_with_fuota_task" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-WirelessDeviceId"><code>WirelessDeviceId</code></a></td>
-    <td></td>
-    <td>Associate a wireless device with a FUOTA task.</td>
-</tr>
-<tr>
     <td><a href="#disassociate_multicast_group_from_fuota_task"><CopyableCode code="disassociate_multicast_group_from_fuota_task" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-multicast_group_id"><code>multicast_group_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
@@ -214,6 +200,20 @@ The following methods are available for this resource:
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates properties of a FUOTA task.</td>
+</tr>
+<tr>
+    <td><a href="#associate_multicast_group_with_fuota_task"><CopyableCode code="associate_multicast_group_with_fuota_task" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-MulticastGroupId"><code>MulticastGroupId</code></a></td>
+    <td></td>
+    <td>Associate a multicast group with a FUOTA task.</td>
+</tr>
+<tr>
+    <td><a href="#associate_wireless_device_with_fuota_task"><CopyableCode code="associate_wireless_device_with_fuota_task" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-WirelessDeviceId"><code>WirelessDeviceId</code></a></td>
+    <td></td>
+    <td>Associate a wireless device with a FUOTA task.</td>
 </tr>
 <tr>
     <td><a href="#delete_fuota_task"><CopyableCode code="delete_fuota_task" /></a></td>
@@ -434,43 +434,13 @@ id
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="associate_multicast_group_with_fuota_task"
+    defaultValue="disassociate_multicast_group_from_fuota_task"
     values={[
-        { label: 'associate_multicast_group_with_fuota_task', value: 'associate_multicast_group_with_fuota_task' },
-        { label: 'associate_wireless_device_with_fuota_task', value: 'associate_wireless_device_with_fuota_task' },
         { label: 'disassociate_multicast_group_from_fuota_task', value: 'disassociate_multicast_group_from_fuota_task' },
         { label: 'disassociate_wireless_device_from_fuota_task', value: 'disassociate_wireless_device_from_fuota_task' },
         { label: 'update_fuota_task', value: 'update_fuota_task' }
     ]}
 >
-<TabItem value="associate_multicast_group_with_fuota_task">
-
-Associate a multicast group with a FUOTA task.
-
-```sql
-UPDATE aws.iotwireless.fuota_tasks
-SET 
-MulticastGroupId = '{{ MulticastGroupId }}'
-WHERE 
-id = '{{ id }}' --required
-AND region = '{{ region }}' --required
-AND MulticastGroupId = '{{ MulticastGroupId }}' --required;
-```
-</TabItem>
-<TabItem value="associate_wireless_device_with_fuota_task">
-
-Associate a wireless device with a FUOTA task.
-
-```sql
-UPDATE aws.iotwireless.fuota_tasks
-SET 
-WirelessDeviceId = '{{ WirelessDeviceId }}'
-WHERE 
-id = '{{ id }}' --required
-AND region = '{{ region }}' --required
-AND WirelessDeviceId = '{{ WirelessDeviceId }}' --required;
-```
-</TabItem>
 <TabItem value="disassociate_multicast_group_from_fuota_task">
 
 Disassociates a multicast group from a FUOTA task.
@@ -518,6 +488,46 @@ Descriptor = '{{ Descriptor }}'
 WHERE 
 id = '{{ id }}' --required
 AND region = '{{ region }}' --required;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_multicast_group_with_fuota_task"
+    values={[
+        { label: 'associate_multicast_group_with_fuota_task', value: 'associate_multicast_group_with_fuota_task' },
+        { label: 'associate_wireless_device_with_fuota_task', value: 'associate_wireless_device_with_fuota_task' }
+    ]}
+>
+<TabItem value="associate_multicast_group_with_fuota_task">
+
+Associate a multicast group with a FUOTA task.
+
+```sql
+REPLACE aws.iotwireless.fuota_tasks
+SET 
+MulticastGroupId = '{{ MulticastGroupId }}'
+WHERE 
+id = '{{ id }}' --required
+AND region = '{{ region }}' --required
+AND MulticastGroupId = '{{ MulticastGroupId }}' --required;
+```
+</TabItem>
+<TabItem value="associate_wireless_device_with_fuota_task">
+
+Associate a wireless device with a FUOTA task.
+
+```sql
+REPLACE aws.iotwireless.fuota_tasks
+SET 
+WirelessDeviceId = '{{ WirelessDeviceId }}'
+WHERE 
+id = '{{ id }}' --required
+AND region = '{{ region }}' --required
+AND WirelessDeviceId = '{{ WirelessDeviceId }}' --required;
 ```
 </TabItem>
 </Tabs>

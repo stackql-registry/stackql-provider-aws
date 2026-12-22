@@ -197,7 +197,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_data_source"><CopyableCode code="update_data_source" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-knowledge_base_id"><code>knowledge_base_id</code></a>, <a href="#parameter-data_source_id"><code>data_source_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-dataSourceConfiguration"><code>dataSourceConfiguration</code></a></td>
     <td></td>
     <td>Updates the configurations for a data source connector. You can't change the chunkingConfiguration after you create the data source connector. Specify the existing chunkingConfiguration.</td>
@@ -483,7 +483,7 @@ data_source
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_data_source"
@@ -496,7 +496,7 @@ data_source
 Updates the configurations for a data source connector. You can't change the chunkingConfiguration after you create the data source connector. Specify the existing chunkingConfiguration.
 
 ```sql
-UPDATE aws.bedrock_agent.data_sources
+REPLACE aws.bedrock_agent.data_sources
 SET 
 name = '{{ name }}',
 description = '{{ description }}',

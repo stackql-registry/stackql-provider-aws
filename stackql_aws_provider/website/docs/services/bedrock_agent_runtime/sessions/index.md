@@ -167,7 +167,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_session"><CopyableCode code="update_session" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-session_identifier"><code>session_identifier</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the metadata or encryption settings of a session. For more information about sessions, see Store and retrieve conversation history and context with Amazon Bedrock sessions.</td>
@@ -363,7 +363,7 @@ session_status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_session"
@@ -376,7 +376,7 @@ session_status
 Updates the metadata or encryption settings of a session. For more information about sessions, see Store and retrieve conversation history and context with Amazon Bedrock sessions.
 
 ```sql
-UPDATE aws.bedrock_agent_runtime.sessions
+REPLACE aws.bedrock_agent_runtime.sessions
 SET 
 sessionMetadata = '{{ sessionMetadata }}'
 WHERE 

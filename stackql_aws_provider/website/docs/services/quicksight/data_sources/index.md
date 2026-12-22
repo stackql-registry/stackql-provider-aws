@@ -249,7 +249,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_data_source"><CopyableCode code="update_data_source" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-data_source_id"><code>data_source_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a data source.</td>
@@ -822,7 +822,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_data_source"
@@ -835,7 +835,7 @@ status
 Updates a data source.
 
 ```sql
-UPDATE aws.quicksight.data_sources
+REPLACE aws.quicksight.data_sources
 SET 
 Name = '{{ Name }}',
 DataSourceParameters = '{{ DataSourceParameters }}',

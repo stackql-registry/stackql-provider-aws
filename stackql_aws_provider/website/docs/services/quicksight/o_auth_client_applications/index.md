@@ -162,7 +162,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_o_auth_client_application"><CopyableCode code="update_o_auth_client_application" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-o_auth_client_application_id"><code>o_auth_client_application_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an OAuthClientApplication.</td>
@@ -366,7 +366,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_o_auth_client_application"
@@ -379,7 +379,7 @@ status
 Updates an OAuthClientApplication.
 
 ```sql
-UPDATE aws.quicksight.o_auth_client_applications
+REPLACE aws.quicksight.o_auth_client_applications
 SET 
 Name = '{{ Name }}',
 ClientId = '{{ ClientId }}',

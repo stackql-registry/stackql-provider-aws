@@ -290,7 +290,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_reservation"><CopyableCode code="update_reservation" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-reservation_id"><code>reservation_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Update reservation.</td>
@@ -464,7 +464,7 @@ AND videoQuality = '{{ videoQuality }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_reservation"
@@ -477,7 +477,7 @@ AND videoQuality = '{{ videoQuality }}'
 Update reservation.
 
 ```sql
-UPDATE aws.medialive.reservations
+REPLACE aws.medialive.reservations
 SET 
 Name = '{{ Name }}',
 RenewalSettings = '{{ RenewalSettings }}'

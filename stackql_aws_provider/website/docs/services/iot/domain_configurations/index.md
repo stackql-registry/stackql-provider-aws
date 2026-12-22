@@ -192,7 +192,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_domain_configuration"><CopyableCode code="update_domain_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain_configuration_name"><code>domain_configuration_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates values stored in the domain configuration. Domain configurations for default endpoints can't be updated. Requires permission to access the UpdateDomainConfiguration action.</td>
@@ -412,7 +412,7 @@ domain_configuration_name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_domain_configuration"
@@ -425,7 +425,7 @@ domain_configuration_name
 Updates values stored in the domain configuration. Domain configurations for default endpoints can't be updated. Requires permission to access the UpdateDomainConfiguration action.
 
 ```sql
-UPDATE aws.iot.domain_configurations
+REPLACE aws.iot.domain_configurations
 SET 
 authorizerConfig = '{{ authorizerConfig }}',
 domainConfigurationStatus = '{{ domainConfigurationStatus }}',

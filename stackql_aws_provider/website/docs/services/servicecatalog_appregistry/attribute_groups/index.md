@@ -186,18 +186,18 @@ The following methods are available for this resource:
     <td>Creates a new attribute group as a container for user-defined attributes. This feature enables users to have full control over their cloud application's metadata in a rich machine-readable format to facilitate integration with automated workflows and third-party tools.</td>
 </tr>
 <tr>
-    <td><a href="#associate_attribute_group"><CopyableCode code="associate_attribute_group" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-application"><code>application</code></a>, <a href="#parameter-attribute_group"><code>attribute_group</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td></td>
-    <td>Associates an attribute group with an application to augment the application's metadata with the group's attributes. This feature enables applications to be described with user-defined details that are machine-readable, such as third-party integrations.</td>
-</tr>
-<tr>
     <td><a href="#update_attribute_group"><CopyableCode code="update_attribute_group" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-attribute_group"><code>attribute_group</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing attribute group with new details.</td>
+</tr>
+<tr>
+    <td><a href="#associate_attribute_group"><CopyableCode code="associate_attribute_group" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-application"><code>application</code></a>, <a href="#parameter-attribute_group"><code>attribute_group</code></a>, <a href="#parameter-region"><code>region</code></a></td>
+    <td></td>
+    <td>Associates an attribute group with an application to augment the application's metadata with the group's attributes. This feature enables applications to be described with user-defined details that are machine-readable, such as third-party integrations.</td>
 </tr>
 <tr>
     <td><a href="#delete_attribute_group"><CopyableCode code="delete_attribute_group" /></a></td>
@@ -371,29 +371,11 @@ attribute_group
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="associate_attribute_group"
+    defaultValue="update_attribute_group"
     values={[
-        { label: 'associate_attribute_group', value: 'associate_attribute_group' },
         { label: 'update_attribute_group', value: 'update_attribute_group' }
     ]}
 >
-<TabItem value="associate_attribute_group">
-
-Associates an attribute group with an application to augment the application's metadata with the group's attributes. This feature enables applications to be described with user-defined details that are machine-readable, such as third-party integrations.
-
-```sql
-UPDATE aws.servicecatalog_appregistry.attribute_groups
-SET 
--- No updatable properties
-WHERE 
-application = '{{ application }}' --required
-AND attribute_group = '{{ attribute_group }}' --required
-AND region = '{{ region }}' --required
-RETURNING
-application_arn,
-attribute_group_arn;
-```
-</TabItem>
 <TabItem value="update_attribute_group">
 
 Updates an existing attribute group with new details.
@@ -409,6 +391,34 @@ attribute_group = '{{ attribute_group }}' --required
 AND region = '{{ region }}' --required
 RETURNING
 attribute_group;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_attribute_group"
+    values={[
+        { label: 'associate_attribute_group', value: 'associate_attribute_group' }
+    ]}
+>
+<TabItem value="associate_attribute_group">
+
+Associates an attribute group with an application to augment the application's metadata with the group's attributes. This feature enables applications to be described with user-defined details that are machine-readable, such as third-party integrations.
+
+```sql
+REPLACE aws.servicecatalog_appregistry.attribute_groups
+SET 
+-- No updatable properties
+WHERE 
+application = '{{ application }}' --required
+AND attribute_group = '{{ attribute_group }}' --required
+AND region = '{{ region }}' --required
+RETURNING
+application_arn,
+attribute_group_arn;
 ```
 </TabItem>
 </Tabs>

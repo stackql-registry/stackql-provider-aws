@@ -147,7 +147,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_origin_access_control"><CopyableCode code="update_origin_access_control" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-OriginAccessControlConfig"><code>OriginAccessControlConfig</code></a></td>
     <td><a href="#parameter-If-Match"><code>If-Match</code></a></td>
     <td>Updates a CloudFront origin access control.</td>
@@ -298,7 +298,7 @@ origin_access_control_config
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_origin_access_control"
@@ -311,7 +311,7 @@ origin_access_control_config
 Updates a CloudFront origin access control.
 
 ```sql
-UPDATE aws.cloudfront.origin_access_controls
+REPLACE aws.cloudfront.origin_access_controls
 SET 
 OriginAccessControlConfig = '{{ OriginAccessControlConfig }}'
 WHERE 

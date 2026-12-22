@@ -326,7 +326,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_workspace"><CopyableCode code="update_workspace" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-workspace_id"><code>workspace_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Modifies an existing Amazon Managed Grafana workspace. If you use this operation and omit any optional parameters, the existing values of those parameters are not changed. To modify the user authentication methods that the workspace uses, such as SAML or IAM Identity Center, use UpdateWorkspaceAuthentication. To modify which users in the workspace have the Admin and Editor Grafana roles, use UpdatePermissions.</td>
@@ -657,8 +657,7 @@ workspace
 <Tabs
     defaultValue="associate_license"
     values={[
-        { label: 'associate_license', value: 'associate_license' },
-        { label: 'update_workspace', value: 'update_workspace' }
+        { label: 'associate_license', value: 'associate_license' }
     ]}
 >
 <TabItem value="associate_license">
@@ -678,12 +677,23 @@ RETURNING
 workspace;
 ```
 </TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="update_workspace"
+    values={[
+        { label: 'update_workspace', value: 'update_workspace' }
+    ]}
+>
 <TabItem value="update_workspace">
 
 Modifies an existing Amazon Managed Grafana workspace. If you use this operation and omit any optional parameters, the existing values of those parameters are not changed. To modify the user authentication methods that the workspace uses, such as SAML or IAM Identity Center, use UpdateWorkspaceAuthentication. To modify which users in the workspace have the Admin and Editor Grafana roles, use UpdatePermissions.
 
 ```sql
-UPDATE aws.grafana.workspaces
+REPLACE aws.grafana.workspaces
 SET 
 accountAccessType = '{{ accountAccessType }}',
 organizationRoleName = '{{ organizationRoleName }}',

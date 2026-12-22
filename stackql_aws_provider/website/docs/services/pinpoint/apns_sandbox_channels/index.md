@@ -138,7 +138,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_apns_sandbox_channel"><CopyableCode code="update_apns_sandbox_channel" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-application-id"><code>application-id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-APNSSandboxChannelRequest"><code>APNSSandboxChannelRequest</code></a></td>
     <td></td>
     <td>Enables the APNs sandbox channel for an application or updates the status and settings of the APNs sandbox channel for an application.</td>
@@ -214,7 +214,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_apns_sandbox_channel"
@@ -227,7 +227,7 @@ AND region = '{{ region }}' -- required
 Enables the APNs sandbox channel for an application or updates the status and settings of the APNs sandbox channel for an application.
 
 ```sql
-UPDATE aws.pinpoint.apns_sandbox_channels
+REPLACE aws.pinpoint.apns_sandbox_channels
 SET 
 APNSSandboxChannelRequest = '{{ APNSSandboxChannelRequest }}'
 WHERE 

@@ -88,7 +88,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#associate_bot"><CopyableCode code="associate_bot" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>This API is in preview release for Connect Customer and is subject to change. Allows the specified Connect Customer instance to access the specified Amazon Lex or Amazon Lex V2 bot.</td>
@@ -172,7 +172,7 @@ AND maxResults = '{{ maxResults }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="associate_bot"
@@ -185,7 +185,7 @@ AND maxResults = '{{ maxResults }}'
 This API is in preview release for Connect Customer and is subject to change. Allows the specified Connect Customer instance to access the specified Amazon Lex or Amazon Lex V2 bot.
 
 ```sql
-UPDATE aws.connect.bots
+REPLACE aws.connect.bots
 SET 
 LexBot = '{{ LexBot }}',
 LexV2Bot = '{{ LexV2Bot }}',

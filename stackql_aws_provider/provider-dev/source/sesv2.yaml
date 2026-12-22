@@ -682,7 +682,7 @@ paths:
                 $ref: '#/components/schemas/UpdateEmailIdentityPolicyResponse'
       x-stackql-resource: email_identity_policies
       x-stackql-method: update_email_identity_policy
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v2/email/templates:
     post:
       operationId: CreateEmailTemplate
@@ -1056,7 +1056,7 @@ paths:
                 $ref: '#/components/schemas/UpdateConfigurationSetEventDestinationResponse'
       x-stackql-resource: configuration_set_event_destinations
       x-stackql-method: update_configuration_set_event_destination
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v2/email/contact-lists/{contact_list_name}/contacts/{email_address}:
     delete:
       operationId: DeleteContact
@@ -1149,7 +1149,7 @@ paths:
                 $ref: '#/components/schemas/UpdateContactResponse'
       x-stackql-resource: contacts
       x-stackql-method: update_contact
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v2/email/contact-lists/{contact_list_name}:
     delete:
       operationId: DeleteContactList
@@ -1221,7 +1221,7 @@ paths:
                 $ref: '#/components/schemas/UpdateContactListResponse'
       x-stackql-resource: contact_lists
       x-stackql-method: update_contact_list
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v2/email/custom-verification-email-templates/{template_name}:
     delete:
       operationId: DeleteCustomVerificationEmailTemplate
@@ -1311,7 +1311,7 @@ paths:
                 $ref: '#/components/schemas/UpdateCustomVerificationEmailTemplateResponse'
       x-stackql-resource: custom_verification_email_templates
       x-stackql-method: update_custom_verification_email_template
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v2/email/dedicated-ip-pools/{pool_name}:
     delete:
       operationId: DeleteDedicatedIpPool
@@ -1470,7 +1470,7 @@ paths:
                 $ref: '#/components/schemas/UpdateEmailTemplateResponse'
       x-stackql-resource: email_templates
       x-stackql-method: update_email_template
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v2/email/multi-region-endpoints/{endpoint_name}:
     delete:
       operationId: DeleteMultiRegionEndpoint
@@ -3464,7 +3464,7 @@ paths:
                 $ref: '#/components/schemas/UpdateReputationEntityCustomerManagedStatusResponse'
       x-stackql-resource: reputation_entities
       x-stackql-method: update_reputation_entity_customer_managed_status
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v2/email/reputation/entities/{reputation_entity_type}/{reputation_entity_reference}/policy:
     put:
       operationId: UpdateReputationEntityPolicy
@@ -3506,7 +3506,7 @@ paths:
                 $ref: '#/components/schemas/UpdateReputationEntityPolicyResponse'
       x-stackql-resource: reputation_entities
       x-stackql-method: update_reputation_entity_policy
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
 components:
   parameters:
     X-Amz-Content-Sha256:

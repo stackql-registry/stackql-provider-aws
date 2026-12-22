@@ -169,7 +169,7 @@ paths:
                 $ref: '#/components/schemas/UpdatePipeResponse'
       x-stackql-resource: pipes
       x-stackql-method: update_pipe
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/pipes:
     get:
       operationId: ListPipes

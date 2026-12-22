@@ -221,7 +221,7 @@ paths:
                 $ref: '#/components/schemas/UpdateComponentTypeResponse'
       x-stackql-resource: component_types
       x-stackql-method: update_component_type
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /workspaces/{workspace_id}/entities:
     post:
       operationId: CreateEntity
@@ -516,7 +516,7 @@ paths:
                 $ref: '#/components/schemas/UpdateWorkspaceResponse'
       x-stackql-resource: workspaces
       x-stackql-method: update_workspace
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /workspaces/{workspace_id}/entities/{entity_id}:
     delete:
       operationId: DeleteEntity
@@ -618,7 +618,7 @@ paths:
                 $ref: '#/components/schemas/UpdateEntityResponse'
       x-stackql-resource: entities
       x-stackql-method: update_entity
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /workspaces/{workspace_id}/scenes/{scene_id}:
     delete:
       operationId: DeleteScene
@@ -712,7 +712,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSceneResponse'
       x-stackql-resource: scenes
       x-stackql-method: update_scene
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /queries/execution:
     post:
       operationId: ExecuteQuery

@@ -127,7 +127,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_safety_rule"><CopyableCode code="update_safety_rule" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Update a safety rule (an assertion rule or gating rule). You can only update the name and the waiting period for a safety rule. To make other updates, delete the safety rule and create a new one.</td>
@@ -304,7 +304,7 @@ gating_rule
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_safety_rule"
@@ -317,7 +317,7 @@ gating_rule
 Update a safety rule (an assertion rule or gating rule). You can only update the name and the waiting period for a safety rule. To make other updates, delete the safety rule and create a new one.
 
 ```sql
-UPDATE aws.route53_recovery_control_config.safety_rules
+REPLACE aws.route53_recovery_control_config.safety_rules
 SET 
 AssertionRuleUpdate = '{{ AssertionRuleUpdate }}',
 GatingRuleUpdate = '{{ GatingRuleUpdate }}'

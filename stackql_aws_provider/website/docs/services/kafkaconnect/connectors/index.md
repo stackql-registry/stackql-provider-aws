@@ -277,7 +277,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_connector"><CopyableCode code="update_connector" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-connector_arn"><code>connector_arn</code></a>, <a href="#parameter-currentVersion"><code>currentVersion</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the specified connector. For request body, specify only one parameter: either capacity or connectorConfiguration.</td>
@@ -563,7 +563,7 @@ connector_state
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_connector"
@@ -576,7 +576,7 @@ connector_state
 Updates the specified connector. For request body, specify only one parameter: either capacity or connectorConfiguration.
 
 ```sql
-UPDATE aws.kafkaconnect.connectors
+REPLACE aws.kafkaconnect.connectors
 SET 
 capacity = '{{ capacity }}',
 connectorConfiguration = '{{ connectorConfiguration }}'

@@ -61,7 +61,7 @@ paths:
                 $ref: '#/components/schemas/AssociateMemberToFarmResponse'
       x-stackql-resource: farms
       x-stackql-method: associate_member_to_farm
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateMemberFromFarm
       description: Disassociates a member from a farm.
@@ -139,7 +139,7 @@ paths:
                 $ref: '#/components/schemas/AssociateMemberToFleetResponse'
       x-stackql-resource: fleets
       x-stackql-method: associate_member_to_fleet
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateMemberFromFleet
       description: Disassociates a member from a fleet.
@@ -229,7 +229,7 @@ paths:
                 $ref: '#/components/schemas/AssociateMemberToJobResponse'
       x-stackql-resource: jobs
       x-stackql-method: associate_member_to_job
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateMemberFromJob
       description: Disassociates a member from a job.
@@ -319,7 +319,7 @@ paths:
                 $ref: '#/components/schemas/AssociateMemberToQueueResponse'
       x-stackql-resource: queues
       x-stackql-method: associate_member_to_queue
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateMemberFromQueue
       description: Disassociates a member from a queue.

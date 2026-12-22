@@ -1151,7 +1151,7 @@ paths:
                 $ref: '#/components/schemas/UpdateTableMetadataLocationResponse'
       x-stackql-resource: table_metadata_locations
       x-stackql-method: update_table_metadata_location
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /table-record-expiration:
     get:
       operationId: GetTableRecordExpirationConfiguration

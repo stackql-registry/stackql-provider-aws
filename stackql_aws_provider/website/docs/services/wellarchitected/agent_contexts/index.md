@@ -217,7 +217,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_agent_context"><CopyableCode code="update_agent_context" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-profile_arn"><code>profile_arn</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing context associated with a profile.</td>
@@ -413,7 +413,7 @@ context
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_agent_context"
@@ -426,7 +426,7 @@ context
 Updates an existing context associated with a profile.
 
 ```sql
-UPDATE aws.wellarchitected.agent_contexts
+REPLACE aws.wellarchitected.agent_contexts
 SET 
 clientToken = '{{ clientToken }}',
 title = '{{ title }}',

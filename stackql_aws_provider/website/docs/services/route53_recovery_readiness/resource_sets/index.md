@@ -157,7 +157,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_resource_set"><CopyableCode code="update_resource_set" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-resource_set_name"><code>resource_set_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ResourceSetType"><code>ResourceSetType</code></a></td>
     <td></td>
     <td>Updates a resource set.</td>
@@ -329,7 +329,7 @@ tags
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_resource_set"
@@ -342,7 +342,7 @@ tags
 Updates a resource set.
 
 ```sql
-UPDATE aws.route53_recovery_readiness.resource_sets
+REPLACE aws.route53_recovery_readiness.resource_sets
 SET 
 ResourceSetType = '{{ ResourceSetType }}',
 Resources = '{{ Resources }}'

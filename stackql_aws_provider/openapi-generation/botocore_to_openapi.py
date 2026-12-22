@@ -469,6 +469,7 @@ def infer_stackql_tags(
     paginator: dict | None,
     shapes: dict | None = None,
     protocol: str = "",
+    http_method: str = "",
 ) -> dict:
     """Pick (resource, method, verb, objectKey) from the operation name."""
     verb = "EXEC"
@@ -478,6 +479,17 @@ def infer_stackql_tags(
             verb = sql_verb
             noun = op_name[len(prefix):]
             break
+
+    # Fleet rule (2026-12-22): on a property-modifying operation the HTTP
+    # method decides between the two write verbs - a PUT is REPLACE and a
+    # PATCH is UPDATE, whatever the name prefix says. Only UPDATE/REPLACE
+    # move; EXEC stays reserved for lifecycle operations (rest protocols
+    # only: aws-json and query/ec2 operations are always POST/GET).
+    http_method = (http_method or "").lower()
+    if http_method == "put" and verb == "UPDATE":
+        verb = "REPLACE"
+    elif http_method == "patch" and verb == "REPLACE":
+        verb = "UPDATE"
 
     resource_snake = _to_snake(noun) if noun else "service"
     # All CRUD verbs target the same resource (always pluralised), so
@@ -953,7 +965,9 @@ def _build_rest_op_block(
 
     # ----- x-stackql tags -----
     output_shape = walker.shapes[output_ref["shape"]] if output_ref else None
-    stack_tags = infer_stackql_tags(op_name, output_shape, paginator, walker.shapes, protocol)
+    stack_tags = infer_stackql_tags(
+        op_name, output_shape, paginator, walker.shapes, protocol, http_method=method,
+    )
 
     # rest-json scalar-list explode (rest-xml keeps the zero-column
     # demotion backstop - its wrapper conventions differ per shape).

@@ -192,7 +192,7 @@ paths:
                 $ref: '#/components/schemas/UpdateScheduleOutput'
       x-stackql-resource: schedules
       x-stackql-method: update_schedule
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /schedule-groups/{name}:
     post:
       operationId: CreateScheduleGroup

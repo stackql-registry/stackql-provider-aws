@@ -138,7 +138,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_apns_voip_channel"><CopyableCode code="update_apns_voip_channel" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-application-id"><code>application-id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-APNSVoipChannelRequest"><code>APNSVoipChannelRequest</code></a></td>
     <td></td>
     <td>Enables the APNs VoIP channel for an application or updates the status and settings of the APNs VoIP channel for an application.</td>
@@ -214,7 +214,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_apns_voip_channel"
@@ -227,7 +227,7 @@ AND region = '{{ region }}' -- required
 Enables the APNs VoIP channel for an application or updates the status and settings of the APNs VoIP channel for an application.
 
 ```sql
-UPDATE aws.pinpoint.apns_voip_channels
+REPLACE aws.pinpoint.apns_voip_channels
 SET 
 APNSVoipChannelRequest = '{{ APNSVoipChannelRequest }}'
 WHERE 

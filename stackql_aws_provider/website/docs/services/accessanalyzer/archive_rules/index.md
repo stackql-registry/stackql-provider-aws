@@ -147,7 +147,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_archive_rule"><CopyableCode code="update_archive_rule" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-analyzer_name"><code>analyzer_name</code></a>, <a href="#parameter-rule_name"><code>rule_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-filter"><code>filter</code></a></td>
     <td></td>
     <td>Updates the criteria and values for the specified archive rule.</td>
@@ -308,7 +308,7 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_archive_rule"
@@ -321,7 +321,7 @@ SELECT
 Updates the criteria and values for the specified archive rule.
 
 ```sql
-UPDATE aws.accessanalyzer.archive_rules
+REPLACE aws.accessanalyzer.archive_rules
 SET 
 filter = '{{ filter }}',
 clientToken = '{{ clientToken }}'

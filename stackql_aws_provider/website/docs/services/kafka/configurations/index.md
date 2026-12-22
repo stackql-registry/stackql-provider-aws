@@ -177,14 +177,14 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_cluster_configuration"><CopyableCode code="update_cluster_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-cluster_arn"><code>cluster_arn</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ConfigurationInfo"><code>ConfigurationInfo</code></a>, <a href="#parameter-CurrentVersion"><code>CurrentVersion</code></a></td>
     <td></td>
     <td>Updates the cluster with the configuration that is specified in the request body.</td>
 </tr>
 <tr>
     <td><a href="#update_configuration"><CopyableCode code="update_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-arn"><code>arn</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ServerProperties"><code>ServerProperties</code></a></td>
     <td></td>
     <td>Updates an MSK configuration.</td>
@@ -350,7 +350,7 @@ state
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_cluster_configuration"
@@ -364,7 +364,7 @@ state
 Updates the cluster with the configuration that is specified in the request body.
 
 ```sql
-UPDATE aws.kafka.configurations
+REPLACE aws.kafka.configurations
 SET 
 ConfigurationInfo = '{{ ConfigurationInfo }}',
 CurrentVersion = '{{ CurrentVersion }}'
@@ -383,7 +383,7 @@ cluster_operation_arn;
 Updates an MSK configuration.
 
 ```sql
-UPDATE aws.kafka.configurations
+REPLACE aws.kafka.configurations
 SET 
 Description = '{{ Description }}',
 ServerProperties = '{{ ServerProperties }}'

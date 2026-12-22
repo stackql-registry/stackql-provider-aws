@@ -172,7 +172,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_destination"><CopyableCode code="update_destination" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Update a destination specified by name.</td>
@@ -340,7 +340,7 @@ name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_destination"
@@ -353,7 +353,7 @@ name
 Update a destination specified by name.
 
 ```sql
-UPDATE aws.iot_managed_integrations.destinations
+REPLACE aws.iot_managed_integrations.destinations
 SET 
 DeliveryDestinationArn = '{{ DeliveryDestinationArn }}',
 DeliveryDestinationType = '{{ DeliveryDestinationType }}',

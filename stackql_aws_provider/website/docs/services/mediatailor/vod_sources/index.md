@@ -182,7 +182,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_vod_source"><CopyableCode code="update_vod_source" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-source_location_name"><code>source_location_name</code></a>, <a href="#parameter-vod_source_name"><code>vod_source_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-HttpPackageConfigurations"><code>HttpPackageConfigurations</code></a></td>
     <td></td>
     <td>Updates a VOD source's configuration.</td>
@@ -359,7 +359,7 @@ vod_source_name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_vod_source"
@@ -372,7 +372,7 @@ vod_source_name
 Updates a VOD source's configuration.
 
 ```sql
-UPDATE aws.mediatailor.vod_sources
+REPLACE aws.mediatailor.vod_sources
 SET 
 HttpPackageConfigurations = '{{ HttpPackageConfigurations }}'
 WHERE 

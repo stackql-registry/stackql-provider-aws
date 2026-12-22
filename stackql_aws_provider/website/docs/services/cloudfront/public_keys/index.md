@@ -142,7 +142,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_public_key"><CopyableCode code="update_public_key" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-PublicKeyConfig"><code>PublicKeyConfig</code></a></td>
     <td><a href="#parameter-If-Match"><code>If-Match</code></a></td>
     <td>Update public key information. Note that the only value you can change is the comment.</td>
@@ -292,7 +292,7 @@ public_key_config
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_public_key"
@@ -305,7 +305,7 @@ public_key_config
 Update public key information. Note that the only value you can change is the comment.
 
 ```sql
-UPDATE aws.cloudfront.public_keys
+REPLACE aws.cloudfront.public_keys
 SET 
 PublicKeyConfig = '{{ PublicKeyConfig }}'
 WHERE 

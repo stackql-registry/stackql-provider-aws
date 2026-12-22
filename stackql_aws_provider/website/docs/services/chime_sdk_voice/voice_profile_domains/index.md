@@ -152,7 +152,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_voice_profile_domain"><CopyableCode code="update_voice_profile_domain" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-voice_profile_domain_id"><code>voice_profile_domain_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the settings for the specified voice profile domain.</td>
@@ -312,7 +312,7 @@ voice_profile_domain
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_voice_profile_domain"
@@ -325,7 +325,7 @@ voice_profile_domain
 Updates the settings for the specified voice profile domain.
 
 ```sql
-UPDATE aws.chime_sdk_voice.voice_profile_domains
+REPLACE aws.chime_sdk_voice.voice_profile_domains
 SET 
 Name = '{{ Name }}',
 Description = '{{ Description }}'

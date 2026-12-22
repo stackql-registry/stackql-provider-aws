@@ -187,7 +187,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_channel"><CopyableCode code="update_channel" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing Channel.</td>
@@ -350,7 +350,7 @@ tags
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_channel"
@@ -363,7 +363,7 @@ tags
 Updates an existing Channel.
 
 ```sql
-UPDATE aws.mediapackage.channels
+REPLACE aws.mediapackage.channels
 SET 
 Description = '{{ Description }}'
 WHERE 

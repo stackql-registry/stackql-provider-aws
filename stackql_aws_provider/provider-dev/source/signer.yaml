@@ -646,7 +646,7 @@ paths:
           description: Success
       x-stackql-resource: signatures
       x-stackql-method: revoke_signature
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /signing-profiles/{profile_name}/revoke:
     put:
       operationId: RevokeSigningProfile
@@ -683,7 +683,7 @@ paths:
           description: Success
       x-stackql-resource: signing_profiles
       x-stackql-method: revoke_signing_profile
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /signing-jobs/with-payload:
     post:
       operationId: SignPayload

@@ -142,7 +142,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#replace_topic_rule"><CopyableCode code="replace_topic_rule" /></a></td>
-    <td><CopyableCode code="replace" /></td>
+    <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-rule_name"><code>rule_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-topicRulePayload"><code>topicRulePayload</code></a></td>
     <td></td>
     <td>Replaces the rule. You must specify all parameters for the new rule. Creating rules is an administrator-level action. Any user who has permission to create rules will be able to access data processed by the rule. Requires permission to access the ReplaceTopicRule action.</td>
@@ -625,7 +625,7 @@ SELECT
 </Tabs>
 
 
-## `REPLACE` examples
+## `UPDATE` examples
 
 <Tabs
     defaultValue="replace_topic_rule"
@@ -638,7 +638,7 @@ SELECT
 Replaces the rule. You must specify all parameters for the new rule. Creating rules is an administrator-level action. Any user who has permission to create rules will be able to access data processed by the rule. Requires permission to access the ReplaceTopicRule action.
 
 ```sql
-REPLACE aws.iot.topic_rules
+UPDATE aws.iot.topic_rules
 SET 
 topicRulePayload = '{{ topicRulePayload }}'
 WHERE 

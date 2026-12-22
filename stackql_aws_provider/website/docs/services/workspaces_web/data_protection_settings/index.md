@@ -166,13 +166,6 @@ The following methods are available for this resource:
     <td>Creates a data protection settings resource that can be associated with a web portal.</td>
 </tr>
 <tr>
-    <td><a href="#associate_data_protection_settings"><CopyableCode code="associate_data_protection_settings" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-portal_arn"><code>portal_arn</code></a>, <a href="#parameter-dataProtectionSettingsArn"><code>dataProtectionSettingsArn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td></td>
-    <td>Associates a data protection settings resource with a web portal.</td>
-</tr>
-<tr>
     <td><a href="#disassociate_data_protection_settings"><CopyableCode code="disassociate_data_protection_settings" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-portal_arn"><code>portal_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
@@ -185,6 +178,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-data_protection_settings_arn"><code>data_protection_settings_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates data protection settings.</td>
+</tr>
+<tr>
+    <td><a href="#associate_data_protection_settings"><CopyableCode code="associate_data_protection_settings" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-portal_arn"><code>portal_arn</code></a>, <a href="#parameter-dataProtectionSettingsArn"><code>dataProtectionSettingsArn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
+    <td></td>
+    <td>Associates a data protection settings resource with a web portal.</td>
 </tr>
 <tr>
     <td><a href="#delete_data_protection_settings"><CopyableCode code="delete_data_protection_settings" /></a></td>
@@ -382,30 +382,12 @@ data_protection_settings_arn
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="associate_data_protection_settings"
+    defaultValue="disassociate_data_protection_settings"
     values={[
-        { label: 'associate_data_protection_settings', value: 'associate_data_protection_settings' },
         { label: 'disassociate_data_protection_settings', value: 'disassociate_data_protection_settings' },
         { label: 'update_data_protection_settings', value: 'update_data_protection_settings' }
     ]}
 >
-<TabItem value="associate_data_protection_settings">
-
-Associates a data protection settings resource with a web portal.
-
-```sql
-UPDATE aws.workspaces_web.data_protection_settings
-SET 
--- No updatable properties
-WHERE 
-portal_arn = '{{ portal_arn }}' --required
-AND dataProtectionSettingsArn = '{{ dataProtectionSettingsArn }}' --required
-AND region = '{{ region }}' --required
-RETURNING
-data_protection_settings_arn,
-portal_arn;
-```
-</TabItem>
 <TabItem value="disassociate_data_protection_settings">
 
 Disassociates data protection settings from a web portal.
@@ -435,6 +417,34 @@ data_protection_settings_arn = '{{ data_protection_settings_arn }}' --required
 AND region = '{{ region }}' --required
 RETURNING
 data_protection_settings;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_data_protection_settings"
+    values={[
+        { label: 'associate_data_protection_settings', value: 'associate_data_protection_settings' }
+    ]}
+>
+<TabItem value="associate_data_protection_settings">
+
+Associates a data protection settings resource with a web portal.
+
+```sql
+REPLACE aws.workspaces_web.data_protection_settings
+SET 
+-- No updatable properties
+WHERE 
+portal_arn = '{{ portal_arn }}' --required
+AND dataProtectionSettingsArn = '{{ dataProtectionSettingsArn }}' --required
+AND region = '{{ region }}' --required
+RETURNING
+data_protection_settings_arn,
+portal_arn;
 ```
 </TabItem>
 </Tabs>

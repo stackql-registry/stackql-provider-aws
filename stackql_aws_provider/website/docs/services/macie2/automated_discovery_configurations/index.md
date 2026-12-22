@@ -113,7 +113,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_automated_discovery_configuration"><CopyableCode code="update_automated_discovery_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-status"><code>status</code></a></td>
     <td></td>
     <td>Changes the configuration settings and status of automated sensitive data discovery for an organization or standalone account.</td>
@@ -171,7 +171,7 @@ WHERE region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_automated_discovery_configuration"
@@ -184,7 +184,7 @@ WHERE region = '{{ region }}' -- required
 Changes the configuration settings and status of automated sensitive data discovery for an organization or standalone account.
 
 ```sql
-UPDATE aws.macie2.automated_discovery_configurations
+REPLACE aws.macie2.automated_discovery_configurations
 SET 
 autoEnableOrganizationMembers = '{{ autoEnableOrganizationMembers }}',
 status = '{{ status }}'

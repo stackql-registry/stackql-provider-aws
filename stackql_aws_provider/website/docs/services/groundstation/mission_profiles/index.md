@@ -192,7 +192,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_mission_profile"><CopyableCode code="update_mission_profile" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-mission_profile_id"><code>mission_profile_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a mission profile. Updating a mission profile will not update the execution parameters for existing future contacts.</td>
@@ -388,7 +388,7 @@ mission_profile_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_mission_profile"
@@ -401,7 +401,7 @@ mission_profile_id
 Updates a mission profile. Updating a mission profile will not update the execution parameters for existing future contacts.
 
 ```sql
-UPDATE aws.groundstation.mission_profiles
+REPLACE aws.groundstation.mission_profiles
 SET 
 name = '{{ name }}',
 contactPrePassDurationSeconds = {{ contactPrePassDurationSeconds }},

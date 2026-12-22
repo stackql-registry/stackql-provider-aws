@@ -140,7 +140,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#associate_managed_notification_account_contact"><CopyableCode code="associate_managed_notification_account_contact" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-contact_identifier"><code>contact_identifier</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-managedNotificationConfigurationArn"><code>managedNotificationConfigurationArn</code></a></td>
     <td></td>
     <td>Associates an Account Contact with a particular ManagedNotificationConfiguration.</td>
@@ -247,7 +247,7 @@ AND nextToken = '{{ nextToken }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="associate_managed_notification_account_contact"
@@ -260,7 +260,7 @@ AND nextToken = '{{ nextToken }}'
 Associates an Account Contact with a particular ManagedNotificationConfiguration.
 
 ```sql
-UPDATE aws.notifications.managed_notification_configurations
+REPLACE aws.notifications.managed_notification_configurations
 SET 
 managedNotificationConfigurationArn = '{{ managedNotificationConfigurationArn }}'
 WHERE 

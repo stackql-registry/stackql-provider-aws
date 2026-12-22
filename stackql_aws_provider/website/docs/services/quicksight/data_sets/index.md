@@ -254,7 +254,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_data_set"><CopyableCode code="update_data_set" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-data_set_id"><code>data_set_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-PhysicalTableMap"><code>PhysicalTableMap</code></a>, <a href="#parameter-ImportMode"><code>ImportMode</code></a></td>
     <td></td>
     <td>Updates a dataset. This operation doesn't support datasets that include uploaded files as a source. Partial updates are not supported by this operation.</td>
@@ -591,7 +591,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_data_set"
@@ -604,7 +604,7 @@ status
 Updates a dataset. This operation doesn't support datasets that include uploaded files as a source. Partial updates are not supported by this operation.
 
 ```sql
-UPDATE aws.quicksight.data_sets
+REPLACE aws.quicksight.data_sets
 SET 
 Name = '{{ Name }}',
 PhysicalTableMap = '{{ PhysicalTableMap }}',

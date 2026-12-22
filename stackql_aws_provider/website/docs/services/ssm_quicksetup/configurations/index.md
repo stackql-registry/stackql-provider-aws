@@ -205,7 +205,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_configuration_definition"><CopyableCode code="update_configuration_definition" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-manager_arn"><code>manager_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a Quick Setup configuration definition.</td>
@@ -305,7 +305,7 @@ WHERE region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_configuration_definition"
@@ -318,7 +318,7 @@ WHERE region = '{{ region }}' -- required
 Updates a Quick Setup configuration definition.
 
 ```sql
-UPDATE aws.ssm_quicksetup.configurations
+REPLACE aws.ssm_quicksetup.configurations
 SET 
 LocalDeploymentAdministrationRoleArn = '{{ LocalDeploymentAdministrationRoleArn }}',
 LocalDeploymentExecutionRoleName = '{{ LocalDeploymentExecutionRoleName }}',

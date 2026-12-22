@@ -115,7 +115,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_topic_v2"><CopyableCode code="update_topic_v2" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-topic_id"><code>topic_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the definition of a Q topic.</td>
@@ -279,7 +279,7 @@ topic_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_topic_v2"
@@ -292,7 +292,7 @@ topic_id
 Updates the definition of a Q topic.
 
 ```sql
-UPDATE aws.quicksight.topic_v2s
+REPLACE aws.quicksight.topic_v2s
 SET 
 Topic = '{{ Topic }}',
 CustomInstructions = '{{ CustomInstructions }}',

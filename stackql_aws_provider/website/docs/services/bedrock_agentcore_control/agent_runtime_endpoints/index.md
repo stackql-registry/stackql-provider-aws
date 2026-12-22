@@ -212,7 +212,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_agent_runtime_endpoint"><CopyableCode code="update_agent_runtime_endpoint" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-agent_runtime_id"><code>agent_runtime_id</code></a>, <a href="#parameter-endpoint_name"><code>endpoint_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing Amazon Bedrock AgentCore Runtime endpoint.</td>
@@ -402,7 +402,7 @@ target_version
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_agent_runtime_endpoint"
@@ -415,7 +415,7 @@ target_version
 Updates an existing Amazon Bedrock AgentCore Runtime endpoint.
 
 ```sql
-UPDATE aws.bedrock_agentcore_control.agent_runtime_endpoints
+REPLACE aws.bedrock_agentcore_control.agent_runtime_endpoints
 SET 
 agentRuntimeVersion = '{{ agentRuntimeVersion }}',
 description = '{{ description }}',

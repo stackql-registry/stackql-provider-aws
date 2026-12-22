@@ -493,7 +493,7 @@ paths:
                 $ref: '#/components/schemas/UpdateIdMappingWorkflowOutput'
       x-stackql-resource: id_mapping_workflows
       x-stackql-method: update_id_mapping_workflow
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /idnamespaces/{id_namespace_name}:
     delete:
       operationId: DeleteIdNamespace
@@ -570,7 +570,7 @@ paths:
                 $ref: '#/components/schemas/UpdateIdNamespaceOutput'
       x-stackql-resource: id_namespaces
       x-stackql-method: update_id_namespace
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /matchingworkflows/{workflow_name}:
     delete:
       operationId: DeleteMatchingWorkflow
@@ -657,7 +657,7 @@ paths:
                 $ref: '#/components/schemas/UpdateMatchingWorkflowOutput'
       x-stackql-resource: matching_workflows
       x-stackql-method: update_matching_workflow
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /schemas/{schema_name}:
     delete:
       operationId: DeleteSchemaMapping
@@ -734,7 +734,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSchemaMappingOutput'
       x-stackql-resource: schema_mappings
       x-stackql-method: update_schema_mapping
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /matchingworkflows/{workflow_name}/generateMatches:
     post:
       operationId: GenerateMatchId

@@ -140,7 +140,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_ephemeris"><CopyableCode code="update_ephemeris" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-ephemeris_id"><code>ephemeris_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-enabled"><code>enabled</code></a></td>
     <td></td>
     <td>Update an existing ephemeris.</td>
@@ -319,7 +319,7 @@ ephemeris_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_ephemeris"
@@ -332,7 +332,7 @@ ephemeris_id
 Update an existing ephemeris.
 
 ```sql
-UPDATE aws.groundstation.ephemeris
+REPLACE aws.groundstation.ephemeris
 SET 
 enabled = {{ enabled }},
 name = '{{ name }}',

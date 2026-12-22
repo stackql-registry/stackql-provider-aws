@@ -196,13 +196,6 @@ The following methods are available for this resource:
     <td>Creates a user settings resource that can be associated with a web portal. Once associated with a web portal, user settings control how users can transfer data between a streaming session and the their local devices.</td>
 </tr>
 <tr>
-    <td><a href="#associate_user_settings"><CopyableCode code="associate_user_settings" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-portal_arn"><code>portal_arn</code></a>, <a href="#parameter-userSettingsArn"><code>userSettingsArn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td></td>
-    <td>Associates a user settings resource with a web portal.</td>
-</tr>
-<tr>
     <td><a href="#disassociate_user_settings"><CopyableCode code="disassociate_user_settings" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-portal_arn"><code>portal_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
@@ -215,6 +208,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-user_settings_arn"><code>user_settings_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the user settings.</td>
+</tr>
+<tr>
+    <td><a href="#associate_user_settings"><CopyableCode code="associate_user_settings" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-portal_arn"><code>portal_arn</code></a>, <a href="#parameter-userSettingsArn"><code>userSettingsArn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
+    <td></td>
+    <td>Associates a user settings resource with a web portal.</td>
 </tr>
 <tr>
     <td><a href="#delete_user_settings"><CopyableCode code="delete_user_settings" /></a></td>
@@ -472,30 +472,12 @@ user_settings_arn
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="associate_user_settings"
+    defaultValue="disassociate_user_settings"
     values={[
-        { label: 'associate_user_settings', value: 'associate_user_settings' },
         { label: 'disassociate_user_settings', value: 'disassociate_user_settings' },
         { label: 'update_user_settings', value: 'update_user_settings' }
     ]}
 >
-<TabItem value="associate_user_settings">
-
-Associates a user settings resource with a web portal.
-
-```sql
-UPDATE aws.workspaces_web.user_settings
-SET 
--- No updatable properties
-WHERE 
-portal_arn = '{{ portal_arn }}' --required
-AND userSettingsArn = '{{ userSettingsArn }}' --required
-AND region = '{{ region }}' --required
-RETURNING
-portal_arn,
-user_settings_arn;
-```
-</TabItem>
 <TabItem value="disassociate_user_settings">
 
 Disassociates user settings from a web portal.
@@ -534,6 +516,34 @@ user_settings_arn = '{{ user_settings_arn }}' --required
 AND region = '{{ region }}' --required
 RETURNING
 user_settings;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_user_settings"
+    values={[
+        { label: 'associate_user_settings', value: 'associate_user_settings' }
+    ]}
+>
+<TabItem value="associate_user_settings">
+
+Associates a user settings resource with a web portal.
+
+```sql
+REPLACE aws.workspaces_web.user_settings
+SET 
+-- No updatable properties
+WHERE 
+portal_arn = '{{ portal_arn }}' --required
+AND userSettingsArn = '{{ userSettingsArn }}' --required
+AND region = '{{ region }}' --required
+RETURNING
+portal_arn,
+user_settings_arn;
 ```
 </TabItem>
 </Tabs>

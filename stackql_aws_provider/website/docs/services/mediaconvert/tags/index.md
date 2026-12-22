@@ -87,18 +87,18 @@ The following methods are available for this resource:
     <td>Retrieve the tags for a MediaConvert resource.</td>
 </tr>
 <tr>
-    <td><a href="#untag_resource"><CopyableCode code="untag_resource" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-arn"><code>arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td></td>
-    <td>Remove tags from a MediaConvert queue, preset, job, or job template. For information about tagging, see the User Guide at https:​//docs.aws.amazon.com/mediaconvert/latest/ug/tagging-mediaconvert-resources.html.</td>
-</tr>
-<tr>
     <td><a href="#tag_resource"><CopyableCode code="tag_resource" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-Tags"><code>Tags</code></a></td>
     <td></td>
     <td>Add tags to a MediaConvert queue, preset, job, or job template. For information about tagging, see the User Guide at https:​//docs.aws.amazon.com/mediaconvert/latest/ug/tagging-mediaconvert-resources.html.</td>
+</tr>
+<tr>
+    <td><a href="#untag_resource"><CopyableCode code="untag_resource" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-arn"><code>arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
+    <td></td>
+    <td>Remove tags from a MediaConvert queue, preset, job, or job template. For information about tagging, see the User Guide at https:​//docs.aws.amazon.com/mediaconvert/latest/ug/tagging-mediaconvert-resources.html.</td>
 </tr>
 </tbody>
 </table>
@@ -157,25 +157,11 @@ AND region = '{{ region }}' -- required
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="untag_resource"
+    defaultValue="tag_resource"
     values={[
-        { label: 'untag_resource', value: 'untag_resource' },
         { label: 'tag_resource', value: 'tag_resource' }
     ]}
 >
-<TabItem value="untag_resource">
-
-Remove tags from a MediaConvert queue, preset, job, or job template. For information about tagging, see the User Guide at https://docs.aws.amazon.com/mediaconvert/latest/ug/tagging-mediaconvert-resources.html.
-
-```sql
-UPDATE aws.mediaconvert.tags
-SET 
-TagKeys = '{{ TagKeys }}'
-WHERE 
-arn = '{{ arn }}' --required
-AND region = '{{ region }}' --required;
-```
-</TabItem>
 <TabItem value="tag_resource">
 
 Add tags to a MediaConvert queue, preset, job, or job template. For information about tagging, see the User Guide at https://docs.aws.amazon.com/mediaconvert/latest/ug/tagging-mediaconvert-resources.html.
@@ -188,6 +174,30 @@ Tags = '{{ Tags }}'
 WHERE 
 region = '{{ region }}' --required
 AND Tags = '{{ Tags }}' --required;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="untag_resource"
+    values={[
+        { label: 'untag_resource', value: 'untag_resource' }
+    ]}
+>
+<TabItem value="untag_resource">
+
+Remove tags from a MediaConvert queue, preset, job, or job template. For information about tagging, see the User Guide at https://docs.aws.amazon.com/mediaconvert/latest/ug/tagging-mediaconvert-resources.html.
+
+```sql
+REPLACE aws.mediaconvert.tags
+SET 
+TagKeys = '{{ TagKeys }}'
+WHERE 
+arn = '{{ arn }}' --required
+AND region = '{{ region }}' --required;
 ```
 </TabItem>
 </Tabs>

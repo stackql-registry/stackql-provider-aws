@@ -457,7 +457,7 @@ paths:
                 $ref: '#/components/schemas/UpdateABTestResponse'
       x-stackql-resource: ab_tests
       x-stackql-method: update_ab_test
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /evaluations/batch-evaluate/{batch_evaluation_id}:
     delete:
       operationId: DeleteBatchEvaluation
@@ -2794,7 +2794,7 @@ paths:
                 $ref: '#/components/schemas/UpdateBrowserStreamResponse'
       x-stackql-resource: sessions
       x-stackql-method: update_browser_stream
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
 components:
   parameters:
     X-Amz-Content-Sha256:

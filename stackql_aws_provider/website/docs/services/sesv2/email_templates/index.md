@@ -132,7 +132,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_email_template"><CopyableCode code="update_email_template" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-template_name"><code>template_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-TemplateContent"><code>TemplateContent</code></a></td>
     <td></td>
     <td>Updates an email template. Email templates enable you to send personalized email to one or more destinations in a single API operation. For more information, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.</td>
@@ -282,7 +282,7 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_email_template"
@@ -295,7 +295,7 @@ SELECT
 Updates an email template. Email templates enable you to send personalized email to one or more destinations in a single API operation. For more information, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
 
 ```sql
-UPDATE aws.sesv2.email_templates
+REPLACE aws.sesv2.email_templates
 SET 
 TemplateContent = '{{ TemplateContent }}'
 WHERE 

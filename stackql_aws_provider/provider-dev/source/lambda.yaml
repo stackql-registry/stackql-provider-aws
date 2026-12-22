@@ -911,7 +911,7 @@ paths:
                 $ref: '#/components/schemas/UpdateFunctionUrlConfigResponse'
       x-stackql-resource: function_url_configs
       x-stackql-method: update_function_url_config
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /2015-03-31/functions/{function_name}/aliases/{name}:
     delete:
       operationId: DeleteAlias
@@ -1007,7 +1007,7 @@ paths:
                 $ref: '#/components/schemas/AliasConfiguration'
       x-stackql-resource: alias
       x-stackql-method: update_alias
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /2025-11-30/capacity-providers/{capacity_provider_name}:
     delete:
       operationId: DeleteCapacityProvider
@@ -1084,7 +1084,7 @@ paths:
                 $ref: '#/components/schemas/UpdateCapacityProviderResponse'
       x-stackql-resource: capacity_providers
       x-stackql-method: update_capacity_provider
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /2020-04-22/code-signing-configs/{code_signing_config_arn}:
     delete:
       operationId: DeleteCodeSigningConfig
@@ -1161,7 +1161,7 @@ paths:
                 $ref: '#/components/schemas/UpdateCodeSigningConfigResponse'
       x-stackql-resource: code_signing_configs
       x-stackql-method: update_code_signing_config
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /2015-03-31/event-source-mappings/{uuid}:
     delete:
       operationId: DeleteEventSourceMapping
@@ -1286,7 +1286,7 @@ paths:
                 $ref: '#/components/schemas/EventSourceMappingConfiguration'
       x-stackql-resource: event_source_mappings
       x-stackql-method: update_event_source_mapping
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /2015-03-31/functions/{function_name}:
     delete:
       operationId: DeleteFunction
@@ -2069,7 +2069,7 @@ paths:
                 $ref: '#/components/schemas/FunctionConfiguration'
       x-stackql-resource: function_configurations
       x-stackql-method: update_function_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /2024-08-31/functions/{function_name}/recursion-config:
     get:
       operationId: GetFunctionRecursionConfig
@@ -3317,7 +3317,7 @@ paths:
                 $ref: '#/components/schemas/FunctionConfiguration'
       x-stackql-resource: functions
       x-stackql-method: update_function_code
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
 components:
   parameters:
     X-Amz-Content-Sha256:

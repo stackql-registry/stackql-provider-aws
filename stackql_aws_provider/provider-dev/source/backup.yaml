@@ -46,7 +46,7 @@ paths:
           description: Success
       x-stackql-resource: backup_vaults
       x-stackql-method: associate_backup_vault_mpa_approval_team
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /legal-holds/{legal_hold_id}:
     delete:
       operationId: CancelLegalHold
@@ -1182,7 +1182,7 @@ paths:
                 $ref: '#/components/schemas/UpdateFrameworkOutput'
       x-stackql-resource: frameworks
       x-stackql-method: update_framework
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /backup-vaults/{backup_vault_name}/recovery-points/{recovery_point_arn}:
     delete:
       operationId: DeleteRecoveryPoint
@@ -1363,7 +1363,7 @@ paths:
                 $ref: '#/components/schemas/UpdateReportPlanOutput'
       x-stackql-resource: report_plans
       x-stackql-method: update_report_plan
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /restore-testing/plans/{restore_testing_plan_name}:
     delete:
       operationId: DeleteRestoreTestingPlan
@@ -1436,7 +1436,7 @@ paths:
                 $ref: '#/components/schemas/UpdateRestoreTestingPlanOutput'
       x-stackql-resource: restore_testing_plans
       x-stackql-method: update_restore_testing_plan
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /restore-testing/plans/{restore_testing_plan_name}/selections/{restore_testing_selection_name}:
     delete:
       operationId: DeleteRestoreTestingSelection
@@ -1526,7 +1526,7 @@ paths:
                 $ref: '#/components/schemas/UpdateRestoreTestingSelectionOutput'
       x-stackql-resource: restore_testing_selections
       x-stackql-method: update_restore_testing_selection
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /tiering-configurations/{tiering_configuration_name}:
     delete:
       operationId: DeleteTieringConfiguration
@@ -1601,7 +1601,7 @@ paths:
                 $ref: '#/components/schemas/UpdateTieringConfigurationOutput'
       x-stackql-resource: tiering_configurations
       x-stackql-method: update_tiering_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /backup-access-point/{access_point_arn}:
     get:
       operationId: DescribeBackupAccessPoint
@@ -1724,7 +1724,7 @@ paths:
           description: Success
       x-stackql-resource: global_settings
       x-stackql-method: update_global_settings
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /resources/{resource_arn}:
     get:
       operationId: DescribeProtectedResource
@@ -1786,7 +1786,7 @@ paths:
           description: Success
       x-stackql-resource: region_settings
       x-stackql-method: update_region_settings
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /audit/report-jobs/{report_job_id}:
     get:
       operationId: DescribeReportJob

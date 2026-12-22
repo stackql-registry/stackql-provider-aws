@@ -187,7 +187,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_core_definition"><CopyableCode code="update_core_definition" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-core_definition_id"><code>core_definition_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a core definition.</td>
@@ -367,7 +367,7 @@ name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_core_definition"
@@ -380,7 +380,7 @@ name
 Updates a core definition.
 
 ```sql
-UPDATE aws.greengrass.core_definitions
+REPLACE aws.greengrass.core_definitions
 SET 
 Name = '{{ Name }}'
 WHERE 

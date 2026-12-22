@@ -142,7 +142,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_vpc_connection"><CopyableCode code="update_vpc_connection" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-vpc_connection_id"><code>vpc_connection_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-Name"><code>Name</code></a>, <a href="#parameter-SubnetIds"><code>SubnetIds</code></a>, <a href="#parameter-SecurityGroupIds"><code>SecurityGroupIds</code></a>, <a href="#parameter-RoleArn"><code>RoleArn</code></a></td>
     <td></td>
     <td>Updates a VPC connection.</td>
@@ -325,7 +325,7 @@ vpc_connection_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_vpc_connection"
@@ -338,7 +338,7 @@ vpc_connection_id
 Updates a VPC connection.
 
 ```sql
-UPDATE aws.quicksight.vpc_connections
+REPLACE aws.quicksight.vpc_connections
 SET 
 Name = '{{ Name }}',
 SubnetIds = '{{ SubnetIds }}',

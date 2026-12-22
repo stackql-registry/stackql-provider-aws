@@ -593,7 +593,7 @@ paths:
                 $ref: '#/components/schemas/UpdatePipelineResponse'
       x-stackql-resource: pipelines
       x-stackql-method: update_pipeline
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /2022-01-01/osis/validatePipeline:
     post:
       operationId: ValidatePipeline

@@ -108,7 +108,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_application_settings"><CopyableCode code="update_application_settings" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-application-id"><code>application-id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-WriteApplicationSettingsRequest"><code>WriteApplicationSettingsRequest</code></a></td>
     <td></td>
     <td>Updates the settings for an application.</td>
@@ -171,7 +171,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_application_settings"
@@ -184,7 +184,7 @@ AND region = '{{ region }}' -- required
 Updates the settings for an application.
 
 ```sql
-UPDATE aws.pinpoint.application_settings
+REPLACE aws.pinpoint.application_settings
 SET 
 WriteApplicationSettingsRequest = '{{ WriteApplicationSettingsRequest }}'
 WHERE 

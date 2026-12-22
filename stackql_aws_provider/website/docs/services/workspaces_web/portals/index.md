@@ -227,7 +227,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_portal"><CopyableCode code="update_portal" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-portal_arn"><code>portal_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a web portal.</td>
@@ -418,7 +418,7 @@ portal_endpoint
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_portal"
@@ -431,7 +431,7 @@ portal_endpoint
 Updates a web portal.
 
 ```sql
-UPDATE aws.workspaces_web.portals
+REPLACE aws.workspaces_web.portals
 SET 
 displayName = '{{ displayName }}',
 authenticationType = '{{ authenticationType }}',

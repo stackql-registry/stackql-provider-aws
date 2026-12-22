@@ -237,7 +237,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_user"><CopyableCode code="update_user" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-user_id"><code>user_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Modifies the details of the specified user. You cannot update the userId for a user.</td>
@@ -435,7 +435,7 @@ user_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_user"
@@ -448,7 +448,7 @@ user_id
 Modifies the details of the specified user. You cannot update the userId for a user.
 
 ```sql
-UPDATE aws.finspace_data.users
+REPLACE aws.finspace_data.users
 SET 
 type = '{{ type }}',
 firstName = '{{ firstName }}',

@@ -187,7 +187,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_sip_rule"><CopyableCode code="update_sip_rule" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-sip_rule_id"><code>sip_rule_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the details of the specified SIP rule.</td>
@@ -359,7 +359,7 @@ sip_rule
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_sip_rule"
@@ -372,7 +372,7 @@ sip_rule
 Updates the details of the specified SIP rule.
 
 ```sql
-UPDATE aws.chime_sdk_voice.sip_rules
+REPLACE aws.chime_sdk_voice.sip_rules
 SET 
 Name = '{{ Name }}',
 Disabled = {{ Disabled }},

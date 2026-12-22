@@ -433,7 +433,7 @@ paths:
                 $ref: '#/components/schemas/ConfigIdResponse'
       x-stackql-resource: configs
       x-stackql-method: update_config
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /dataflowEndpointGroup/{dataflow_endpoint_group_id}:
     delete:
       operationId: DeleteDataflowEndpointGroup
@@ -550,7 +550,7 @@ paths:
                 $ref: '#/components/schemas/EphemerisIdResponse'
       x-stackql-resource: ephemeris
       x-stackql-method: update_ephemeris
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /missionprofile/{mission_profile_id}:
     delete:
       operationId: DeleteMissionProfile
@@ -637,7 +637,7 @@ paths:
                 $ref: '#/components/schemas/MissionProfileIdResponse'
       x-stackql-resource: mission_profiles
       x-stackql-method: update_mission_profile
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /contact/{contact_id}/versions/{version_id}:
     get:
       operationId: DescribeContactVersion
@@ -1285,7 +1285,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAgentStatusResponse'
       x-stackql-resource: agent_status
       x-stackql-method: update_agent_status
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
 components:
   parameters:
     X-Amz-Content-Sha256:

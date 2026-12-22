@@ -88,7 +88,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_template_active_version"><CopyableCode code="update_template_active_version" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-template-name"><code>template-name</code></a>, <a href="#parameter-template-type"><code>template-type</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-TemplateActiveVersionRequest"><code>TemplateActiveVersionRequest</code></a></td>
     <td></td>
     <td>Changes the status of a specific version of a message template to active.</td>
@@ -175,7 +175,7 @@ AND `template-type` = '{{ template-type }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_template_active_version"
@@ -188,7 +188,7 @@ AND `template-type` = '{{ template-type }}'
 Changes the status of a specific version of a message template to active.
 
 ```sql
-UPDATE aws.pinpoint.templates
+REPLACE aws.pinpoint.templates
 SET 
 TemplateActiveVersionRequest = '{{ TemplateActiveVersionRequest }}'
 WHERE 

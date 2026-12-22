@@ -734,7 +734,7 @@ paths:
                 $ref: '#/components/schemas/UpdateChannelResponse'
       x-stackql-resource: channels
       x-stackql-method: update_channel
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/clusters/{cluster_arn}:
     delete:
       operationId: DeleteCluster
@@ -930,7 +930,7 @@ paths:
                 $ref: '#/components/schemas/UpdateConfigurationResponse'
       x-stackql-resource: configurations
       x-stackql-method: update_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /replication/v1/replicators/{replicator_arn}:
     delete:
       operationId: DeleteReplicator
@@ -1067,7 +1067,7 @@ paths:
                 $ref: '#/components/schemas/UpdateTopicResponse'
       x-stackql-resource: topics
       x-stackql-method: update_topic
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/vpc-connection/{arn}:
     delete:
       operationId: DeleteVpcConnection
@@ -1724,7 +1724,7 @@ paths:
                 $ref: '#/components/schemas/UpdateBrokerCountResponse'
       x-stackql-resource: clusters
       x-stackql-method: update_broker_count
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/clusters/{cluster_arn}/nodes/storage:
     put:
       operationId: UpdateBrokerStorage
@@ -1759,7 +1759,7 @@ paths:
                 $ref: '#/components/schemas/UpdateBrokerStorageResponse'
       x-stackql-resource: clusters
       x-stackql-method: update_broker_storage
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/clusters/{cluster_arn}/nodes/type:
     put:
       operationId: UpdateBrokerType
@@ -1794,7 +1794,7 @@ paths:
                 $ref: '#/components/schemas/UpdateBrokerTypeResponse'
       x-stackql-resource: clusters
       x-stackql-method: update_broker_type
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/clusters/{cluster_arn}/configuration:
     put:
       operationId: UpdateClusterConfiguration
@@ -1829,7 +1829,7 @@ paths:
                 $ref: '#/components/schemas/UpdateClusterConfigurationResponse'
       x-stackql-resource: configurations
       x-stackql-method: update_cluster_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/clusters/{cluster_arn}/version:
     put:
       operationId: UpdateClusterKafkaVersion
@@ -1866,7 +1866,7 @@ paths:
                 $ref: '#/components/schemas/UpdateClusterKafkaVersionResponse'
       x-stackql-resource: kafka_versions
       x-stackql-method: update_cluster_kafka_version
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/clusters/{cluster_arn}/connectivity:
     put:
       operationId: UpdateConnectivity
@@ -1902,7 +1902,7 @@ paths:
                 $ref: '#/components/schemas/UpdateConnectivityResponse'
       x-stackql-resource: clusters
       x-stackql-method: update_connectivity
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/clusters/{cluster_arn}/monitoring:
     put:
       operationId: UpdateMonitoring
@@ -1941,7 +1941,7 @@ paths:
                 $ref: '#/components/schemas/UpdateMonitoringResponse'
       x-stackql-resource: clusters
       x-stackql-method: update_monitoring
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/clusters/{cluster_arn}/rebalancing:
     put:
       operationId: UpdateRebalancing
@@ -1977,7 +1977,7 @@ paths:
                 $ref: '#/components/schemas/UpdateRebalancingResponse'
       x-stackql-resource: clusters
       x-stackql-method: update_rebalancing
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /replication/v1/replicators/{replicator_arn}/replication-info:
     put:
       operationId: UpdateReplicationInfo
@@ -2023,7 +2023,7 @@ paths:
                 $ref: '#/components/schemas/UpdateReplicationInfoResponse'
       x-stackql-resource: replicators
       x-stackql-method: update_replication_info
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/clusters/{cluster_arn}/security:
     patch:
       operationId: UpdateSecurity
@@ -2098,7 +2098,7 @@ paths:
                 $ref: '#/components/schemas/UpdateStorageResponse'
       x-stackql-resource: clusters
       x-stackql-method: update_storage
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
 components:
   parameters:
     X-Amz-Content-Sha256:

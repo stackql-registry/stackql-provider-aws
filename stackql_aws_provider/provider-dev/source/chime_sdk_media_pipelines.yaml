@@ -468,7 +468,7 @@ paths:
                 $ref: '#/components/schemas/UpdateMediaInsightsPipelineConfigurationResponse'
       x-stackql-resource: media_insights_pipeline_configurations
       x-stackql-method: update_media_insights_pipeline_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /sdk-media-pipelines/{media_pipeline_id}:
     delete:
       operationId: DeleteMediaPipeline
@@ -576,7 +576,7 @@ paths:
                 $ref: '#/components/schemas/UpdateMediaPipelineKinesisVideoStreamPoolResponse'
       x-stackql-resource: media_pipeline_kinesis_video_stream_pools
       x-stackql-method: update_media_pipeline_kinesis_video_stream_pool
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /media-insights-pipelines/{identifier}/speaker-search-tasks/{speaker_search_task_id}:
     get:
       operationId: GetSpeakerSearchTask
@@ -898,7 +898,7 @@ paths:
           description: Success
       x-stackql-resource: media_insights_pipeline_status
       x-stackql-method: update_media_insights_pipeline_status
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
 components:
   parameters:
     X-Amz-Content-Sha256:

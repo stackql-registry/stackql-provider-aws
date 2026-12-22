@@ -52,14 +52,14 @@ The following methods are available for this resource:
 <tbody>
 <tr>
     <td><a href="#attach_typed_link"><CopyableCode code="attach_typed_link" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-x-amz-data-partition"><code>x-amz-data-partition</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-SourceObjectReference"><code>SourceObjectReference</code></a>, <a href="#parameter-TargetObjectReference"><code>TargetObjectReference</code></a>, <a href="#parameter-TypedLinkFacet"><code>TypedLinkFacet</code></a>, <a href="#parameter-Attributes"><code>Attributes</code></a></td>
     <td></td>
     <td>Attaches a typed link to a specified source and target object. For more information, see Typed Links.</td>
 </tr>
 <tr>
     <td><a href="#detach_typed_link"><CopyableCode code="detach_typed_link" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-x-amz-data-partition"><code>x-amz-data-partition</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-TypedLinkSpecifier"><code>TypedLinkSpecifier</code></a></td>
     <td></td>
     <td>Detaches a typed link from a specified source and target object. For more information, see Typed Links.</td>
@@ -93,7 +93,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </tbody>
 </table>
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="attach_typed_link"
@@ -107,7 +107,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 Attaches a typed link to a specified source and target object. For more information, see Typed Links.
 
 ```sql
-UPDATE aws.clouddirectory.typed_links
+REPLACE aws.clouddirectory.typed_links
 SET 
 SourceObjectReference = '{{ SourceObjectReference }}',
 TargetObjectReference = '{{ TargetObjectReference }}',
@@ -129,7 +129,7 @@ typed_link_specifier;
 Detaches a typed link from a specified source and target object. For more information, see Typed Links.
 
 ```sql
-UPDATE aws.clouddirectory.typed_links
+REPLACE aws.clouddirectory.typed_links
 SET 
 TypedLinkSpecifier = '{{ TypedLinkSpecifier }}'
 WHERE 

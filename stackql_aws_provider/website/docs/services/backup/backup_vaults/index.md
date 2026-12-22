@@ -263,18 +263,18 @@ The following methods are available for this resource:
     <td>Creates a logical container where backups are stored. A CreateBackupVault request includes a name, optionally one or more resource tags, an encryption key, and a request ID. Do not include sensitive data, such as passport numbers, in the name of a backup vault.</td>
 </tr>
 <tr>
-    <td><a href="#associate_backup_vault_mpa_approval_team"><CopyableCode code="associate_backup_vault_mpa_approval_team" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-backup_vault_name"><code>backup_vault_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-MpaApprovalTeamArn"><code>MpaApprovalTeamArn</code></a></td>
-    <td></td>
-    <td>Associates an MPA approval team with a backup vault.</td>
-</tr>
-<tr>
     <td><a href="#disassociate_backup_vault_mpa_approval_team"><CopyableCode code="disassociate_backup_vault_mpa_approval_team" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-backup_vault_name"><code>backup_vault_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Removes the association between an MPA approval team and a backup vault, disabling the MPA approval workflow for restore operations.</td>
+</tr>
+<tr>
+    <td><a href="#associate_backup_vault_mpa_approval_team"><CopyableCode code="associate_backup_vault_mpa_approval_team" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-backup_vault_name"><code>backup_vault_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-MpaApprovalTeamArn"><code>MpaApprovalTeamArn</code></a></td>
+    <td></td>
+    <td>Associates an MPA approval team with a backup vault.</td>
 </tr>
 <tr>
     <td><a href="#put_backup_vault_lock_configuration"><CopyableCode code="put_backup_vault_lock_configuration" /></a></td>
@@ -516,27 +516,11 @@ creation_date
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="associate_backup_vault_mpa_approval_team"
+    defaultValue="disassociate_backup_vault_mpa_approval_team"
     values={[
-        { label: 'associate_backup_vault_mpa_approval_team', value: 'associate_backup_vault_mpa_approval_team' },
         { label: 'disassociate_backup_vault_mpa_approval_team', value: 'disassociate_backup_vault_mpa_approval_team' }
     ]}
 >
-<TabItem value="associate_backup_vault_mpa_approval_team">
-
-Associates an MPA approval team with a backup vault.
-
-```sql
-UPDATE aws.backup.backup_vaults
-SET 
-MpaApprovalTeamArn = '{{ MpaApprovalTeamArn }}',
-RequesterComment = '{{ RequesterComment }}'
-WHERE 
-backup_vault_name = '{{ backup_vault_name }}' --required
-AND region = '{{ region }}' --required
-AND MpaApprovalTeamArn = '{{ MpaApprovalTeamArn }}' --required;
-```
-</TabItem>
 <TabItem value="disassociate_backup_vault_mpa_approval_team">
 
 Removes the association between an MPA approval team and a backup vault, disabling the MPA approval workflow for restore operations.
@@ -556,11 +540,27 @@ AND region = '{{ region }}' --required;
 ## `REPLACE` examples
 
 <Tabs
-    defaultValue="put_backup_vault_lock_configuration"
+    defaultValue="associate_backup_vault_mpa_approval_team"
     values={[
+        { label: 'associate_backup_vault_mpa_approval_team', value: 'associate_backup_vault_mpa_approval_team' },
         { label: 'put_backup_vault_lock_configuration', value: 'put_backup_vault_lock_configuration' }
     ]}
 >
+<TabItem value="associate_backup_vault_mpa_approval_team">
+
+Associates an MPA approval team with a backup vault.
+
+```sql
+REPLACE aws.backup.backup_vaults
+SET 
+MpaApprovalTeamArn = '{{ MpaApprovalTeamArn }}',
+RequesterComment = '{{ RequesterComment }}'
+WHERE 
+backup_vault_name = '{{ backup_vault_name }}' --required
+AND region = '{{ region }}' --required
+AND MpaApprovalTeamArn = '{{ MpaApprovalTeamArn }}' --required;
+```
+</TabItem>
 <TabItem value="put_backup_vault_lock_configuration">
 
 Applies Backup Vault Lock to a backup vault, preventing attempts to delete any recovery point stored in or created in a backup vault. Vault Lock also prevents attempts to update the lifecycle policy that controls the retention period of any recovery point currently stored in a backup vault. If specified, Vault Lock enforces a minimum and maximum retention period for future backup and copy jobs that target a backup vault. Backup Vault Lock has been assessed by Cohasset Associates for use in environments that are subject to SEC 17a-4, CFTC, and FINRA regulations. For more information about how Backup Vault Lock relates to these regulations, see the Cohasset Associates Compliance Assessment. For more information, see Backup Vault Lock.

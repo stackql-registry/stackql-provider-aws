@@ -90,7 +90,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#associate_managed_notification_additional_channel"><CopyableCode code="associate_managed_notification_additional_channel" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-channel_arn"><code>channel_arn</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-managedNotificationConfigurationArn"><code>managedNotificationConfigurationArn</code></a></td>
     <td></td>
     <td>Associates an additional Channel with a particular ManagedNotificationConfiguration. Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).</td>
@@ -189,8 +189,7 @@ AND nextToken = '{{ nextToken }}'
 <Tabs
     defaultValue="associate_channel"
     values={[
-        { label: 'associate_channel', value: 'associate_channel' },
-        { label: 'associate_managed_notification_additional_channel', value: 'associate_managed_notification_additional_channel' }
+        { label: 'associate_channel', value: 'associate_channel' }
     ]}
 >
 <TabItem value="associate_channel">
@@ -207,12 +206,23 @@ AND region = '{{ region }}' --required
 AND notificationConfigurationArn = '{{ notificationConfigurationArn }}' --required;
 ```
 </TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_managed_notification_additional_channel"
+    values={[
+        { label: 'associate_managed_notification_additional_channel', value: 'associate_managed_notification_additional_channel' }
+    ]}
+>
 <TabItem value="associate_managed_notification_additional_channel">
 
 Associates an additional Channel with a particular ManagedNotificationConfiguration. Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).
 
 ```sql
-UPDATE aws.notifications.channels
+REPLACE aws.notifications.channels
 SET 
 managedNotificationConfigurationArn = '{{ managedNotificationConfigurationArn }}'
 WHERE 

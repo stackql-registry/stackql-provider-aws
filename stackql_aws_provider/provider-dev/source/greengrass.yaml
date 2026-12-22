@@ -49,7 +49,7 @@ paths:
                 $ref: '#/components/schemas/AssociateRoleToGroupResponse'
       x-stackql-resource: groups
       x-stackql-method: associate_role_to_group
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateRoleFromGroup
       description: Disassociates the role from a group.
@@ -117,7 +117,7 @@ paths:
                 $ref: '#/components/schemas/AssociateServiceRoleToAccountResponse'
       x-stackql-resource: service_role_to_accounts
       x-stackql-method: associate_service_role_to_account
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateServiceRoleFromAccount
       description: Disassociates the service role from your account. Without a service role, deployments will not work.
@@ -1507,7 +1507,7 @@ paths:
                 $ref: '#/components/schemas/UpdateConnectorDefinitionResponse'
       x-stackql-resource: connector_definitions
       x-stackql-method: update_connector_definition
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /greengrass/definition/cores/{core_definition_id}:
     delete:
       operationId: DeleteCoreDefinition
@@ -1577,7 +1577,7 @@ paths:
                 $ref: '#/components/schemas/UpdateCoreDefinitionResponse'
       x-stackql-resource: core_definitions
       x-stackql-method: update_core_definition
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /greengrass/definition/devices/{device_definition_id}:
     delete:
       operationId: DeleteDeviceDefinition
@@ -1647,7 +1647,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDeviceDefinitionResponse'
       x-stackql-resource: device_definitions
       x-stackql-method: update_device_definition
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /greengrass/definition/functions/{function_definition_id}:
     delete:
       operationId: DeleteFunctionDefinition
@@ -1717,7 +1717,7 @@ paths:
                 $ref: '#/components/schemas/UpdateFunctionDefinitionResponse'
       x-stackql-resource: function_definitions
       x-stackql-method: update_function_definition
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /greengrass/groups/{group_id}:
     delete:
       operationId: DeleteGroup
@@ -1787,7 +1787,7 @@ paths:
                 $ref: '#/components/schemas/UpdateGroupResponse'
       x-stackql-resource: groups
       x-stackql-method: update_group
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /greengrass/definition/loggers/{logger_definition_id}:
     delete:
       operationId: DeleteLoggerDefinition
@@ -1857,7 +1857,7 @@ paths:
                 $ref: '#/components/schemas/UpdateLoggerDefinitionResponse'
       x-stackql-resource: logger_definitions
       x-stackql-method: update_logger_definition
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /greengrass/definition/resources/{resource_definition_id}:
     delete:
       operationId: DeleteResourceDefinition
@@ -1927,7 +1927,7 @@ paths:
                 $ref: '#/components/schemas/UpdateResourceDefinitionResponse'
       x-stackql-resource: resource_definitions
       x-stackql-method: update_resource_definition
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /greengrass/definition/subscriptions/{subscription_definition_id}:
     delete:
       operationId: DeleteSubscriptionDefinition
@@ -1997,7 +1997,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSubscriptionDefinitionResponse'
       x-stackql-resource: subscription_definitions
       x-stackql-method: update_subscription_definition
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /greengrass/bulk/deployments/{bulk_deployment_id}/status:
     get:
       operationId: GetBulkDeploymentStatus
@@ -2069,7 +2069,7 @@ paths:
                 $ref: '#/components/schemas/UpdateConnectivityInfoResponse'
       x-stackql-resource: connectivity_infos
       x-stackql-method: update_connectivity_info
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /greengrass/definition/connectors/{connector_definition_id}/versions/{connector_definition_version_id}:
     get:
       operationId: GetConnectorDefinitionVersion
@@ -2313,7 +2313,7 @@ paths:
                 $ref: '#/components/schemas/UpdateGroupCertificateConfigurationResponse'
       x-stackql-resource: group_certificate_configurations
       x-stackql-method: update_group_certificate_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /greengrass/groups/{group_id}/versions/{group_version_id}:
     get:
       operationId: GetGroupVersion
@@ -2496,7 +2496,7 @@ paths:
                 $ref: '#/components/schemas/UpdateThingRuntimeConfigurationResponse'
       x-stackql-resource: thing_runtime_configurations
       x-stackql-method: update_thing_runtime_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /greengrass/bulk/deployments/{bulk_deployment_id}/detailed-reports:
     get:
       operationId: ListBulkDeploymentDetailedReports

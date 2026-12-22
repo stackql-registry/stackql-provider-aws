@@ -177,7 +177,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_sdi_source"><CopyableCode code="update_sdi_source" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-sdi_source_id"><code>sdi_source_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Change some of the settings in an SdiSource.</td>
@@ -349,7 +349,7 @@ sdi_source
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_sdi_source"
@@ -362,7 +362,7 @@ sdi_source
 Change some of the settings in an SdiSource.
 
 ```sql
-UPDATE aws.medialive.sdi_sources
+REPLACE aws.medialive.sdi_sources
 SET 
 Mode = '{{ Mode }}',
 Name = '{{ Name }}',

@@ -332,14 +332,14 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_channel_class"><CopyableCode code="update_channel_class" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-channel_id"><code>channel_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ChannelClass"><code>ChannelClass</code></a></td>
     <td></td>
     <td>Changes the class of the channel.</td>
 </tr>
 <tr>
     <td><a href="#update_channel"><CopyableCode code="update_channel" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-channel_id"><code>channel_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a channel.</td>
@@ -1366,7 +1366,7 @@ channel
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_channel_class"
@@ -1380,7 +1380,7 @@ channel
 Changes the class of the channel.
 
 ```sql
-UPDATE aws.medialive.channels
+REPLACE aws.medialive.channels
 SET 
 ChannelClass = '{{ ChannelClass }}',
 Destinations = '{{ Destinations }}'
@@ -1397,7 +1397,7 @@ channel;
 Updates a channel.
 
 ```sql
-UPDATE aws.medialive.channels
+REPLACE aws.medialive.channels
 SET 
 CdiInputSpecification = '{{ CdiInputSpecification }}',
 Destinations = '{{ Destinations }}',

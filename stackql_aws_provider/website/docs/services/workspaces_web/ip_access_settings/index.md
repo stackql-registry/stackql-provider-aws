@@ -156,13 +156,6 @@ The following methods are available for this resource:
     <td>Creates an IP access settings resource that can be associated with a web portal.</td>
 </tr>
 <tr>
-    <td><a href="#associate_ip_access_settings"><CopyableCode code="associate_ip_access_settings" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-portal_arn"><code>portal_arn</code></a>, <a href="#parameter-ipAccessSettingsArn"><code>ipAccessSettingsArn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td></td>
-    <td>Associates an IP access settings resource with a web portal.</td>
-</tr>
-<tr>
     <td><a href="#disassociate_ip_access_settings"><CopyableCode code="disassociate_ip_access_settings" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-portal_arn"><code>portal_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
@@ -175,6 +168,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-ip_access_settings_arn"><code>ip_access_settings_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates IP access settings.</td>
+</tr>
+<tr>
+    <td><a href="#associate_ip_access_settings"><CopyableCode code="associate_ip_access_settings" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-portal_arn"><code>portal_arn</code></a>, <a href="#parameter-ipAccessSettingsArn"><code>ipAccessSettingsArn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
+    <td></td>
+    <td>Associates an IP access settings resource with a web portal.</td>
 </tr>
 <tr>
     <td><a href="#delete_ip_access_settings"><CopyableCode code="delete_ip_access_settings" /></a></td>
@@ -352,30 +352,12 @@ ip_access_settings_arn
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="associate_ip_access_settings"
+    defaultValue="disassociate_ip_access_settings"
     values={[
-        { label: 'associate_ip_access_settings', value: 'associate_ip_access_settings' },
         { label: 'disassociate_ip_access_settings', value: 'disassociate_ip_access_settings' },
         { label: 'update_ip_access_settings', value: 'update_ip_access_settings' }
     ]}
 >
-<TabItem value="associate_ip_access_settings">
-
-Associates an IP access settings resource with a web portal.
-
-```sql
-UPDATE aws.workspaces_web.ip_access_settings
-SET 
--- No updatable properties
-WHERE 
-portal_arn = '{{ portal_arn }}' --required
-AND ipAccessSettingsArn = '{{ ipAccessSettingsArn }}' --required
-AND region = '{{ region }}' --required
-RETURNING
-ip_access_settings_arn,
-portal_arn;
-```
-</TabItem>
 <TabItem value="disassociate_ip_access_settings">
 
 Disassociates IP access settings from a web portal.
@@ -405,6 +387,34 @@ ip_access_settings_arn = '{{ ip_access_settings_arn }}' --required
 AND region = '{{ region }}' --required
 RETURNING
 ip_access_settings;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_ip_access_settings"
+    values={[
+        { label: 'associate_ip_access_settings', value: 'associate_ip_access_settings' }
+    ]}
+>
+<TabItem value="associate_ip_access_settings">
+
+Associates an IP access settings resource with a web portal.
+
+```sql
+REPLACE aws.workspaces_web.ip_access_settings
+SET 
+-- No updatable properties
+WHERE 
+portal_arn = '{{ portal_arn }}' --required
+AND ipAccessSettingsArn = '{{ ipAccessSettingsArn }}' --required
+AND region = '{{ region }}' --required
+RETURNING
+ip_access_settings_arn,
+portal_arn;
 ```
 </TabItem>
 </Tabs>

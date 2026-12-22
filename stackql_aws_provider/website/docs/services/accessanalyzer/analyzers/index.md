@@ -224,7 +224,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_analyzer"><CopyableCode code="update_analyzer" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-analyzer_name"><code>analyzer_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Modifies the configuration of an existing analyzer. This action is not supported for external access analyzers.</td>
@@ -469,7 +469,7 @@ arn
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_analyzer"
@@ -482,7 +482,7 @@ arn
 Modifies the configuration of an existing analyzer. This action is not supported for external access analyzers.
 
 ```sql
-UPDATE aws.accessanalyzer.analyzers
+REPLACE aws.accessanalyzer.analyzers
 SET 
 configuration = '{{ configuration }}'
 WHERE 

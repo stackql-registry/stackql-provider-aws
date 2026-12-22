@@ -555,7 +555,7 @@ paths:
                 $ref: '#/components/schemas/FileSystemDescription'
       x-stackql-resource: file_systems
       x-stackql-method: update_file_system
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /2015-02-01/file-systems/{file_system_id}/policy:
     delete:
       operationId: DeleteFileSystemPolicy
@@ -937,7 +937,7 @@ paths:
           description: Success
       x-stackql-resource: mount_target_security_groups
       x-stackql-method: modify_mount_target_security_groups
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /2015-02-01/file-systems/replication-configurations:
     get:
       operationId: DescribeReplicationConfigurations
@@ -1142,7 +1142,7 @@ paths:
                 $ref: '#/components/schemas/FileSystemProtectionDescription'
       x-stackql-resource: file_systems
       x-stackql-method: update_file_system_protection
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
 components:
   parameters:
     X-Amz-Content-Sha256:

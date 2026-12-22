@@ -319,7 +319,7 @@ paths:
                 $ref: '#/components/schemas/UpdateCalculatedAttributeDefinitionResponse'
       x-stackql-resource: calculated_attribute_definitions
       x-stackql-method: update_calculated_attribute_definition
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /domains/{domain_name}:
     post:
       operationId: CreateDomain
@@ -456,7 +456,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDomainResponse'
       x-stackql-resource: domains
       x-stackql-method: update_domain
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /domains/{domain_name}/layouts/{layout_definition_name}:
     post:
       operationId: CreateDomainLayout
@@ -606,7 +606,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDomainLayoutResponse'
       x-stackql-resource: domain_layouts
       x-stackql-method: update_domain_layout
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /domains/{domain_name}/event-streams/{event_stream_name}:
     post:
       operationId: CreateEventStream
@@ -846,7 +846,7 @@ paths:
                 $ref: '#/components/schemas/UpdateEventTriggerResponse'
       x-stackql-resource: event_triggers
       x-stackql-method: update_event_trigger
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /domains/{domain_name}/workflows/integrations:
     post:
       operationId: CreateIntegrationWorkflow
@@ -1053,7 +1053,7 @@ paths:
                 $ref: '#/components/schemas/UpdateProfileResponse'
       x-stackql-resource: profiles
       x-stackql-method: update_profile
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /domains/{domain_name}/recommenders/{recommender_name}:
     post:
       operationId: CreateRecommender

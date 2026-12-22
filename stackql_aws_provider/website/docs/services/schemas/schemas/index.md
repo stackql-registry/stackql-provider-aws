@@ -219,7 +219,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_schema"><CopyableCode code="update_schema" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-registry_name"><code>registry_name</code></a>, <a href="#parameter-schema_name"><code>schema_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the schema definition Inactive schemas will be deleted after two years.</td>
@@ -439,7 +439,7 @@ version_created_date
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_schema"
@@ -452,7 +452,7 @@ version_created_date
 Updates the schema definition Inactive schemas will be deleted after two years.
 
 ```sql
-UPDATE aws.schemas.schemas
+REPLACE aws.schemas.schemas
 SET 
 ClientTokenId = '{{ ClientTokenId }}',
 Content = '{{ Content }}',

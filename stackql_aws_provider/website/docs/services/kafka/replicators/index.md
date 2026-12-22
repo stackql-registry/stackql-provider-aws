@@ -222,7 +222,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_replication_info"><CopyableCode code="update_replication_info" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-replicator_arn"><code>replicator_arn</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-CurrentVersion"><code>CurrentVersion</code></a></td>
     <td></td>
     <td>Updates replication info of a replicator.</td>
@@ -469,7 +469,7 @@ replicator_state
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_replication_info"
@@ -482,7 +482,7 @@ replicator_state
 Updates replication info of a replicator.
 
 ```sql
-UPDATE aws.kafka.replicators
+REPLACE aws.kafka.replicators
 SET 
 ConsumerGroupReplication = '{{ ConsumerGroupReplication }}',
 CurrentVersion = '{{ CurrentVersion }}',

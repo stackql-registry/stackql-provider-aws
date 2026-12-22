@@ -242,7 +242,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_gateway_target"><CopyableCode code="update_gateway_target" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-gateway_identifier"><code>gateway_identifier</code></a>, <a href="#parameter-target_id"><code>target_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-targetConfiguration"><code>targetConfiguration</code></a></td>
     <td></td>
     <td>Updates an existing gateway target. You cannot update a target that is in a pending authorization state (CREATE_PENDING_AUTH, UPDATE_PENDING_AUTH, or SYNCHRONIZE_PENDING_AUTH). Wait for the authorization to complete or fail before updating the target.</td>
@@ -597,7 +597,7 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_gateway_target"
@@ -610,7 +610,7 @@ updated_at
 Updates an existing gateway target. You cannot update a target that is in a pending authorization state (CREATE_PENDING_AUTH, UPDATE_PENDING_AUTH, or SYNCHRONIZE_PENDING_AUTH). Wait for the authorization to complete or fail before updating the target.
 
 ```sql
-UPDATE aws.bedrock_agentcore_control.gateway_targets
+REPLACE aws.bedrock_agentcore_control.gateway_targets
 SET 
 name = '{{ name }}',
 description = '{{ description }}',

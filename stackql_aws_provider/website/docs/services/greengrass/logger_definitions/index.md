@@ -187,7 +187,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_logger_definition"><CopyableCode code="update_logger_definition" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-logger_definition_id"><code>logger_definition_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a logger definition.</td>
@@ -368,7 +368,7 @@ name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_logger_definition"
@@ -381,7 +381,7 @@ name
 Updates a logger definition.
 
 ```sql
-UPDATE aws.greengrass.logger_definitions
+REPLACE aws.greengrass.logger_definitions
 SET 
 Name = '{{ Name }}'
 WHERE 

@@ -1279,7 +1279,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAccountSettingsResponse'
       x-stackql-resource: account_settings
       x-stackql-method: update_account_settings
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{account_id}/bots/{bot_id}:
     get:
       operationId: GetBot
@@ -1381,7 +1381,7 @@ paths:
           description: Success
       x-stackql-resource: global_settings
       x-stackql-method: update_global_settings
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /phone-number-orders/{phone_number_order_id}:
     get:
       operationId: GetPhoneNumberOrder
@@ -1443,7 +1443,7 @@ paths:
           description: Success
       x-stackql-resource: phone_number_settings
       x-stackql-method: update_phone_number_settings
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{account_id}/retention-settings:
     get:
       operationId: GetRetentionSettings
@@ -1631,7 +1631,7 @@ paths:
           description: Success
       x-stackql-resource: user_settings
       x-stackql-method: update_user_settings
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{account_id}/users?operation=add:
     post:
       operationId: InviteUsers

@@ -177,7 +177,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_control_panel"><CopyableCode code="update_control_panel" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ControlPanelArn"><code>ControlPanelArn</code></a>, <a href="#parameter-ControlPanelName"><code>ControlPanelName</code></a></td>
     <td></td>
     <td>Updates a control panel. The only update you can make to a control panel is to change the name of the control panel.</td>
@@ -339,7 +339,7 @@ control_panel
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_control_panel"
@@ -352,7 +352,7 @@ control_panel
 Updates a control panel. The only update you can make to a control panel is to change the name of the control panel.
 
 ```sql
-UPDATE aws.route53_recovery_control_config.control_panels
+REPLACE aws.route53_recovery_control_config.control_panels
 SET 
 ControlPanelArn = '{{ ControlPanelArn }}',
 ControlPanelName = '{{ ControlPanelName }}'

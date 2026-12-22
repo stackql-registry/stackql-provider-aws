@@ -167,7 +167,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_tiering_configuration"><CopyableCode code="update_tiering_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-tiering_configuration_name"><code>tiering_configuration_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-TieringConfiguration"><code>TieringConfiguration</code></a></td>
     <td></td>
     <td>This request will send changes to your specified tiering configuration. TieringConfigurationName cannot be updated after it is created. ResourceSelection can contain: Resources TieringDownSettingsInDays ResourceType</td>
@@ -327,7 +327,7 @@ tiering_configuration_name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_tiering_configuration"
@@ -340,7 +340,7 @@ tiering_configuration_name
 This request will send changes to your specified tiering configuration. TieringConfigurationName cannot be updated after it is created. ResourceSelection can contain: Resources TieringDownSettingsInDays ResourceType
 
 ```sql
-UPDATE aws.backup.tiering_configurations
+REPLACE aws.backup.tiering_configurations
 SET 
 TieringConfiguration = '{{ TieringConfiguration }}'
 WHERE 

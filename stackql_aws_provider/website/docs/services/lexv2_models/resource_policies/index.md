@@ -107,7 +107,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_resource_policy"><CopyableCode code="update_resource_policy" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-resource_arn"><code>resource_arn</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-policy"><code>policy</code></a></td>
     <td><a href="#parameter-expectedRevisionId"><code>expectedRevisionId</code></a></td>
     <td>Replaces the existing resource policy for a bot or bot alias with a new one. If the policy doesn't exist, Amazon Lex returns an exception.</td>
@@ -288,7 +288,7 @@ revision_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_resource_policy"
@@ -301,7 +301,7 @@ revision_id
 Replaces the existing resource policy for a bot or bot alias with a new one. If the policy doesn't exist, Amazon Lex returns an exception.
 
 ```sql
-UPDATE aws.lexv2_models.resource_policies
+REPLACE aws.lexv2_models.resource_policies
 SET 
 policy = '{{ policy }}'
 WHERE 

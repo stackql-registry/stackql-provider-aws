@@ -187,7 +187,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_restore_testing_selection"><CopyableCode code="update_restore_testing_selection" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-restore_testing_plan_name"><code>restore_testing_plan_name</code></a>, <a href="#parameter-restore_testing_selection_name"><code>restore_testing_selection_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-RestoreTestingSelection"><code>RestoreTestingSelection</code></a></td>
     <td></td>
     <td>Updates the specified restore testing selection. Most elements except the RestoreTestingSelectionName can be updated with this request. You can use either protected resource ARNs or conditions, but not both.</td>
@@ -368,7 +368,7 @@ restore_testing_selection_name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_restore_testing_selection"
@@ -381,7 +381,7 @@ restore_testing_selection_name
 Updates the specified restore testing selection. Most elements except the RestoreTestingSelectionName can be updated with this request. You can use either protected resource ARNs or conditions, but not both.
 
 ```sql
-UPDATE aws.backup.restore_testing_selections
+REPLACE aws.backup.restore_testing_selections
 SET 
 RestoreTestingSelection = '{{ RestoreTestingSelection }}'
 WHERE 

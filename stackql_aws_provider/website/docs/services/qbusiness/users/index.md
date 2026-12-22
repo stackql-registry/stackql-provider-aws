@@ -90,7 +90,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_user"><CopyableCode code="update_user" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-application_id"><code>application_id</code></a>, <a href="#parameter-user_id"><code>user_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a information associated with a user id.</td>
@@ -217,7 +217,7 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_user"
@@ -230,7 +230,7 @@ SELECT
 Updates a information associated with a user id.
 
 ```sql
-UPDATE aws.qbusiness.users
+REPLACE aws.qbusiness.users
 SET 
 userAliasesToUpdate = '{{ userAliasesToUpdate }}',
 userAliasesToDelete = '{{ userAliasesToDelete }}'

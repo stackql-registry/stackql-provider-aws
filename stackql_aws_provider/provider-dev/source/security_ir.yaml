@@ -708,7 +708,7 @@ paths:
                 $ref: '#/components/schemas/UpdateCaseCommentResponse'
       x-stackql-resource: comments
       x-stackql-method: update_case_comment
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/cases/{case_id}/update-case-status:
     post:
       operationId: UpdateCaseStatus
@@ -783,7 +783,7 @@ paths:
                 $ref: '#/components/schemas/UpdateMembershipResponse'
       x-stackql-resource: memberships
       x-stackql-method: update_membership
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/cases/{case_id}/update-resolver-type:
     post:
       operationId: UpdateResolverType

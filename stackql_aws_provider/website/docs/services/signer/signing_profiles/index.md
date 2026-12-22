@@ -225,7 +225,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#revoke_signing_profile"><CopyableCode code="revoke_signing_profile" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-profile_name"><code>profile_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-profileVersion"><code>profileVersion</code></a>, <a href="#parameter-reason"><code>reason</code></a>, <a href="#parameter-effectiveTime"><code>effectiveTime</code></a></td>
     <td></td>
     <td>Changes the state of a signing profile to REVOKED. This indicates that signatures generated using the signing profile after an effective start date are no longer valid. A revoked profile is still viewable with the ListSigningProfiles operation, but it cannot perform new signing jobs. See Data Retention for more information on scheduled deletion of a revoked signing profile.</td>
@@ -362,12 +362,13 @@ AND statuses = '{{ statuses }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="revoke_signing_profile"
     values={[
-        { label: 'revoke_signing_profile', value: 'revoke_signing_profile' }
+        { label: 'revoke_signing_profile', value: 'revoke_signing_profile' },
+        { label: 'put_signing_profile', value: 'put_signing_profile' }
     ]}
 >
 <TabItem value="revoke_signing_profile">
@@ -375,7 +376,7 @@ AND statuses = '{{ statuses }}'
 Changes the state of a signing profile to REVOKED. This indicates that signatures generated using the signing profile after an effective start date are no longer valid. A revoked profile is still viewable with the ListSigningProfiles operation, but it cannot perform new signing jobs. See Data Retention for more information on scheduled deletion of a revoked signing profile.
 
 ```sql
-UPDATE aws.signer.signing_profiles
+REPLACE aws.signer.signing_profiles
 SET 
 profileVersion = '{{ profileVersion }}',
 reason = '{{ reason }}',
@@ -388,17 +389,6 @@ AND reason = '{{ reason }}' --required
 AND effectiveTime = '{{ effectiveTime }}' --required;
 ```
 </TabItem>
-</Tabs>
-
-
-## `REPLACE` examples
-
-<Tabs
-    defaultValue="put_signing_profile"
-    values={[
-        { label: 'put_signing_profile', value: 'put_signing_profile' }
-    ]}
->
 <TabItem value="put_signing_profile">
 
 Creates a signing profile. A signing profile is a code-signing template that can be used to carry out a pre-defined signing job.

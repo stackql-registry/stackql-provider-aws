@@ -93,7 +93,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_quick_sight_q_search_configuration"><CopyableCode code="update_quick_sight_q_search_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-QSearchStatus"><code>QSearchStatus</code></a></td>
     <td></td>
     <td>Updates the state of a Quick Sight Q Search configuration.</td>
@@ -153,7 +153,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_quick_sight_q_search_configuration"
@@ -166,7 +166,7 @@ AND region = '{{ region }}' -- required
 Updates the state of a Quick Sight Q Search configuration.
 
 ```sql
-UPDATE aws.quicksight.quick_sight_q_search_configurations
+REPLACE aws.quicksight.quick_sight_q_search_configurations
 SET 
 QSearchStatus = '{{ QSearchStatus }}'
 WHERE 

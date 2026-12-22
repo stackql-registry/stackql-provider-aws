@@ -103,7 +103,7 @@ paths:
                 $ref: '#/components/schemas/AssociateMulticastGroupWithFuotaTaskResponse'
       x-stackql-resource: fuota_tasks
       x-stackql-method: associate_multicast_group_with_fuota_task
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /fuota-tasks/{id}/wireless-device:
     put:
       operationId: AssociateWirelessDeviceWithFuotaTask
@@ -134,7 +134,7 @@ paths:
                 $ref: '#/components/schemas/AssociateWirelessDeviceWithFuotaTaskResponse'
       x-stackql-resource: fuota_tasks
       x-stackql-method: associate_wireless_device_with_fuota_task
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /multicast-groups/{id}/wireless-device:
     put:
       operationId: AssociateWirelessDeviceWithMulticastGroup
@@ -165,7 +165,7 @@ paths:
                 $ref: '#/components/schemas/AssociateWirelessDeviceWithMulticastGroupResponse'
       x-stackql-resource: multicast_groups
       x-stackql-method: associate_wireless_device_with_multicast_group
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /wireless-devices/{id}/thing:
     put:
       operationId: AssociateWirelessDeviceWithThing
@@ -197,7 +197,7 @@ paths:
                 $ref: '#/components/schemas/AssociateWirelessDeviceWithThingResponse'
       x-stackql-resource: wireless_devices
       x-stackql-method: associate_wireless_device_with_thing
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateWirelessDeviceFromThing
       description: Disassociates a wireless device from its currently associated thing.
@@ -249,7 +249,7 @@ paths:
                 $ref: '#/components/schemas/AssociateWirelessGatewayWithCertificateResponse'
       x-stackql-resource: wireless_gateways
       x-stackql-method: associate_wireless_gateway_with_certificate
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateWirelessGatewayFromCertificate
       description: Disassociates a wireless gateway from its currently associated certificate.
@@ -321,7 +321,7 @@ paths:
                 $ref: '#/components/schemas/AssociateWirelessGatewayWithThingResponse'
       x-stackql-resource: wireless_gateways
       x-stackql-method: associate_wireless_gateway_with_thing
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateWirelessGatewayFromThing
       description: Disassociates a wireless gateway from its currently associated thing.
@@ -2212,7 +2212,7 @@ paths:
                 $ref: '#/components/schemas/UpdateMetricConfigurationResponse'
       x-stackql-resource: metric_configurations
       x-stackql-method: update_metric_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /metrics:
     post:
       operationId: GetMetrics

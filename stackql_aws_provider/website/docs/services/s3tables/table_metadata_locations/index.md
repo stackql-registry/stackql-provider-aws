@@ -93,7 +93,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_table_metadata_location"><CopyableCode code="update_table_metadata_location" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-table_bucket_arn"><code>table_bucket_arn</code></a>, <a href="#parameter-namespace"><code>namespace</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-versionToken"><code>versionToken</code></a>, <a href="#parameter-metadataLocation"><code>metadataLocation</code></a></td>
     <td></td>
     <td>Updates the metadata location for a table. The metadata location of a table must be an S3 URI that begins with the table's warehouse location. The metadata location for an Apache Iceberg table must end with .metadata.json, or if the metadata file is Gzip-compressed, .metadata.json.gz. Permissions You must have the s3tables:UpdateTableMetadataLocation permission to use this operation.</td>
@@ -165,7 +165,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_table_metadata_location"
@@ -178,7 +178,7 @@ AND region = '{{ region }}' -- required
 Updates the metadata location for a table. The metadata location of a table must be an S3 URI that begins with the table's warehouse location. The metadata location for an Apache Iceberg table must end with .metadata.json, or if the metadata file is Gzip-compressed, .metadata.json.gz. Permissions You must have the s3tables:UpdateTableMetadataLocation permission to use this operation.
 
 ```sql
-UPDATE aws.s3tables.table_metadata_locations
+REPLACE aws.s3tables.table_metadata_locations
 SET 
 versionToken = '{{ versionToken }}',
 metadataLocation = '{{ metadataLocation }}'

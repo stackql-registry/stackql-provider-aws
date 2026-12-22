@@ -142,7 +142,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_registry"><CopyableCode code="update_registry" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-registry_name"><code>registry_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a registry.</td>
@@ -327,7 +327,7 @@ tags
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_registry"
@@ -340,7 +340,7 @@ tags
 Updates a registry.
 
 ```sql
-UPDATE aws.schemas.registries
+REPLACE aws.schemas.registries
 SET 
 Description = '{{ Description }}'
 WHERE 

@@ -177,7 +177,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_recommender_configuration"><CopyableCode code="update_recommender_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-recommender-id"><code>recommender-id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-UpdateRecommenderConfiguration"><code>UpdateRecommenderConfiguration</code></a></td>
     <td></td>
     <td>Updates an Amazon Pinpoint configuration for a recommender model.</td>
@@ -332,7 +332,7 @@ recommender_configuration_response
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_recommender_configuration"
@@ -345,7 +345,7 @@ recommender_configuration_response
 Updates an Amazon Pinpoint configuration for a recommender model.
 
 ```sql
-UPDATE aws.pinpoint.recommender_configurations
+REPLACE aws.pinpoint.recommender_configurations
 SET 
 UpdateRecommenderConfiguration = '{{ UpdateRecommenderConfiguration }}'
 WHERE 
