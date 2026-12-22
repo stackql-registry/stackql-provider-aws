@@ -207,7 +207,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_dataset"><CopyableCode code="update_dataset" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-datasetTitle"><code>datasetTitle</code></a>, <a href="#parameter-kind"><code>kind</code></a></td>
     <td></td>
     <td>Updates a FinSpace Dataset.</td>
@@ -418,7 +418,7 @@ dataset_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_dataset"
@@ -431,7 +431,7 @@ dataset_id
 Updates a FinSpace Dataset.
 
 ```sql
-UPDATE aws.finspace_data.datasets
+REPLACE aws.finspace_data.datasets
 SET 
 clientToken = '{{ clientToken }}',
 datasetTitle = '{{ datasetTitle }}',

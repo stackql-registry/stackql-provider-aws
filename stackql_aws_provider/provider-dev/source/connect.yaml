@@ -92,7 +92,7 @@ paths:
                 $ref: '#/components/schemas/AssociateAnalyticsDataSetResponse'
       x-stackql-resource: instances
       x-stackql-method: associate_analytics_data_set
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     post:
       operationId: DisassociateAnalyticsDataSet
       description: Removes the dataset ID associated with a given Connect Customer instance.
@@ -194,7 +194,7 @@ paths:
           description: Success
       x-stackql-resource: approved_origins
       x-stackql-method: associate_approved_origin
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateApprovedOrigin
       description: This API is in preview release for Connect Customer and is subject to change. Revokes access to integrated
@@ -258,7 +258,7 @@ paths:
           description: Success
       x-stackql-resource: bots
       x-stackql-method: associate_bot
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     post:
       operationId: DisassociateBot
       description: This API is in preview release for Connect Customer and is subject to change. Revokes authorization from
@@ -378,7 +378,7 @@ paths:
                 $ref: '#/components/schemas/AssociateDefaultVocabularyResponse'
       x-stackql-resource: default_vocabularies
       x-stackql-method: associate_default_vocabulary
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /email-addresses/{instance_id}/{email_address_id}/associate-alias:
     post:
       operationId: AssociateEmailAddressAlias
@@ -475,7 +475,7 @@ paths:
                 $ref: '#/components/schemas/AssociateFlowResponse'
       x-stackql-resource: instances
       x-stackql-method: associate_flow
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /hours-of-operations/{instance_id}/{hours_of_operation_id}/associate-hours:
     post:
       operationId: AssociateHoursOfOperations
@@ -553,7 +553,7 @@ paths:
                 $ref: '#/components/schemas/AssociateInstanceStorageConfigResponse'
       x-stackql-resource: instance_storage_configs
       x-stackql-method: associate_instance_storage_config
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /instance/{instance_id}/lambda-function:
     put:
       operationId: AssociateLambdaFunction
@@ -585,7 +585,7 @@ paths:
           description: Success
       x-stackql-resource: lambda_functions
       x-stackql-method: associate_lambda_function
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateLambdaFunction
       description: This API is in preview release for Connect Customer and is subject to change. Remove the Lambda function
@@ -650,7 +650,7 @@ paths:
           description: Success
       x-stackql-resource: lex_bots
       x-stackql-method: associate_lex_bot
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateLexBot
       description: This API is in preview release for Connect Customer and is subject to change. Revokes authorization from
@@ -724,7 +724,7 @@ paths:
           description: Success
       x-stackql-resource: contact_flows
       x-stackql-method: associate_phone_number_contact_flow
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociatePhoneNumberContactFlow
       description: Removes the flow association from a phone number claimed to your Connect Customer instance. If the number
@@ -904,7 +904,7 @@ paths:
                 $ref: '#/components/schemas/AssociateSecurityKeyResponse'
       x-stackql-resource: security_keys
       x-stackql-method: associate_security_key
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /associate-security-profiles/{instance_id}:
     post:
       operationId: AssociateSecurityProfiles
@@ -976,7 +976,7 @@ paths:
                 $ref: '#/components/schemas/AssociateTrafficDistributionGroupUserResponse'
       x-stackql-resource: traffic_distribution_group_users
       x-stackql-method: associate_traffic_distribution_group_user
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateTrafficDistributionGroupUser
       description: Disassociates an agent from a traffic distribution group. This API can be called only in the Region where
@@ -5372,7 +5372,7 @@ paths:
                 $ref: '#/components/schemas/UpdateEvaluationFormResponse'
       x-stackql-resource: evaluation_forms
       x-stackql-method: update_evaluation_form
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /extraction-definitions/{instance_id}/{extraction_definition_id}:
     delete:
       operationId: DeleteExtractionDefinition
@@ -5473,7 +5473,7 @@ paths:
                 $ref: '#/components/schemas/UpdateExtractionDefinitionResponse'
       x-stackql-resource: extraction_definitions
       x-stackql-method: update_extraction_definition
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /hours-of-operations/{instance_id}/{hours_of_operation_id}:
     delete:
       operationId: DeleteHoursOfOperation
@@ -6392,7 +6392,7 @@ paths:
           description: Success
       x-stackql-resource: rules
       x-stackql-method: update_rule
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /security-profiles/{instance_id}/{security_profile_id}:
     delete:
       operationId: DeleteSecurityProfile
@@ -7947,7 +7947,7 @@ paths:
                 $ref: '#/components/schemas/UpdatePhoneNumberResponse'
       x-stackql-resource: phone_numbers
       x-stackql-method: update_phone_number
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /user-hierarchy-structure/{instance_id}:
     get:
       operationId: DescribeUserHierarchyStructure
@@ -9044,7 +9044,7 @@ paths:
                 $ref: '#/components/schemas/UpdateTrafficDistributionResponse'
       x-stackql-resource: traffic_distributions
       x-stackql-method: update_traffic_distribution
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /phone-number/import:
     post:
       operationId: ImportPhoneNumber
@@ -14550,7 +14550,7 @@ paths:
                 $ref: '#/components/schemas/UpdateParticipantRoleConfigResponse'
       x-stackql-resource: instances
       x-stackql-method: update_participant_role_config
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /phone-number/{phone_number_id}/metadata:
     put:
       operationId: UpdatePhoneNumberMetadata
@@ -14579,7 +14579,7 @@ paths:
           description: Success
       x-stackql-resource: phone_numbers
       x-stackql-method: update_phone_number_metadata
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /queues/{instance_id}/{queue_id}/hours-of-operation:
     post:
       operationId: UpdateQueueHoursOfOperation

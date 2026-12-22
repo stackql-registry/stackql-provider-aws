@@ -197,7 +197,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_membership"><CopyableCode code="update_membership" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-membership_id"><code>membership_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates membership configuration.</td>
@@ -359,7 +359,7 @@ membership_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_membership"
@@ -372,7 +372,7 @@ membership_id
 Updates membership configuration.
 
 ```sql
-UPDATE aws.security_ir.memberships
+REPLACE aws.security_ir.memberships
 SET 
 membershipName = '{{ membershipName }}',
 incidentResponseTeam = '{{ incidentResponseTeam }}',

@@ -151,25 +151,25 @@ The following methods are available for this resource:
     <td>Provisions a wireless gateway. When provisioning a wireless gateway, you might run into duplication errors for the following reasons. If you specify a GatewayEui value that already exists. If you used a ClientRequestToken with the same parameters within the last 10 minutes. To avoid this error, make sure that you use unique identifiers and parameters for each request within the specified time period.</td>
 </tr>
 <tr>
-    <td><a href="#associate_wireless_gateway_with_certificate"><CopyableCode code="associate_wireless_gateway_with_certificate" /></a></td>
+    <td><a href="#update_wireless_gateway"><CopyableCode code="update_wireless_gateway" /></a></td>
     <td><CopyableCode code="update" /></td>
+    <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
+    <td></td>
+    <td>Updates properties of a wireless gateway.</td>
+</tr>
+<tr>
+    <td><a href="#associate_wireless_gateway_with_certificate"><CopyableCode code="associate_wireless_gateway_with_certificate" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-IotCertificateId"><code>IotCertificateId</code></a></td>
     <td></td>
     <td>Associates a wireless gateway with a certificate.</td>
 </tr>
 <tr>
     <td><a href="#associate_wireless_gateway_with_thing"><CopyableCode code="associate_wireless_gateway_with_thing" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ThingArn"><code>ThingArn</code></a></td>
     <td></td>
     <td>Associates a wireless gateway with a thing.</td>
-</tr>
-<tr>
-    <td><a href="#update_wireless_gateway"><CopyableCode code="update_wireless_gateway" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td></td>
-    <td>Updates properties of a wireless gateway.</td>
 </tr>
 <tr>
     <td><a href="#delete_wireless_gateway"><CopyableCode code="delete_wireless_gateway" /></a></td>
@@ -373,43 +373,11 @@ id
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="associate_wireless_gateway_with_certificate"
+    defaultValue="update_wireless_gateway"
     values={[
-        { label: 'associate_wireless_gateway_with_certificate', value: 'associate_wireless_gateway_with_certificate' },
-        { label: 'associate_wireless_gateway_with_thing', value: 'associate_wireless_gateway_with_thing' },
         { label: 'update_wireless_gateway', value: 'update_wireless_gateway' }
     ]}
 >
-<TabItem value="associate_wireless_gateway_with_certificate">
-
-Associates a wireless gateway with a certificate.
-
-```sql
-UPDATE aws.iotwireless.wireless_gateways
-SET 
-IotCertificateId = '{{ IotCertificateId }}'
-WHERE 
-id = '{{ id }}' --required
-AND region = '{{ region }}' --required
-AND IotCertificateId = '{{ IotCertificateId }}' --required
-RETURNING
-iot_certificate_id;
-```
-</TabItem>
-<TabItem value="associate_wireless_gateway_with_thing">
-
-Associates a wireless gateway with a thing.
-
-```sql
-UPDATE aws.iotwireless.wireless_gateways
-SET 
-ThingArn = '{{ ThingArn }}'
-WHERE 
-id = '{{ id }}' --required
-AND region = '{{ region }}' --required
-AND ThingArn = '{{ ThingArn }}' --required;
-```
-</TabItem>
 <TabItem value="update_wireless_gateway">
 
 Updates properties of a wireless gateway.
@@ -425,6 +393,48 @@ MaxEirp = {{ MaxEirp }}
 WHERE 
 id = '{{ id }}' --required
 AND region = '{{ region }}' --required;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_wireless_gateway_with_certificate"
+    values={[
+        { label: 'associate_wireless_gateway_with_certificate', value: 'associate_wireless_gateway_with_certificate' },
+        { label: 'associate_wireless_gateway_with_thing', value: 'associate_wireless_gateway_with_thing' }
+    ]}
+>
+<TabItem value="associate_wireless_gateway_with_certificate">
+
+Associates a wireless gateway with a certificate.
+
+```sql
+REPLACE aws.iotwireless.wireless_gateways
+SET 
+IotCertificateId = '{{ IotCertificateId }}'
+WHERE 
+id = '{{ id }}' --required
+AND region = '{{ region }}' --required
+AND IotCertificateId = '{{ IotCertificateId }}' --required
+RETURNING
+iot_certificate_id;
+```
+</TabItem>
+<TabItem value="associate_wireless_gateway_with_thing">
+
+Associates a wireless gateway with a thing.
+
+```sql
+REPLACE aws.iotwireless.wireless_gateways
+SET 
+ThingArn = '{{ ThingArn }}'
+WHERE 
+id = '{{ id }}' --required
+AND region = '{{ region }}' --required
+AND ThingArn = '{{ ThingArn }}' --required;
 ```
 </TabItem>
 </Tabs>

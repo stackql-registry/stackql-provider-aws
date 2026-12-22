@@ -249,7 +249,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_router_network_interface"><CopyableCode code="update_router_network_interface" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-arn"><code>arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the configuration of an existing router network interface in AWS Elemental MediaConnect.</td>
@@ -446,7 +446,7 @@ router_network_interface
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_router_network_interface"
@@ -459,7 +459,7 @@ router_network_interface
 Updates the configuration of an existing router network interface in AWS Elemental MediaConnect.
 
 ```sql
-UPDATE aws.mediaconnect.router_network_interfaces
+REPLACE aws.mediaconnect.router_network_interfaces
 SET 
 Name = '{{ Name }}',
 Configuration = '{{ Configuration }}'

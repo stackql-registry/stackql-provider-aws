@@ -207,7 +207,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_capacity_provider"><CopyableCode code="update_capacity_provider" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-capacity_provider_name"><code>capacity_provider_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the configuration of an existing capacity provider.</td>
@@ -428,7 +428,7 @@ capacity_provider
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_capacity_provider"
@@ -441,7 +441,7 @@ capacity_provider
 Updates the configuration of an existing capacity provider.
 
 ```sql
-UPDATE aws.lambda.capacity_providers
+REPLACE aws.lambda.capacity_providers
 SET 
 CapacityProviderScalingConfig = '{{ CapacityProviderScalingConfig }}',
 PropagateTags = '{{ PropagateTags }}',

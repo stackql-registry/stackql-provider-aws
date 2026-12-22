@@ -120,7 +120,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_act"><CopyableCode code="update_act" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-workflow_definition_name"><code>workflow_definition_name</code></a>, <a href="#parameter-workflow_run_id"><code>workflow_run_id</code></a>, <a href="#parameter-session_id"><code>session_id</code></a>, <a href="#parameter-act_id"><code>act_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-status"><code>status</code></a></td>
     <td></td>
     <td>Updates an existing act's configuration, status, or error information.</td>
@@ -300,7 +300,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_act"
@@ -313,7 +313,7 @@ status
 Updates an existing act's configuration, status, or error information.
 
 ```sql
-UPDATE aws.nova_act.acts
+REPLACE aws.nova_act.acts
 SET 
 status = '{{ status }}',
 error = '{{ error }}'

@@ -142,7 +142,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_continuous_deployment_policy"><CopyableCode code="update_continuous_deployment_policy" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ContinuousDeploymentPolicyConfig"><code>ContinuousDeploymentPolicyConfig</code></a></td>
     <td><a href="#parameter-If-Match"><code>If-Match</code></a></td>
     <td>Updates a continuous deployment policy. You can update a continuous deployment policy to enable or disable it, to change the percentage of traffic that it sends to the staging distribution, or to change the staging distribution that it sends traffic to. When you update a continuous deployment policy configuration, all the fields are updated with the values that are provided in the request. You cannot update some fields independent of others. To update a continuous deployment policy configuration: Use GetContinuousDeploymentPolicyConfig to get the current configuration. Locally modify the fields in the continuous deployment policy configuration that you want to update. Use UpdateContinuousDeploymentPolicy, providing the entire continuous deployment policy configuration, including the fields that you modified and those that you didn't.</td>
@@ -303,7 +303,7 @@ last_modified_time
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_continuous_deployment_policy"
@@ -316,7 +316,7 @@ last_modified_time
 Updates a continuous deployment policy. You can update a continuous deployment policy to enable or disable it, to change the percentage of traffic that it sends to the staging distribution, or to change the staging distribution that it sends traffic to. When you update a continuous deployment policy configuration, all the fields are updated with the values that are provided in the request. You cannot update some fields independent of others. To update a continuous deployment policy configuration: Use GetContinuousDeploymentPolicyConfig to get the current configuration. Locally modify the fields in the continuous deployment policy configuration that you want to update. Use UpdateContinuousDeploymentPolicy, providing the entire continuous deployment policy configuration, including the fields that you modified and those that you didn't.
 
 ```sql
-UPDATE aws.cloudfront.continuous_deployment_policies
+REPLACE aws.cloudfront.continuous_deployment_policies
 SET 
 ContinuousDeploymentPolicyConfig = '{{ ContinuousDeploymentPolicyConfig }}'
 WHERE 

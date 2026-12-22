@@ -217,7 +217,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_lifecycle_policy"><CopyableCode code="update_lifecycle_policy" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-lifecyclePolicyArn"><code>lifecyclePolicyArn</code></a>, <a href="#parameter-executionRole"><code>executionRole</code></a>, <a href="#parameter-resourceType"><code>resourceType</code></a>, <a href="#parameter-policyDetails"><code>policyDetails</code></a>, <a href="#parameter-resourceSelection"><code>resourceSelection</code></a>, <a href="#parameter-clientToken"><code>clientToken</code></a></td>
     <td></td>
     <td>Update the specified lifecycle policy.</td>
@@ -421,7 +421,7 @@ lifecycle_policy_arn
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_lifecycle_policy"
@@ -434,7 +434,7 @@ lifecycle_policy_arn
 Update the specified lifecycle policy.
 
 ```sql
-UPDATE aws.imagebuilder.lifecycle_policies
+REPLACE aws.imagebuilder.lifecycle_policies
 SET 
 lifecyclePolicyArn = '{{ lifecyclePolicyArn }}',
 description = '{{ description }}',

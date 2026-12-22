@@ -152,7 +152,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_dlp_setting"><CopyableCode code="update_dlp_setting" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-dlp_setting_id"><code>dlp_setting_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing DLP setting configuration in an Amazon Web Services account. Fields that are omitted from the request retain their current values.</td>
@@ -344,7 +344,7 @@ request_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_dlp_setting"
@@ -357,7 +357,7 @@ request_id
 Updates an existing DLP setting configuration in an Amazon Web Services account. Fields that are omitted from the request retain their current values.
 
 ```sql
-UPDATE aws.quicksight.dlp_settings
+REPLACE aws.quicksight.dlp_settings
 SET 
 Name = '{{ Name }}',
 ProviderType = '{{ ProviderType }}',

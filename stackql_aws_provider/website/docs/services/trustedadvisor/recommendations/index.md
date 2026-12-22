@@ -285,7 +285,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_recommendation_lifecycle"><CopyableCode code="update_recommendation_lifecycle" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-recommendation_identifier"><code>recommendation_identifier</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-lifecycleStage"><code>lifecycleStage</code></a></td>
     <td></td>
     <td>Update the lifecyle of a Recommendation. This API only supports prioritized recommendations and updates global priority recommendations, eliminating the need to call the API in each AWS Region.</td>
@@ -458,7 +458,7 @@ AND language = '{{ language }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_recommendation_lifecycle"
@@ -471,7 +471,7 @@ AND language = '{{ language }}'
 Update the lifecyle of a Recommendation. This API only supports prioritized recommendations and updates global priority recommendations, eliminating the need to call the API in each AWS Region.
 
 ```sql
-UPDATE aws.trustedadvisor.recommendations
+REPLACE aws.trustedadvisor.recommendations
 SET 
 lifecycleStage = '{{ lifecycleStage }}',
 updateReason = '{{ updateReason }}',

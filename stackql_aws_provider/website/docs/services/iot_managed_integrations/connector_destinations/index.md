@@ -167,7 +167,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_connector_destination"><CopyableCode code="update_connector_destination" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-identifier"><code>identifier</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the properties of an existing connector destination.</td>
@@ -360,7 +360,7 @@ id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_connector_destination"
@@ -373,7 +373,7 @@ id
 Updates the properties of an existing connector destination.
 
 ```sql
-UPDATE aws.iot_managed_integrations.connector_destinations
+REPLACE aws.iot_managed_integrations.connector_destinations
 SET 
 Description = '{{ Description }}',
 Name = '{{ Name }}',

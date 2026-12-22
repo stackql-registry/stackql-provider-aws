@@ -347,7 +347,7 @@ paths:
                 $ref: '#/components/schemas/UpdateChannelResponse'
       x-stackql-resource: channels
       x-stackql-method: update_channel
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /origin_endpoints/{id}:
     delete:
       operationId: DeleteOriginEndpoint
@@ -437,7 +437,7 @@ paths:
                 $ref: '#/components/schemas/UpdateOriginEndpointResponse'
       x-stackql-resource: origin_endpoints
       x-stackql-method: update_origin_endpoint
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /harvest_jobs/{id}:
     get:
       operationId: DescribeHarvestJob

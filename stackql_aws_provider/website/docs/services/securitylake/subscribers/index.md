@@ -264,14 +264,14 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_subscriber_notification"><CopyableCode code="update_subscriber_notification" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-subscriber_id"><code>subscriber_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-configuration"><code>configuration</code></a></td>
     <td></td>
     <td>Updates an existing notification method for the subscription (SQS or HTTPs endpoint) or switches the notification subscription endpoint for a subscriber.</td>
 </tr>
 <tr>
     <td><a href="#update_subscriber"><CopyableCode code="update_subscriber" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-subscriber_id"><code>subscriber_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing subscription for the given Amazon Security Lake account ID. You can update a subscriber by changing the sources that the subscriber consumes data from.</td>
@@ -512,7 +512,7 @@ subscriber_endpoint
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_subscriber_notification"
@@ -526,7 +526,7 @@ subscriber_endpoint
 Updates an existing notification method for the subscription (SQS or HTTPs endpoint) or switches the notification subscription endpoint for a subscriber.
 
 ```sql
-UPDATE aws.securitylake.subscribers
+REPLACE aws.securitylake.subscribers
 SET 
 configuration = '{{ configuration }}'
 WHERE 
@@ -542,7 +542,7 @@ subscriber_endpoint;
 Updates an existing subscription for the given Amazon Security Lake account ID. You can update a subscriber by changing the sources that the subscriber consumes data from.
 
 ```sql
-UPDATE aws.securitylake.subscribers
+REPLACE aws.securitylake.subscribers
 SET 
 sources = '{{ sources }}',
 subscriberDescription = '{{ subscriberDescription }}',

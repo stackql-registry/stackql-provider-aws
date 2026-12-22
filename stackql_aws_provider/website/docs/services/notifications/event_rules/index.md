@@ -197,7 +197,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_event_rule"><CopyableCode code="update_event_rule" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-arn"><code>arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing EventRule.</td>
@@ -370,7 +370,7 @@ status_summary_by_region
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_event_rule"
@@ -383,7 +383,7 @@ status_summary_by_region
 Updates an existing EventRule.
 
 ```sql
-UPDATE aws.notifications.event_rules
+REPLACE aws.notifications.event_rules
 SET 
 eventPattern = '{{ eventPattern }}',
 regions = '{{ regions }}'

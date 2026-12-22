@@ -191,7 +191,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_sip_media_application"><CopyableCode code="update_sip_media_application" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-sip_media_application_id"><code>sip_media_application_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the details of the specified SIP media application.</td>
@@ -397,8 +397,7 @@ sip_media_application
 <Tabs
     defaultValue="update_sip_media_application_call"
     values={[
-        { label: 'update_sip_media_application_call', value: 'update_sip_media_application_call' },
-        { label: 'update_sip_media_application', value: 'update_sip_media_application' }
+        { label: 'update_sip_media_application_call', value: 'update_sip_media_application_call' }
     ]}
 >
 <TabItem value="update_sip_media_application_call">
@@ -418,12 +417,23 @@ RETURNING
 sip_media_application_call;
 ```
 </TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="update_sip_media_application"
+    values={[
+        { label: 'update_sip_media_application', value: 'update_sip_media_application' }
+    ]}
+>
 <TabItem value="update_sip_media_application">
 
 Updates the details of the specified SIP media application.
 
 ```sql
-UPDATE aws.chime_sdk_voice.sip_media_applications
+REPLACE aws.chime_sdk_voice.sip_media_applications
 SET 
 Name = '{{ Name }}',
 Endpoints = '{{ Endpoints }}'

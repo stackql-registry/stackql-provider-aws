@@ -157,7 +157,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_access_grants_location"><CopyableCode code="update_access_grants_location" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-x-amz-account-id"><code>x-amz-account-id</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-IAMRoleArn"><code>IAMRoleArn</code></a></td>
     <td></td>
     <td>Updates the IAM role of a registered location in your S3 Access Grants instance. Permissions You must have the s3:UpdateAccessGrantsLocation permission to use this operation. Additional Permissions You must also have the following permission: iam:PassRole</td>
@@ -329,7 +329,7 @@ location_scope
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_access_grants_location"
@@ -342,7 +342,7 @@ location_scope
 Updates the IAM role of a registered location in your S3 Access Grants instance. Permissions You must have the s3:UpdateAccessGrantsLocation permission to use this operation. Additional Permissions You must also have the following permission: iam:PassRole
 
 ```sql
-UPDATE aws.s3control.access_grants_locations
+REPLACE aws.s3control.access_grants_locations
 SET 
 IAMRoleArn = '{{ IAMRoleArn }}'
 WHERE 

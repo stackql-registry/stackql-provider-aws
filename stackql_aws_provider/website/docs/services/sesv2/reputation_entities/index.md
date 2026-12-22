@@ -170,14 +170,14 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_reputation_entity_customer_managed_status"><CopyableCode code="update_reputation_entity_customer_managed_status" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-reputation_entity_type"><code>reputation_entity_type</code></a>, <a href="#parameter-reputation_entity_reference"><code>reputation_entity_reference</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-SendingStatus"><code>SendingStatus</code></a></td>
     <td></td>
     <td>Update the customer-managed sending status for a reputation entity. This allows you to enable, disable, or reinstate sending for the entity. The customer-managed status works in conjunction with the Amazon Web Services Amazon SES-managed status to determine the overall sending capability. When you update the customer-managed status, the Amazon Web Services Amazon SES-managed status remains unchanged. If Amazon Web Services Amazon SES has disabled the entity, it will not be allowed to send regardless of the customer-managed status setting. When you reinstate an entity through the customer-managed status, it can continue sending only if the Amazon Web Services Amazon SES-managed status also permits sending, even if there are active reputation findings, until the findings are resolved or new violations occur.</td>
 </tr>
 <tr>
     <td><a href="#update_reputation_entity_policy"><CopyableCode code="update_reputation_entity_policy" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-reputation_entity_type"><code>reputation_entity_type</code></a>, <a href="#parameter-reputation_entity_reference"><code>reputation_entity_reference</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ReputationEntityPolicy"><code>ReputationEntityPolicy</code></a></td>
     <td></td>
     <td>Update the reputation management policy for a reputation entity. The policy determines how the entity responds to reputation findings, such as automatically pausing sending when certain thresholds are exceeded. Reputation management policies are Amazon Web Services Amazon SES-managed (predefined policies). You can select from none, standard, and strict policies.</td>
@@ -266,7 +266,7 @@ WHERE region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_reputation_entity_customer_managed_status"
@@ -280,7 +280,7 @@ WHERE region = '{{ region }}' -- required
 Update the customer-managed sending status for a reputation entity. This allows you to enable, disable, or reinstate sending for the entity. The customer-managed status works in conjunction with the Amazon Web Services Amazon SES-managed status to determine the overall sending capability. When you update the customer-managed status, the Amazon Web Services Amazon SES-managed status remains unchanged. If Amazon Web Services Amazon SES has disabled the entity, it will not be allowed to send regardless of the customer-managed status setting. When you reinstate an entity through the customer-managed status, it can continue sending only if the Amazon Web Services Amazon SES-managed status also permits sending, even if there are active reputation findings, until the findings are resolved or new violations occur.
 
 ```sql
-UPDATE aws.sesv2.reputation_entities
+REPLACE aws.sesv2.reputation_entities
 SET 
 SendingStatus = '{{ SendingStatus }}'
 WHERE 
@@ -295,7 +295,7 @@ AND SendingStatus = '{{ SendingStatus }}' --required;
 Update the reputation management policy for a reputation entity. The policy determines how the entity responds to reputation findings, such as automatically pausing sending when certain thresholds are exceeded. Reputation management policies are Amazon Web Services Amazon SES-managed (predefined policies). You can select from none, standard, and strict policies.
 
 ```sql
-UPDATE aws.sesv2.reputation_entities
+REPLACE aws.sesv2.reputation_entities
 SET 
 ReputationEntityPolicy = '{{ ReputationEntityPolicy }}'
 WHERE 

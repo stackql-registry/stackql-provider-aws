@@ -155,14 +155,14 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#associate_pricing_rules"><CopyableCode code="associate_pricing_rules" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-PricingRuleArns"><code>PricingRuleArns</code></a></td>
     <td></td>
     <td>Connects an array of PricingRuleArns to a defined PricingPlan. The maximum number PricingRuleArn that can be associated in one call is 30.</td>
 </tr>
 <tr>
     <td><a href="#update_pricing_rule"><CopyableCode code="update_pricing_rule" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing pricing rule.</td>
@@ -340,7 +340,7 @@ arn
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="associate_pricing_rules"
@@ -354,7 +354,7 @@ arn
 Connects an array of PricingRuleArns to a defined PricingPlan. The maximum number PricingRuleArn that can be associated in one call is 30.
 
 ```sql
-UPDATE aws.billingconductor.pricing_rules
+REPLACE aws.billingconductor.pricing_rules
 SET 
 Arn = '{{ Arn }}',
 PricingRuleArns = '{{ PricingRuleArns }}'
@@ -370,7 +370,7 @@ arn;
 Updates an existing pricing rule.
 
 ```sql
-UPDATE aws.billingconductor.pricing_rules
+REPLACE aws.billingconductor.pricing_rules
 SET 
 Arn = '{{ Arn }}',
 Name = '{{ Name }}',

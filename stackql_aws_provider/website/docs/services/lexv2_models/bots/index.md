@@ -182,7 +182,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_bot"><CopyableCode code="update_bot" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-bot_id"><code>bot_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-botName"><code>botName</code></a>, <a href="#parameter-roleArn"><code>roleArn</code></a>, <a href="#parameter-dataPrivacy"><code>dataPrivacy</code></a>, <a href="#parameter-idleSessionTTLInSeconds"><code>idleSessionTTLInSeconds</code></a></td>
     <td></td>
     <td>Updates the configuration of an existing bot.</td>
@@ -494,7 +494,7 @@ test_bot_alias_tags
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_bot"
@@ -507,7 +507,7 @@ test_bot_alias_tags
 Updates the configuration of an existing bot.
 
 ```sql
-UPDATE aws.lexv2_models.bots
+REPLACE aws.lexv2_models.bots
 SET 
 botName = '{{ botName }}',
 description = '{{ description }}',

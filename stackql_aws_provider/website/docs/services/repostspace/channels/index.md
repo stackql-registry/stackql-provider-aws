@@ -192,7 +192,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_channel"><CopyableCode code="update_channel" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-space_id"><code>space_id</code></a>, <a href="#parameter-channel_id"><code>channel_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-channelName"><code>channelName</code></a></td>
     <td></td>
     <td>Modifies an existing channel.</td>
@@ -362,7 +362,7 @@ channel_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_channel"
@@ -375,7 +375,7 @@ channel_id
 Modifies an existing channel.
 
 ```sql
-UPDATE aws.repostspace.channels
+REPLACE aws.repostspace.channels
 SET 
 channelName = '{{ channelName }}',
 channelDescription = '{{ channelDescription }}'

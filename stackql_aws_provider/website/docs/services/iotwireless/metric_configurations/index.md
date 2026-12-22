@@ -83,7 +83,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_metric_configuration"><CopyableCode code="update_metric_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Update the summary metric configuration.</td>
@@ -135,7 +135,7 @@ WHERE region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_metric_configuration"
@@ -148,7 +148,7 @@ WHERE region = '{{ region }}' -- required
 Update the summary metric configuration.
 
 ```sql
-UPDATE aws.iotwireless.metric_configurations
+REPLACE aws.iotwireless.metric_configurations
 SET 
 SummaryMetric = '{{ SummaryMetric }}'
 WHERE 

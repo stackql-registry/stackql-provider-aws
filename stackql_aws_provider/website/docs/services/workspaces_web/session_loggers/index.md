@@ -166,13 +166,6 @@ The following methods are available for this resource:
     <td>Creates a session logger.</td>
 </tr>
 <tr>
-    <td><a href="#associate_session_logger"><CopyableCode code="associate_session_logger" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-portal_arn"><code>portal_arn</code></a>, <a href="#parameter-sessionLoggerArn"><code>sessionLoggerArn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td></td>
-    <td>Associates a session logger with a portal.</td>
-</tr>
-<tr>
     <td><a href="#disassociate_session_logger"><CopyableCode code="disassociate_session_logger" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-portal_arn"><code>portal_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
@@ -185,6 +178,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-session_logger_arn"><code>session_logger_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the details of a session logger.</td>
+</tr>
+<tr>
+    <td><a href="#associate_session_logger"><CopyableCode code="associate_session_logger" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-portal_arn"><code>portal_arn</code></a>, <a href="#parameter-sessionLoggerArn"><code>sessionLoggerArn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
+    <td></td>
+    <td>Associates a session logger with a portal.</td>
 </tr>
 <tr>
     <td><a href="#delete_session_logger"><CopyableCode code="delete_session_logger" /></a></td>
@@ -212,7 +212,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-portal_arn">
     <td><CopyableCode code="portal_arn" /></td>
     <td><code>string</code></td>
-    <td>The ARN of the portal to disassociate from the a session logger.</td>
+    <td>The ARN of the portal to associate to the session logger ARN.</td>
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
@@ -375,30 +375,12 @@ session_logger_arn
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="associate_session_logger"
+    defaultValue="disassociate_session_logger"
     values={[
-        { label: 'associate_session_logger', value: 'associate_session_logger' },
         { label: 'disassociate_session_logger', value: 'disassociate_session_logger' },
         { label: 'update_session_logger', value: 'update_session_logger' }
     ]}
 >
-<TabItem value="associate_session_logger">
-
-Associates a session logger with a portal.
-
-```sql
-UPDATE aws.workspaces_web.session_loggers
-SET 
--- No updatable properties
-WHERE 
-portal_arn = '{{ portal_arn }}' --required
-AND sessionLoggerArn = '{{ sessionLoggerArn }}' --required
-AND region = '{{ region }}' --required
-RETURNING
-portal_arn,
-session_logger_arn;
-```
-</TabItem>
 <TabItem value="disassociate_session_logger">
 
 Disassociates a session logger from a portal.
@@ -427,6 +409,34 @@ session_logger_arn = '{{ session_logger_arn }}' --required
 AND region = '{{ region }}' --required
 RETURNING
 session_logger;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_session_logger"
+    values={[
+        { label: 'associate_session_logger', value: 'associate_session_logger' }
+    ]}
+>
+<TabItem value="associate_session_logger">
+
+Associates a session logger with a portal.
+
+```sql
+REPLACE aws.workspaces_web.session_loggers
+SET 
+-- No updatable properties
+WHERE 
+portal_arn = '{{ portal_arn }}' --required
+AND sessionLoggerArn = '{{ sessionLoggerArn }}' --required
+AND region = '{{ region }}' --required
+RETURNING
+portal_arn,
+session_logger_arn;
 ```
 </TabItem>
 </Tabs>

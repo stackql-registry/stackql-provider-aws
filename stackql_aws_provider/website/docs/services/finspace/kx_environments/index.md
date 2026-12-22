@@ -277,7 +277,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_kx_environment"><CopyableCode code="update_kx_environment" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-environment_id"><code>environment_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates information for the given kdb environment.</td>
@@ -475,7 +475,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_kx_environment"
@@ -488,7 +488,7 @@ status
 Updates information for the given kdb environment.
 
 ```sql
-UPDATE aws.finspace.kx_environments
+REPLACE aws.finspace.kx_environments
 SET 
 name = '{{ name }}',
 description = '{{ description }}',

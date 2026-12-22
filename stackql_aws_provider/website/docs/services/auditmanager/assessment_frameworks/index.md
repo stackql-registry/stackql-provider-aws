@@ -187,14 +187,14 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_assessment_framework"><CopyableCode code="update_assessment_framework" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-framework_id"><code>framework_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-controlSets"><code>controlSets</code></a></td>
     <td></td>
     <td>Updates a custom framework in Audit Manager.</td>
 </tr>
 <tr>
     <td><a href="#update_assessment_framework_share"><CopyableCode code="update_assessment_framework_share" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-requestType"><code>requestType</code></a>, <a href="#parameter-action"><code>action</code></a></td>
     <td></td>
     <td>Updates a share request for a custom framework in Audit Manager.</td>
@@ -388,7 +388,7 @@ framework
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_assessment_framework"
@@ -402,7 +402,7 @@ framework
 Updates a custom framework in Audit Manager.
 
 ```sql
-UPDATE aws.auditmanager.assessment_frameworks
+REPLACE aws.auditmanager.assessment_frameworks
 SET 
 name = '{{ name }}',
 description = '{{ description }}',
@@ -422,7 +422,7 @@ framework;
 Updates a share request for a custom framework in Audit Manager.
 
 ```sql
-UPDATE aws.auditmanager.assessment_frameworks
+REPLACE aws.auditmanager.assessment_frameworks
 SET 
 requestType = '{{ requestType }}',
 action = '{{ action }}'

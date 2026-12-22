@@ -834,7 +834,7 @@ paths:
                 $ref: '#/components/schemas/UpdateEnvironmentResponse'
       x-stackql-resource: environments
       x-stackql-method: update_environment
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /kx/environments/{environment_id}/clusters/{cluster_name}:
     delete:
       operationId: DeleteKxCluster
@@ -1025,7 +1025,7 @@ paths:
                 $ref: '#/components/schemas/UpdateKxDatabaseResponse'
       x-stackql-resource: kx_databases
       x-stackql-method: update_kx_database
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /kx/environments/{environment_id}/databases/{database_name}/dataviews/{dataview_name}:
     delete:
       operationId: DeleteKxDataview
@@ -1146,7 +1146,7 @@ paths:
                 $ref: '#/components/schemas/UpdateKxDataviewResponse'
       x-stackql-resource: kx_dataviews
       x-stackql-method: update_kx_dataview
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /kx/environments/{environment_id}:
     delete:
       operationId: DeleteKxEnvironment
@@ -1227,7 +1227,7 @@ paths:
                 $ref: '#/components/schemas/UpdateKxEnvironmentResponse'
       x-stackql-resource: kx_environments
       x-stackql-method: update_kx_environment
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /kx/environments/{environment_id}/scalingGroups/{scaling_group_name}:
     delete:
       operationId: DeleteKxScalingGroup
@@ -1385,7 +1385,7 @@ paths:
                 $ref: '#/components/schemas/UpdateKxUserResponse'
       x-stackql-resource: kx_users
       x-stackql-method: update_kx_user
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /kx/environments/{environment_id}/kxvolumes/{volume_name}:
     delete:
       operationId: DeleteKxVolume
@@ -1719,7 +1719,7 @@ paths:
                 $ref: '#/components/schemas/UpdateKxClusterCodeConfigurationResponse'
       x-stackql-resource: kx_clusters
       x-stackql-method: update_kx_cluster_code_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /kx/environments/{environment_id}/clusters/{cluster_name}/configuration/databases:
     put:
       operationId: UpdateKxClusterDatabases
@@ -1763,7 +1763,7 @@ paths:
                 $ref: '#/components/schemas/UpdateKxClusterDatabasesResponse'
       x-stackql-resource: kx_clusters
       x-stackql-method: update_kx_cluster_databases
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /kx/environments/{environment_id}/network:
     put:
       operationId: UpdateKxEnvironmentNetwork
@@ -1800,7 +1800,7 @@ paths:
                 $ref: '#/components/schemas/UpdateKxEnvironmentNetworkResponse'
       x-stackql-resource: kx_environments
       x-stackql-method: update_kx_environment_network
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
 components:
   parameters:
     X-Amz-Content-Sha256:

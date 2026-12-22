@@ -45,7 +45,7 @@ paths:
                 $ref: '#/components/schemas/AssociateServiceRoleToAccountResponse'
       x-stackql-resource: service_role_to_accounts
       x-stackql-method: associate_service_role_to_account
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateServiceRoleFromAccount
       description: Disassociates the Greengrass service role from IoT Greengrass for your Amazon Web Services account in this
@@ -563,7 +563,7 @@ paths:
                 $ref: '#/components/schemas/UpdateConnectivityInfoResponse'
       x-stackql-resource: connectivity_infos
       x-stackql-method: update_connectivity_info
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /greengrass/v2/coreDevices/{core_device_thing_name}/associatedClientDevices:
     get:
       operationId: ListClientDevicesAssociatedWithCoreDevice

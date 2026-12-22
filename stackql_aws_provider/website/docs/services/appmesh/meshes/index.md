@@ -162,7 +162,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_mesh"><CopyableCode code="update_mesh" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-mesh_name"><code>mesh_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing service mesh.</td>
@@ -329,7 +329,7 @@ mesh
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_mesh"
@@ -342,7 +342,7 @@ mesh
 Updates an existing service mesh.
 
 ```sql
-UPDATE aws.appmesh.meshes
+REPLACE aws.appmesh.meshes
 SET 
 clientToken = '{{ clientToken }}',
 spec = '{{ spec }}'

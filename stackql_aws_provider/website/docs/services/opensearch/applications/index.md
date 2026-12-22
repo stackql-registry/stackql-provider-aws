@@ -197,7 +197,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_application"><CopyableCode code="update_application" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the configuration and settings of an existing OpenSearch application.</td>
@@ -404,7 +404,7 @@ tag_list
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_application"
@@ -417,7 +417,7 @@ tag_list
 Updates the configuration and settings of an existing OpenSearch application.
 
 ```sql
-UPDATE aws.opensearch.applications
+REPLACE aws.opensearch.applications
 SET 
 dataSources = '{{ dataSources }}',
 appConfigs = '{{ appConfigs }}',

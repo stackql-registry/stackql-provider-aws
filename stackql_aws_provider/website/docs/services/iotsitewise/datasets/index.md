@@ -227,7 +227,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_dataset"><CopyableCode code="update_dataset" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-datasetName"><code>datasetName</code></a>, <a href="#parameter-datasetSource"><code>datasetSource</code></a></td>
     <td></td>
     <td>Updates a dataset.</td>
@@ -467,7 +467,7 @@ dataset_status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_dataset"
@@ -480,7 +480,7 @@ dataset_status
 Updates a dataset.
 
 ```sql
-UPDATE aws.iotsitewise.datasets
+REPLACE aws.iotsitewise.datasets
 SET 
 workspaceName = '{{ workspaceName }}',
 datasetName = '{{ datasetName }}',

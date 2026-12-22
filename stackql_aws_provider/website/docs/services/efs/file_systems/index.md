@@ -175,7 +175,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_file_system"><CopyableCode code="update_file_system" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-file_system_id"><code>file_system_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the throughput mode or the amount of provisioned throughput of an existing file system.</td>
@@ -382,7 +382,7 @@ throughput_mode
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_file_system"
@@ -395,7 +395,7 @@ throughput_mode
 Updates the throughput mode or the amount of provisioned throughput of an existing file system.
 
 ```sql
-UPDATE aws.efs.file_systems
+REPLACE aws.efs.file_systems
 SET 
 ThroughputMode = '{{ ThroughputMode }}',
 ProvisionedThroughputInMibps = {{ ProvisionedThroughputInMibps }}

@@ -207,7 +207,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_cluster"><CopyableCode code="update_cluster" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-cluster_arn"><code>cluster_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Modifies an elastic cluster. This includes updating admin-username/password, upgrading the API version, and setting up a backup window and maintenance window</td>
@@ -449,7 +449,7 @@ cluster
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_cluster"
@@ -462,7 +462,7 @@ cluster
 Modifies an elastic cluster. This includes updating admin-username/password, upgrading the API version, and setting up a backup window and maintenance window
 
 ```sql
-UPDATE aws.docdb_elastic.clusters
+REPLACE aws.docdb_elastic.clusters
 SET 
 adminUserPassword = '{{ adminUserPassword }}',
 authType = '{{ authType }}',

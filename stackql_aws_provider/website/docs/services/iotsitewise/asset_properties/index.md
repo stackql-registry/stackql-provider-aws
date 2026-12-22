@@ -172,7 +172,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_asset_property"><CopyableCode code="update_asset_property" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-asset_id"><code>asset_id</code></a>, <a href="#parameter-property_id"><code>property_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an asset property's alias and notification state. This operation overwrites the property's existing alias and notification state. To keep your existing property's alias or notification state, you must include the existing values in the UpdateAssetProperty request. For more information, see DescribeAssetProperty.</td>
@@ -306,8 +306,7 @@ AND filter = '{{ filter }}'
 <Tabs
     defaultValue="associate_time_series_to_asset_property"
     values={[
-        { label: 'associate_time_series_to_asset_property', value: 'associate_time_series_to_asset_property' },
-        { label: 'update_asset_property', value: 'update_asset_property' }
+        { label: 'associate_time_series_to_asset_property', value: 'associate_time_series_to_asset_property' }
     ]}
 >
 <TabItem value="associate_time_series_to_asset_property">
@@ -325,12 +324,23 @@ AND propertyId = '{{ propertyId }}' --required
 AND region = '{{ region }}' --required;
 ```
 </TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="update_asset_property"
+    values={[
+        { label: 'update_asset_property', value: 'update_asset_property' }
+    ]}
+>
 <TabItem value="update_asset_property">
 
 Updates an asset property's alias and notification state. This operation overwrites the property's existing alias and notification state. To keep your existing property's alias or notification state, you must include the existing values in the UpdateAssetProperty request. For more information, see DescribeAssetProperty.
 
 ```sql
-UPDATE aws.iotsitewise.asset_properties
+REPLACE aws.iotsitewise.asset_properties
 SET 
 propertyAlias = '{{ propertyAlias }}',
 propertyNotificationState = '{{ propertyNotificationState }}',

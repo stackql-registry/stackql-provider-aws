@@ -207,7 +207,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_plugin"><CopyableCode code="update_plugin" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-application_id"><code>application_id</code></a>, <a href="#parameter-plugin_id"><code>plugin_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an Amazon Q Business plugin.</td>
@@ -421,7 +421,7 @@ plugin_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_plugin"
@@ -434,7 +434,7 @@ plugin_id
 Updates an Amazon Q Business plugin.
 
 ```sql
-UPDATE aws.qbusiness.plugins
+REPLACE aws.qbusiness.plugins
 SET 
 displayName = '{{ displayName }}',
 state = '{{ state }}',

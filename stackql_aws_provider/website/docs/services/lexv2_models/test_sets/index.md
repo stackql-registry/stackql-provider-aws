@@ -160,7 +160,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_test_set"><CopyableCode code="update_test_set" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-test_set_id"><code>test_set_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-testSetName"><code>testSetName</code></a></td>
     <td></td>
     <td>The action to update the test set.</td>
@@ -262,7 +262,7 @@ WHERE region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_test_set"
@@ -275,7 +275,7 @@ WHERE region = '{{ region }}' -- required
 The action to update the test set.
 
 ```sql
-UPDATE aws.lexv2_models.test_sets
+REPLACE aws.lexv2_models.test_sets
 SET 
 testSetName = '{{ testSetName }}',
 description = '{{ description }}'

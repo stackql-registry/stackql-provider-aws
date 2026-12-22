@@ -229,7 +229,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_web_experience"><CopyableCode code="update_web_experience" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-application_id"><code>application_id</code></a>, <a href="#parameter-web_experience_id"><code>web_experience_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an Amazon Q Business web experience.</td>
@@ -483,7 +483,7 @@ web_experience_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_web_experience"
@@ -496,7 +496,7 @@ web_experience_id
 Updates an Amazon Q Business web experience.
 
 ```sql
-UPDATE aws.qbusiness.web_experiences
+REPLACE aws.qbusiness.web_experiences
 SET 
 roleArn = '{{ roleArn }}',
 authenticationConfiguration = '{{ authenticationConfiguration }}',

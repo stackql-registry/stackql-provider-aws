@@ -202,7 +202,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_agent_action_group"><CopyableCode code="update_agent_action_group" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-agent_version"><code>agent_version</code></a>, <a href="#parameter-action_group_id"><code>action_group_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-actionGroupName"><code>actionGroupName</code></a></td>
     <td></td>
     <td>Updates the configuration for an action group for an agent.</td>
@@ -419,7 +419,7 @@ agent_action_group
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_agent_action_group"
@@ -432,7 +432,7 @@ agent_action_group
 Updates the configuration for an action group for an agent.
 
 ```sql
-UPDATE aws.bedrock_agent.agent_action_groups
+REPLACE aws.bedrock_agent.agent_action_groups
 SET 
 actionGroupName = '{{ actionGroupName }}',
 description = '{{ description }}',

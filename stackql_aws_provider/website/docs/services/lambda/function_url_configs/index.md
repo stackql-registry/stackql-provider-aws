@@ -120,7 +120,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_function_url_config"><CopyableCode code="update_function_url_config" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-function_name"><code>function_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td><a href="#parameter-Qualifier"><code>Qualifier</code></a></td>
     <td>Updates the configuration for a Lambda function URL.</td>
@@ -294,7 +294,7 @@ invoke_mode
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_function_url_config"
@@ -307,7 +307,7 @@ invoke_mode
 Updates the configuration for a Lambda function URL.
 
 ```sql
-UPDATE aws.lambda.function_url_configs
+REPLACE aws.lambda.function_url_configs
 SET 
 AuthType = '{{ AuthType }}',
 Cors = '{{ Cors }}',

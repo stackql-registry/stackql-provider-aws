@@ -88,7 +88,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_thing_groups_for_thing"><CopyableCode code="update_thing_groups_for_thing" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the groups to which the thing belongs. Requires permission to access the UpdateThingGroupsForThing action.</td>
@@ -159,7 +159,7 @@ AND maxResults = '{{ maxResults }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_thing_groups_for_thing"
@@ -172,7 +172,7 @@ AND maxResults = '{{ maxResults }}'
 Updates the groups to which the thing belongs. Requires permission to access the UpdateThingGroupsForThing action.
 
 ```sql
-UPDATE aws.iot.thing_groups_for_things
+REPLACE aws.iot.thing_groups_for_things
 SET 
 thingName = '{{ thingName }}',
 thingGroupsToAdd = '{{ thingGroupsToAdd }}',

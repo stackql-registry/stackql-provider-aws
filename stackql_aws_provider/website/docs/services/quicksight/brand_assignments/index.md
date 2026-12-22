@@ -88,7 +88,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_brand_assignment"><CopyableCode code="update_brand_assignment" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-BrandArn"><code>BrandArn</code></a></td>
     <td></td>
     <td>Updates a brand assignment.</td>
@@ -154,7 +154,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_brand_assignment"
@@ -167,7 +167,7 @@ AND region = '{{ region }}' -- required
 Updates a brand assignment.
 
 ```sql
-UPDATE aws.quicksight.brand_assignments
+REPLACE aws.quicksight.brand_assignments
 SET 
 BrandArn = '{{ BrandArn }}'
 WHERE 

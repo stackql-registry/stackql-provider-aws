@@ -93,7 +93,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_service_integration"><CopyableCode code="update_service_integration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ServiceIntegration"><code>ServiceIntegration</code></a></td>
     <td></td>
     <td>Enables or disables integration with a service that can be integrated with DevOps Guru. The one service that can be integrated with DevOps Guru is Amazon Web Services Systems Manager, which can be used to create an OpsItem for each generated insight.</td>
@@ -147,7 +147,7 @@ WHERE region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_service_integration"
@@ -160,7 +160,7 @@ WHERE region = '{{ region }}' -- required
 Enables or disables integration with a service that can be integrated with DevOps Guru. The one service that can be integrated with DevOps Guru is Amazon Web Services Systems Manager, which can be used to create an OpsItem for each generated insight.
 
 ```sql
-UPDATE aws.devops_guru.service_integrations
+REPLACE aws.devops_guru.service_integrations
 SET 
 ServiceIntegration = '{{ ServiceIntegration }}'
 WHERE 

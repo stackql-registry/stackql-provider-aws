@@ -157,7 +157,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_framework"><CopyableCode code="update_framework" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-framework_name"><code>framework_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the specified framework.</td>
@@ -322,7 +322,7 @@ framework_name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_framework"
@@ -335,7 +335,7 @@ framework_name
 Updates the specified framework.
 
 ```sql
-UPDATE aws.backup.frameworks
+REPLACE aws.backup.frameworks
 SET 
 FrameworkDescription = '{{ FrameworkDescription }}',
 FrameworkControls = '{{ FrameworkControls }}',

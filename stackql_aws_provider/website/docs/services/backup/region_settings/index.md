@@ -88,7 +88,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_region_settings"><CopyableCode code="update_region_settings" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the current service opt-in settings for the Region. Use the DescribeRegionSettings API to determine the resource types that are supported.</td>
@@ -141,7 +141,7 @@ WHERE region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_region_settings"
@@ -154,7 +154,7 @@ WHERE region = '{{ region }}' -- required
 Updates the current service opt-in settings for the Region. Use the DescribeRegionSettings API to determine the resource types that are supported.
 
 ```sql
-UPDATE aws.backup.region_settings
+REPLACE aws.backup.region_settings
 SET 
 ResourceTypeOptInPreference = '{{ ResourceTypeOptInPreference }}',
 ResourceTypeManagementPreference = '{{ ResourceTypeManagementPreference }}'

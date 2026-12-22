@@ -257,7 +257,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_gateway"><CopyableCode code="update_gateway" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-gateway_identifier"><code>gateway_identifier</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-roleArn"><code>roleArn</code></a>, <a href="#parameter-authorizerType"><code>authorizerType</code></a></td>
     <td></td>
     <td>Updates an existing gateway.</td>
@@ -561,7 +561,7 @@ workload_identity_details
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_gateway"
@@ -574,7 +574,7 @@ workload_identity_details
 Updates an existing gateway.
 
 ```sql
-UPDATE aws.bedrock_agentcore_control.gateways
+REPLACE aws.bedrock_agentcore_control.gateways
 SET 
 name = '{{ name }}',
 description = '{{ description }}',

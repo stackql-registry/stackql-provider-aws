@@ -187,7 +187,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_repository"><CopyableCode code="update_repository" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain"><code>domain</code></a>, <a href="#parameter-repository"><code>repository</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td><a href="#parameter-domain-owner"><code>domain-owner</code></a></td>
     <td>Update the properties of a repository.</td>
@@ -378,7 +378,7 @@ repository
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_repository"
@@ -391,7 +391,7 @@ repository
 Update the properties of a repository.
 
 ```sql
-UPDATE aws.codeartifact.repositories
+REPLACE aws.codeartifact.repositories
 SET 
 description = '{{ description }}',
 upstreams = '{{ upstreams }}'

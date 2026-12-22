@@ -196,18 +196,18 @@ The following methods are available for this resource:
     <td>Creates a new version for an existing IoT software package. Requires permission to access the CreatePackageVersion and GetIndexingConfiguration actions.</td>
 </tr>
 <tr>
-    <td><a href="#associate_sbom_with_package_version"><CopyableCode code="associate_sbom_with_package_version" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-package_name"><code>package_name</code></a>, <a href="#parameter-version_name"><code>version_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-sbom"><code>sbom</code></a></td>
-    <td><a href="#parameter-clientToken"><code>clientToken</code></a></td>
-    <td>Associates the selected software bill of materials (SBOM) with a specific software package version. Requires permission to access the AssociateSbomWithPackageVersion action.</td>
-</tr>
-<tr>
     <td><a href="#update_package_version"><CopyableCode code="update_package_version" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-package_name"><code>package_name</code></a>, <a href="#parameter-version_name"><code>version_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td><a href="#parameter-clientToken"><code>clientToken</code></a></td>
     <td>Updates the supported fields for a specific package version. Requires permission to access the UpdatePackageVersion and GetIndexingConfiguration actions.</td>
+</tr>
+<tr>
+    <td><a href="#associate_sbom_with_package_version"><CopyableCode code="associate_sbom_with_package_version" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-package_name"><code>package_name</code></a>, <a href="#parameter-version_name"><code>version_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-sbom"><code>sbom</code></a></td>
+    <td><a href="#parameter-clientToken"><code>clientToken</code></a></td>
+    <td>Associates the selected software bill of materials (SBOM) with a specific software package version. Requires permission to access the AssociateSbomWithPackageVersion action.</td>
 </tr>
 <tr>
     <td><a href="#delete_package_version"><CopyableCode code="delete_package_version" /></a></td>
@@ -424,33 +424,11 @@ version_name
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="associate_sbom_with_package_version"
+    defaultValue="update_package_version"
     values={[
-        { label: 'associate_sbom_with_package_version', value: 'associate_sbom_with_package_version' },
         { label: 'update_package_version', value: 'update_package_version' }
     ]}
 >
-<TabItem value="associate_sbom_with_package_version">
-
-Associates the selected software bill of materials (SBOM) with a specific software package version. Requires permission to access the AssociateSbomWithPackageVersion action.
-
-```sql
-UPDATE aws.iot.package_versions
-SET 
-sbom = '{{ sbom }}'
-WHERE 
-package_name = '{{ package_name }}' --required
-AND version_name = '{{ version_name }}' --required
-AND region = '{{ region }}' --required
-AND sbom = '{{ sbom }}' --required
-AND clientToken = '{{ clientToken}}'
-RETURNING
-package_name,
-sbom,
-sbom_validation_status,
-version_name;
-```
-</TabItem>
 <TabItem value="update_package_version">
 
 Updates the supported fields for a specific package version. Requires permission to access the UpdatePackageVersion and GetIndexingConfiguration actions.
@@ -468,6 +446,38 @@ package_name = '{{ package_name }}' --required
 AND version_name = '{{ version_name }}' --required
 AND region = '{{ region }}' --required
 AND clientToken = '{{ clientToken}}';
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_sbom_with_package_version"
+    values={[
+        { label: 'associate_sbom_with_package_version', value: 'associate_sbom_with_package_version' }
+    ]}
+>
+<TabItem value="associate_sbom_with_package_version">
+
+Associates the selected software bill of materials (SBOM) with a specific software package version. Requires permission to access the AssociateSbomWithPackageVersion action.
+
+```sql
+REPLACE aws.iot.package_versions
+SET 
+sbom = '{{ sbom }}'
+WHERE 
+package_name = '{{ package_name }}' --required
+AND version_name = '{{ version_name }}' --required
+AND region = '{{ region }}' --required
+AND sbom = '{{ sbom }}' --required
+AND clientToken = '{{ clientToken}}'
+RETURNING
+package_name,
+sbom,
+sbom_validation_status,
+version_name;
 ```
 </TabItem>
 </Tabs>

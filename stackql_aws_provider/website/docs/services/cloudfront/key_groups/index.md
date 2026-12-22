@@ -142,7 +142,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_key_group"><CopyableCode code="update_key_group" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-KeyGroupConfig"><code>KeyGroupConfig</code></a></td>
     <td><a href="#parameter-If-Match"><code>If-Match</code></a></td>
     <td>Updates a key group. When you update a key group, all the fields are updated with the values provided in the request. You cannot update some fields independent of others. To update a key group: Get the current key group with GetKeyGroup or GetKeyGroupConfig. Locally modify the fields in the key group that you want to update. For example, add or remove public key IDs. Call UpdateKeyGroup with the entire key group object, including the fields that you modified and those that you didn't.</td>
@@ -292,7 +292,7 @@ last_modified_time
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_key_group"
@@ -305,7 +305,7 @@ last_modified_time
 Updates a key group. When you update a key group, all the fields are updated with the values provided in the request. You cannot update some fields independent of others. To update a key group: Get the current key group with GetKeyGroup or GetKeyGroupConfig. Locally modify the fields in the key group that you want to update. For example, add or remove public key IDs. Call UpdateKeyGroup with the entire key group object, including the fields that you modified and those that you didn't.
 
 ```sql
-UPDATE aws.cloudfront.key_groups
+REPLACE aws.cloudfront.key_groups
 SET 
 KeyGroupConfig = '{{ KeyGroupConfig }}'
 WHERE 

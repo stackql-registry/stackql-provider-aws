@@ -571,7 +571,7 @@ paths:
                 $ref: '#/components/schemas/UpdateJobTemplateResponse'
       x-stackql-resource: job_templates
       x-stackql-method: update_job_template
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /2017-08-29/policy:
     delete:
       operationId: DeletePolicy
@@ -701,7 +701,7 @@ paths:
                 $ref: '#/components/schemas/UpdatePresetResponse'
       x-stackql-resource: presets
       x-stackql-method: update_preset
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /2017-08-29/queues/{name}:
     delete:
       operationId: DeleteQueue
@@ -780,7 +780,7 @@ paths:
                 $ref: '#/components/schemas/UpdateQueueResponse'
       x-stackql-resource: queues
       x-stackql-method: update_queue
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /2017-08-29/endpoints:
     post:
       operationId: DescribeEndpoints
@@ -911,7 +911,7 @@ paths:
                 $ref: '#/components/schemas/UntagResourceResponse'
       x-stackql-resource: tags
       x-stackql-method: untag_resource
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /2017-08-29/versions:
     get:
       operationId: ListVersions

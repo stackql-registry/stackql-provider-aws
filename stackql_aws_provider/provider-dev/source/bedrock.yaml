@@ -947,7 +947,7 @@ paths:
                 $ref: '#/components/schemas/UpdateGuardrailResponse'
       x-stackql-resource: guardrails
       x-stackql-method: update_guardrail
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /inference-profiles:
     post:
       operationId: CreateInferenceProfile

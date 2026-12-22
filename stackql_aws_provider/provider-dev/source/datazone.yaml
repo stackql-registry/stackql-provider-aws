@@ -233,7 +233,7 @@ paths:
                 $ref: '#/components/schemas/AssociateEnvironmentRoleOutput'
       x-stackql-resource: environments
       x-stackql-method: associate_environment_role
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateEnvironmentRole
       description: Disassociates the environment role in Amazon DataZone.
@@ -3794,7 +3794,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDomainOutput'
       x-stackql-resource: domains
       x-stackql-method: update_domain
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v2/domains/{domain_identifier}/domain-units/{identifier}:
     delete:
       operationId: DeleteDomainUnit
@@ -3884,7 +3884,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDomainUnitOutput'
       x-stackql-resource: domain_units
       x-stackql-method: update_domain_unit
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v2/domains/{domain_identifier}/environments/{identifier}:
     delete:
       operationId: DeleteEnvironment
@@ -5803,7 +5803,7 @@ paths:
                 $ref: '#/components/schemas/UpdateGroupProfileOutput'
       x-stackql-resource: group_profiles
       x-stackql-method: update_group_profile
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v2/domains/{domain_identifier}/get-portal-login-url:
     post:
       operationId: GetIamPortalLoginUrl
@@ -6126,7 +6126,7 @@ paths:
                 $ref: '#/components/schemas/UpdateUserProfileOutput'
       x-stackql-resource: user_profiles
       x-stackql-method: update_user_profile
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v2/domains/{domain_identifier}/account-pools/{identifier}/accounts:
     get:
       operationId: ListAccountsInAccountPool
@@ -7618,7 +7618,7 @@ paths:
                 $ref: '#/components/schemas/RevokeSubscriptionOutput'
       x-stackql-resource: subscriptions
       x-stackql-method: revoke_subscription
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v2/domains/{domain_identifier}/search:
     post:
       operationId: Search

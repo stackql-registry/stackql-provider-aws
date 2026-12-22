@@ -298,13 +298,6 @@ The following methods are available for this resource:
     <td>Creates a flow for the specified Connect Customer instance. You can also create and update flows using the Connect Customer Flow language.</td>
 </tr>
 <tr>
-    <td><a href="#associate_phone_number_contact_flow"><CopyableCode code="associate_phone_number_contact_flow" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-phone_number_id"><code>phone_number_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-InstanceId"><code>InstanceId</code></a>, <a href="#parameter-ContactFlowId"><code>ContactFlowId</code></a></td>
-    <td></td>
-    <td>Associates a flow with a phone number claimed to your Connect Customer instance. If the number is claimed to a traffic distribution group, and you are calling this API using an instance in the Amazon Web Services Region where the traffic distribution group was created, you can use either a full phone number ARN or UUID value for the PhoneNumberId URI request parameter. However, if the number is claimed to a traffic distribution group and you are calling this API using an instance in the alternate Amazon Web Services Region associated with the traffic distribution group, you must provide a full phone number ARN. If a UUID is provided in this scenario, you will receive a ResourceNotFoundException.</td>
-</tr>
-<tr>
     <td><a href="#update_contact_flow_content"><CopyableCode code="update_contact_flow_content" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-contact_flow_id"><code>contact_flow_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
@@ -317,6 +310,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-phone_number_id"><code>phone_number_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td><a href="#parameter-instanceId"><code>instanceId</code></a></td>
     <td>Removes the flow association from a phone number claimed to your Connect Customer instance. If the number is claimed to a traffic distribution group, and you are calling this API using an instance in the Amazon Web Services Region where the traffic distribution group was created, you can use either a full phone number ARN or UUID value for the PhoneNumberId URI request parameter. However, if the number is claimed to a traffic distribution group and you are calling this API using an instance in the alternate Amazon Web Services Region associated with the traffic distribution group, you must provide a full phone number ARN. If a UUID is provided in this scenario, you will receive a ResourceNotFoundException.</td>
+</tr>
+<tr>
+    <td><a href="#associate_phone_number_contact_flow"><CopyableCode code="associate_phone_number_contact_flow" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-phone_number_id"><code>phone_number_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-InstanceId"><code>InstanceId</code></a>, <a href="#parameter-ContactFlowId"><code>ContactFlowId</code></a></td>
+    <td></td>
+    <td>Associates a flow with a phone number claimed to your Connect Customer instance. If the number is claimed to a traffic distribution group, and you are calling this API using an instance in the Amazon Web Services Region where the traffic distribution group was created, you can use either a full phone number ARN or UUID value for the PhoneNumberId URI request parameter. However, if the number is claimed to a traffic distribution group and you are calling this API using an instance in the alternate Amazon Web Services Region associated with the traffic distribution group, you must provide a full phone number ARN. If a UUID is provided in this scenario, you will receive a ResourceNotFoundException.</td>
 </tr>
 <tr>
     <td><a href="#delete_contact_flow"><CopyableCode code="delete_contact_flow" /></a></td>
@@ -593,29 +593,12 @@ flow_content_sha_256
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="associate_phone_number_contact_flow"
+    defaultValue="update_contact_flow_content"
     values={[
-        { label: 'associate_phone_number_contact_flow', value: 'associate_phone_number_contact_flow' },
         { label: 'update_contact_flow_content', value: 'update_contact_flow_content' },
         { label: 'disassociate_phone_number_contact_flow', value: 'disassociate_phone_number_contact_flow' }
     ]}
 >
-<TabItem value="associate_phone_number_contact_flow">
-
-Associates a flow with a phone number claimed to your Connect Customer instance. If the number is claimed to a traffic distribution group, and you are calling this API using an instance in the Amazon Web Services Region where the traffic distribution group was created, you can use either a full phone number ARN or UUID value for the PhoneNumberId URI request parameter. However, if the number is claimed to a traffic distribution group and you are calling this API using an instance in the alternate Amazon Web Services Region associated with the traffic distribution group, you must provide a full phone number ARN. If a UUID is provided in this scenario, you will receive a ResourceNotFoundException.
-
-```sql
-UPDATE aws.connect.contact_flows
-SET 
-InstanceId = '{{ InstanceId }}',
-ContactFlowId = '{{ ContactFlowId }}'
-WHERE 
-phone_number_id = '{{ phone_number_id }}' --required
-AND region = '{{ region }}' --required
-AND InstanceId = '{{ InstanceId }}' --required
-AND ContactFlowId = '{{ ContactFlowId }}' --required;
-```
-</TabItem>
 <TabItem value="update_contact_flow_content">
 
 Updates the specified flow. You can also create and update flows using the Connect Customer Flow language. Use the $SAVED alias in the request to describe the SAVED content of a Flow. For example, arn:aws:.../contact-flow/&#123;id&#125;:$SAVED. After a flow is published, $SAVED needs to be supplied to view saved content that has not been published.
@@ -642,6 +625,33 @@ WHERE
 phone_number_id = '{{ phone_number_id }}' --required
 AND region = '{{ region }}' --required
 AND instanceId = '{{ instanceId}}';
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_phone_number_contact_flow"
+    values={[
+        { label: 'associate_phone_number_contact_flow', value: 'associate_phone_number_contact_flow' }
+    ]}
+>
+<TabItem value="associate_phone_number_contact_flow">
+
+Associates a flow with a phone number claimed to your Connect Customer instance. If the number is claimed to a traffic distribution group, and you are calling this API using an instance in the Amazon Web Services Region where the traffic distribution group was created, you can use either a full phone number ARN or UUID value for the PhoneNumberId URI request parameter. However, if the number is claimed to a traffic distribution group and you are calling this API using an instance in the alternate Amazon Web Services Region associated with the traffic distribution group, you must provide a full phone number ARN. If a UUID is provided in this scenario, you will receive a ResourceNotFoundException.
+
+```sql
+REPLACE aws.connect.contact_flows
+SET 
+InstanceId = '{{ InstanceId }}',
+ContactFlowId = '{{ ContactFlowId }}'
+WHERE 
+phone_number_id = '{{ phone_number_id }}' --required
+AND region = '{{ region }}' --required
+AND InstanceId = '{{ InstanceId }}' --required
+AND ContactFlowId = '{{ ContactFlowId }}' --required;
 ```
 </TabItem>
 </Tabs>

@@ -93,7 +93,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_site_address"><CopyableCode code="update_site_address" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-site_id"><code>site_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-AddressType"><code>AddressType</code></a></td>
     <td></td>
     <td>Updates the address of the specified site. You can't update a site address if there is an order in progress. You must wait for the order to complete or cancel the order. You can update the operating address before you place an order at the site, or after all Outposts that belong to the site have been deactivated.</td>
@@ -159,7 +159,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_site_address"
@@ -172,7 +172,7 @@ AND region = '{{ region }}' -- required
 Updates the address of the specified site. You can't update a site address if there is an order in progress. You must wait for the order to complete or cancel the order. You can update the operating address before you place an order at the site, or after all Outposts that belong to the site have been deactivated.
 
 ```sql
-UPDATE aws.outposts.site_address
+REPLACE aws.outposts.site_address
 SET 
 AddressType = '{{ AddressType }}',
 Address = '{{ Address }}'

@@ -157,7 +157,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_contact"><CopyableCode code="update_contact" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-contact_list_name"><code>contact_list_name</code></a>, <a href="#parameter-email_address"><code>email_address</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a contact's preferences for a list. You must specify all existing topic preferences in the TopicPreferences object, not just the ones that need updating; otherwise, all your existing preferences will be removed.</td>
@@ -309,7 +309,7 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_contact"
@@ -322,7 +322,7 @@ SELECT
 Updates a contact's preferences for a list. You must specify all existing topic preferences in the TopicPreferences object, not just the ones that need updating; otherwise, all your existing preferences will be removed.
 
 ```sql
-UPDATE aws.sesv2.contacts
+REPLACE aws.sesv2.contacts
 SET 
 TopicPreferences = '{{ TopicPreferences }}',
 UnsubscribeAll = {{ UnsubscribeAll }},

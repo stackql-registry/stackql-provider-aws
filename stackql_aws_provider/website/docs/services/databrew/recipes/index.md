@@ -237,7 +237,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_recipe"><CopyableCode code="update_recipe" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Modifies the definition of the LATEST_WORKING version of a DataBrew recipe.</td>
@@ -409,7 +409,7 @@ name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_recipe"
@@ -422,7 +422,7 @@ name
 Modifies the definition of the LATEST_WORKING version of a DataBrew recipe.
 
 ```sql
-UPDATE aws.databrew.recipes
+REPLACE aws.databrew.recipes
 SET 
 Description = '{{ Description }}',
 Steps = '{{ Steps }}'

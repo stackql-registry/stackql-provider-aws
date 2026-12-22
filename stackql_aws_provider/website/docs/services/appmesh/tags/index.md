@@ -88,14 +88,14 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#tag_resource"><CopyableCode code="tag_resource" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-resourceArn"><code>resourceArn</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-tags"><code>tags</code></a></td>
     <td></td>
     <td>Associates the specified tags to a resource with the specified resourceArn. If existing tags on a resource aren't specified in the request parameters, they aren't changed. When a resource is deleted, the tags associated with that resource are also deleted.</td>
 </tr>
 <tr>
     <td><a href="#untag_resource"><CopyableCode code="untag_resource" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-resourceArn"><code>resourceArn</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-tagKeys"><code>tagKeys</code></a></td>
     <td></td>
     <td>Deletes specified tags from a resource.</td>
@@ -166,7 +166,7 @@ AND nextToken = '{{ nextToken }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="tag_resource"
@@ -180,7 +180,7 @@ AND nextToken = '{{ nextToken }}'
 Associates the specified tags to a resource with the specified resourceArn. If existing tags on a resource aren't specified in the request parameters, they aren't changed. When a resource is deleted, the tags associated with that resource are also deleted.
 
 ```sql
-UPDATE aws.appmesh.tags
+REPLACE aws.appmesh.tags
 SET 
 tags = '{{ tags }}'
 WHERE 
@@ -194,7 +194,7 @@ AND tags = '{{ tags }}' --required;
 Deletes specified tags from a resource.
 
 ```sql
-UPDATE aws.appmesh.tags
+REPLACE aws.appmesh.tags
 SET 
 tagKeys = '{{ tagKeys }}'
 WHERE 

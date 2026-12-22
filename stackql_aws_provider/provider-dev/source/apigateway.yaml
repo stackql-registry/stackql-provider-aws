@@ -3991,7 +3991,7 @@ paths:
           description: Success
       x-stackql-resource: tags
       x-stackql-method: tag_resource
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: UntagResource
       description: Removes a tag from a given resource.

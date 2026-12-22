@@ -177,7 +177,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_live_source"><CopyableCode code="update_live_source" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-live_source_name"><code>live_source_name</code></a>, <a href="#parameter-source_location_name"><code>source_location_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-HttpPackageConfigurations"><code>HttpPackageConfigurations</code></a></td>
     <td></td>
     <td>Updates a live source's configuration.</td>
@@ -353,7 +353,7 @@ tags
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_live_source"
@@ -366,7 +366,7 @@ tags
 Updates a live source's configuration.
 
 ```sql
-UPDATE aws.mediatailor.live_sources
+REPLACE aws.mediatailor.live_sources
 SET 
 HttpPackageConfigurations = '{{ HttpPackageConfigurations }}'
 WHERE 

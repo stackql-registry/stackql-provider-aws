@@ -83,7 +83,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_user_settings"><CopyableCode code="update_user_settings" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-account_id"><code>account_id</code></a>, <a href="#parameter-user_id"><code>user_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-UserSettings"><code>UserSettings</code></a></td>
     <td></td>
     <td>Updates the settings for the specified user, such as phone number settings.</td>
@@ -147,7 +147,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_user_settings"
@@ -160,7 +160,7 @@ AND region = '{{ region }}' -- required
 Updates the settings for the specified user, such as phone number settings.
 
 ```sql
-UPDATE aws.chime.user_settings
+REPLACE aws.chime.user_settings
 SET 
 UserSettings = '{{ UserSettings }}'
 WHERE 

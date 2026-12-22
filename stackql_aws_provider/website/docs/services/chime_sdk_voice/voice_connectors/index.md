@@ -166,18 +166,18 @@ The following methods are available for this resource:
     <td>Creates an Amazon Chime SDK Voice Connector. For more information about Voice Connectors, see Managing Amazon Chime SDK Voice Connector groups in the Amazon Chime SDK Administrator Guide.</td>
 </tr>
 <tr>
-    <td><a href="#update_voice_connector"><CopyableCode code="update_voice_connector" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-voice_connector_id"><code>voice_connector_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-Name"><code>Name</code></a>, <a href="#parameter-RequireEncryption"><code>RequireEncryption</code></a></td>
-    <td></td>
-    <td>Updates the details for the specified Amazon Chime SDK Voice Connector.</td>
-</tr>
-<tr>
     <td><a href="#associate_phone_numbers_with_voice_connector"><CopyableCode code="associate_phone_numbers_with_voice_connector" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-voice_connector_id"><code>voice_connector_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-E164PhoneNumbers"><code>E164PhoneNumbers</code></a></td>
     <td></td>
     <td>Associates phone numbers with the specified Amazon Chime SDK Voice Connector.</td>
+</tr>
+<tr>
+    <td><a href="#update_voice_connector"><CopyableCode code="update_voice_connector" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-voice_connector_id"><code>voice_connector_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-Name"><code>Name</code></a>, <a href="#parameter-RequireEncryption"><code>RequireEncryption</code></a></td>
+    <td></td>
+    <td>Updates the details for the specified Amazon Chime SDK Voice Connector.</td>
 </tr>
 <tr>
     <td><a href="#delete_voice_connector"><CopyableCode code="delete_voice_connector" /></a></td>
@@ -389,30 +389,11 @@ voice_connector
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="update_voice_connector"
+    defaultValue="associate_phone_numbers_with_voice_connector"
     values={[
-        { label: 'update_voice_connector', value: 'update_voice_connector' },
         { label: 'associate_phone_numbers_with_voice_connector', value: 'associate_phone_numbers_with_voice_connector' }
     ]}
 >
-<TabItem value="update_voice_connector">
-
-Updates the details for the specified Amazon Chime SDK Voice Connector.
-
-```sql
-UPDATE aws.chime_sdk_voice.voice_connectors
-SET 
-Name = '{{ Name }}',
-RequireEncryption = {{ RequireEncryption }}
-WHERE 
-voice_connector_id = '{{ voice_connector_id }}' --required
-AND region = '{{ region }}' --required
-AND Name = '{{ Name }}' --required
-AND RequireEncryption = {{ RequireEncryption }} --required
-RETURNING
-voice_connector;
-```
-</TabItem>
 <TabItem value="associate_phone_numbers_with_voice_connector">
 
 Associates phone numbers with the specified Amazon Chime SDK Voice Connector.
@@ -428,6 +409,35 @@ AND region = '{{ region }}' --required
 AND E164PhoneNumbers = '{{ E164PhoneNumbers }}' --required
 RETURNING
 phone_number_errors;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="update_voice_connector"
+    values={[
+        { label: 'update_voice_connector', value: 'update_voice_connector' }
+    ]}
+>
+<TabItem value="update_voice_connector">
+
+Updates the details for the specified Amazon Chime SDK Voice Connector.
+
+```sql
+REPLACE aws.chime_sdk_voice.voice_connectors
+SET 
+Name = '{{ Name }}',
+RequireEncryption = {{ RequireEncryption }}
+WHERE 
+voice_connector_id = '{{ voice_connector_id }}' --required
+AND region = '{{ region }}' --required
+AND Name = '{{ Name }}' --required
+AND RequireEncryption = {{ RequireEncryption }} --required
+RETURNING
+voice_connector;
 ```
 </TabItem>
 </Tabs>

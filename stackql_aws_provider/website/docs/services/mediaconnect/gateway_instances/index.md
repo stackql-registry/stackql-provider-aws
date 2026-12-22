@@ -160,7 +160,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_gateway_instance"><CopyableCode code="update_gateway_instance" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-gateway_instance_arn"><code>gateway_instance_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing gateway instance.</td>
@@ -271,7 +271,7 @@ AND nextToken = '{{ nextToken }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_gateway_instance"
@@ -284,7 +284,7 @@ AND nextToken = '{{ nextToken }}'
 Updates an existing gateway instance.
 
 ```sql
-UPDATE aws.mediaconnect.gateway_instances
+REPLACE aws.mediaconnect.gateway_instances
 SET 
 BridgePlacement = '{{ BridgePlacement }}'
 WHERE 

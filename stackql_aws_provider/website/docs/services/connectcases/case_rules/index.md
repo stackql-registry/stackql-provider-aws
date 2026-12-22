@@ -147,7 +147,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_case_rule"><CopyableCode code="update_case_rule" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain_id"><code>domain_id</code></a>, <a href="#parameter-case_rule_id"><code>case_rule_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a case rule. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.</td>
@@ -411,7 +411,7 @@ case_rule_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_case_rule"
@@ -424,7 +424,7 @@ case_rule_id
 Updates a case rule. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
 
 ```sql
-UPDATE aws.connectcases.case_rules
+REPLACE aws.connectcases.case_rules
 SET 
 name = '{{ name }}',
 description = '{{ description }}',

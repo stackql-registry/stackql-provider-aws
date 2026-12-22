@@ -90,7 +90,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_email_identity_policy"><CopyableCode code="update_email_identity_policy" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-email_identity"><code>email_identity</code></a>, <a href="#parameter-policy_name"><code>policy_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-Policy"><code>Policy</code></a></td>
     <td></td>
     <td>Updates the specified sending authorization policy for the given identity (an email address or a domain). This API returns successfully even if a policy with the specified name does not exist. This API is for the identity owner only. If you have not verified the identity, this API will return an error. Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities. For information about using sending authorization, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.</td>
@@ -212,7 +212,7 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_email_identity_policy"
@@ -225,7 +225,7 @@ SELECT
 Updates the specified sending authorization policy for the given identity (an email address or a domain). This API returns successfully even if a policy with the specified name does not exist. This API is for the identity owner only. If you have not verified the identity, this API will return an error. Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities. For information about using sending authorization, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
 
 ```sql
-UPDATE aws.sesv2.email_identity_policies
+REPLACE aws.sesv2.email_identity_policies
 SET 
 Policy = '{{ Policy }}'
 WHERE 

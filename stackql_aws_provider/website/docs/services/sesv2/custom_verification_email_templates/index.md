@@ -152,7 +152,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_custom_verification_email_template"><CopyableCode code="update_custom_verification_email_template" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-template_name"><code>template_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-FromEmailAddress"><code>FromEmailAddress</code></a>, <a href="#parameter-TemplateSubject"><code>TemplateSubject</code></a>, <a href="#parameter-TemplateContent"><code>TemplateContent</code></a>, <a href="#parameter-SuccessRedirectionURL"><code>SuccessRedirectionURL</code></a>, <a href="#parameter-FailureRedirectionURL"><code>FailureRedirectionURL</code></a></td>
     <td></td>
     <td>Updates an existing custom verification email template. For more information about custom verification email templates, see Using custom verification email templates in the Amazon SES Developer Guide. You can execute this operation no more than once per second.</td>
@@ -325,7 +325,7 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_custom_verification_email_template"
@@ -338,7 +338,7 @@ SELECT
 Updates an existing custom verification email template. For more information about custom verification email templates, see Using custom verification email templates in the Amazon SES Developer Guide. You can execute this operation no more than once per second.
 
 ```sql
-UPDATE aws.sesv2.custom_verification_email_templates
+REPLACE aws.sesv2.custom_verification_email_templates
 SET 
 FromEmailAddress = '{{ FromEmailAddress }}',
 TemplateSubject = '{{ TemplateSubject }}',

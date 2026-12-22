@@ -217,7 +217,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_schedule"><CopyableCode code="update_schedule" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-FlexibleTimeWindow"><code>FlexibleTimeWindow</code></a>, <a href="#parameter-ScheduleExpression"><code>ScheduleExpression</code></a></td>
     <td></td>
     <td>Updates the specified schedule. When you call UpdateSchedule, EventBridge Scheduler uses all values, including empty values, specified in the request and overrides the existing schedule. This is by design. This means that if you do not set an optional field in your request, that field will be set to its system-default value after the update. Before calling this operation, we recommend that you call the GetSchedule API operation and make a note of all optional parameters for your UpdateSchedule call.</td>
@@ -502,7 +502,7 @@ schedule_arn
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_schedule"
@@ -515,7 +515,7 @@ schedule_arn
 Updates the specified schedule. When you call UpdateSchedule, EventBridge Scheduler uses all values, including empty values, specified in the request and overrides the existing schedule. This is by design. This means that if you do not set an optional field in your request, that field will be set to its system-default value after the update. Before calling this operation, we recommend that you call the GetSchedule API operation and make a note of all optional parameters for your UpdateSchedule call.
 
 ```sql
-UPDATE aws.scheduler.schedules
+REPLACE aws.scheduler.schedules
 SET 
 ActionAfterCompletion = '{{ ActionAfterCompletion }}',
 ClientToken = '{{ ClientToken }}',

@@ -222,7 +222,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_connection_group"><CopyableCode code="update_connection_group" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-If-Match"><code>If-Match</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a connection group.</td>
@@ -405,7 +405,7 @@ tags
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_connection_group"
@@ -418,7 +418,7 @@ tags
 Updates a connection group.
 
 ```sql
-UPDATE aws.cloudfront.connection_groups
+REPLACE aws.cloudfront.connection_groups
 SET 
 Ipv6Enabled = {{ Ipv6Enabled }},
 AnycastIpListId = '{{ AnycastIpListId }}',

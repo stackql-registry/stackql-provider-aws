@@ -95,7 +95,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#add_notification_channel"><CopyableCode code="add_notification_channel" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Adds a notification channel to DevOps Guru. A notification channel is used to notify you about important DevOps Guru events, such as when an insight is generated. If you use an Amazon SNS topic in another account, you must attach a policy to it that grants DevOps Guru permission to send it notifications. DevOps Guru adds the required policy on your behalf to send notifications using Amazon SNS in your account. DevOps Guru only supports standard SNS topics. For more information, see Permissions for Amazon SNS topics. If you use an Amazon SNS topic that is encrypted by an Amazon Web Services Key Management Service customer-managed key (CMK), then you must add permissions to the CMK. For more information, see Permissions for Amazon Web Services KMS–encrypted Amazon SNS topics.</td>
@@ -158,8 +158,7 @@ WHERE region = '{{ region }}' -- required
 <Tabs
     defaultValue="remove_notification_channel"
     values={[
-        { label: 'remove_notification_channel', value: 'remove_notification_channel' },
-        { label: 'add_notification_channel', value: 'add_notification_channel' }
+        { label: 'remove_notification_channel', value: 'remove_notification_channel' }
     ]}
 >
 <TabItem value="remove_notification_channel">
@@ -175,12 +174,23 @@ id = '{{ id }}' --required
 AND region = '{{ region }}' --required;
 ```
 </TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="add_notification_channel"
+    values={[
+        { label: 'add_notification_channel', value: 'add_notification_channel' }
+    ]}
+>
 <TabItem value="add_notification_channel">
 
 Adds a notification channel to DevOps Guru. A notification channel is used to notify you about important DevOps Guru events, such as when an insight is generated. If you use an Amazon SNS topic in another account, you must attach a policy to it that grants DevOps Guru permission to send it notifications. DevOps Guru adds the required policy on your behalf to send notifications using Amazon SNS in your account. DevOps Guru only supports standard SNS topics. For more information, see Permissions for Amazon SNS topics. If you use an Amazon SNS topic that is encrypted by an Amazon Web Services Key Management Service customer-managed key (CMK), then you must add permissions to the CMK. For more information, see Permissions for Amazon Web Services KMS–encrypted Amazon SNS topics.
 
 ```sql
-UPDATE aws.devops_guru.notification_channels
+REPLACE aws.devops_guru.notification_channels
 SET 
 Config = '{{ Config }}'
 WHERE 

@@ -171,18 +171,18 @@ The following methods are available for this resource:
     <td>Provisions a wireless device.</td>
 </tr>
 <tr>
-    <td><a href="#associate_wireless_device_with_thing"><CopyableCode code="associate_wireless_device_with_thing" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ThingArn"><code>ThingArn</code></a></td>
-    <td></td>
-    <td>Associates a wireless device with a thing.</td>
-</tr>
-<tr>
     <td><a href="#update_wireless_device"><CopyableCode code="update_wireless_device" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates properties of a wireless device.</td>
+</tr>
+<tr>
+    <td><a href="#associate_wireless_device_with_thing"><CopyableCode code="associate_wireless_device_with_thing" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ThingArn"><code>ThingArn</code></a></td>
+    <td></td>
+    <td>Associates a wireless device with a thing.</td>
 </tr>
 <tr>
     <td><a href="#delete_wireless_device"><CopyableCode code="delete_wireless_device" /></a></td>
@@ -487,26 +487,11 @@ id
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="associate_wireless_device_with_thing"
+    defaultValue="update_wireless_device"
     values={[
-        { label: 'associate_wireless_device_with_thing', value: 'associate_wireless_device_with_thing' },
         { label: 'update_wireless_device', value: 'update_wireless_device' }
     ]}
 >
-<TabItem value="associate_wireless_device_with_thing">
-
-Associates a wireless device with a thing.
-
-```sql
-UPDATE aws.iotwireless.wireless_devices
-SET 
-ThingArn = '{{ ThingArn }}'
-WHERE 
-id = '{{ id }}' --required
-AND region = '{{ region }}' --required
-AND ThingArn = '{{ ThingArn }}' --required;
-```
-</TabItem>
 <TabItem value="update_wireless_device">
 
 Updates properties of a wireless device.
@@ -523,6 +508,31 @@ Sidewalk = '{{ Sidewalk }}'
 WHERE 
 id = '{{ id }}' --required
 AND region = '{{ region }}' --required;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_wireless_device_with_thing"
+    values={[
+        { label: 'associate_wireless_device_with_thing', value: 'associate_wireless_device_with_thing' }
+    ]}
+>
+<TabItem value="associate_wireless_device_with_thing">
+
+Associates a wireless device with a thing.
+
+```sql
+REPLACE aws.iotwireless.wireless_devices
+SET 
+ThingArn = '{{ ThingArn }}'
+WHERE 
+id = '{{ id }}' --required
+AND region = '{{ region }}' --required
+AND ThingArn = '{{ ThingArn }}' --required;
 ```
 </TabItem>
 </Tabs>

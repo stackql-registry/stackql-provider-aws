@@ -48,7 +48,7 @@ paths:
                 $ref: '#/components/schemas/AddNotificationChannelResponse'
       x-stackql-resource: notification_channels
       x-stackql-method: add_notification_channel
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     post:
       operationId: ListNotificationChannels
       description: Returns a list of notification channels configured for DevOps Guru. Each notification channel is used to
@@ -240,7 +240,7 @@ paths:
                 $ref: '#/components/schemas/UpdateEventSourcesConfigResponse'
       x-stackql-resource: event_sources_configs
       x-stackql-method: update_event_sources_config
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /feedback:
     post:
       operationId: DescribeFeedback
@@ -472,7 +472,7 @@ paths:
                 $ref: '#/components/schemas/UpdateServiceIntegrationResponse'
       x-stackql-resource: service_integrations
       x-stackql-method: update_service_integration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /cost-estimation:
     get:
       operationId: GetCostEstimation
@@ -959,7 +959,7 @@ paths:
                 $ref: '#/components/schemas/UpdateResourceCollectionResponse'
       x-stackql-resource: resource_collections
       x-stackql-method: update_resource_collection
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
 components:
   parameters:
     X-Amz-Content-Sha256:

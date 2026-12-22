@@ -83,7 +83,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_encryption_key"><CopyableCode code="update_encryption_key" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-kmsKeyId"><code>kmsKeyId</code></a>, <a href="#parameter-scanType"><code>scanType</code></a>, <a href="#parameter-resourceType"><code>resourceType</code></a></td>
     <td></td>
     <td>Updates an encryption key. A ResourceNotFoundException means that an Amazon Web Services owned key is being used for encryption.</td>
@@ -147,7 +147,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_encryption_key"
@@ -160,7 +160,7 @@ AND region = '{{ region }}' -- required
 Updates an encryption key. A ResourceNotFoundException means that an Amazon Web Services owned key is being used for encryption.
 
 ```sql
-UPDATE aws.inspector2.encryption_keys
+REPLACE aws.inspector2.encryption_keys
 SET 
 kmsKeyId = '{{ kmsKeyId }}',
 scanType = '{{ scanType }}',

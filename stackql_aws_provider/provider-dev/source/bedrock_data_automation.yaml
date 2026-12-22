@@ -402,7 +402,7 @@ paths:
                 $ref: '#/components/schemas/UpdateBlueprintResponse'
       x-stackql-resource: blueprints
       x-stackql-method: update_blueprint
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /data-automation-libraries/{library_arn}/:
     delete:
       operationId: DeleteDataAutomationLibrary
@@ -475,7 +475,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDataAutomationLibraryResponse'
       x-stackql-resource: data_automation_libraries
       x-stackql-method: update_data_automation_library
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /data-automation-projects/{project_arn}/:
     delete:
       operationId: DeleteDataAutomationProject
@@ -569,7 +569,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDataAutomationProjectResponse'
       x-stackql-resource: data_automation_projects
       x-stackql-method: update_data_automation_project
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /getBlueprintOptimizationStatus/{invocation_arn}:
     post:
       operationId: GetBlueprintOptimizationStatus

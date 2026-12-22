@@ -127,21 +127,21 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_assessment_control_set_status"><CopyableCode code="update_assessment_control_set_status" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-assessment_id"><code>assessment_id</code></a>, <a href="#parameter-control_set_id"><code>control_set_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-status"><code>status</code></a>, <a href="#parameter-comment"><code>comment</code></a></td>
     <td></td>
     <td>Updates the status of a control set in an Audit Manager assessment.</td>
 </tr>
 <tr>
     <td><a href="#update_assessment"><CopyableCode code="update_assessment" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-assessment_id"><code>assessment_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-scope"><code>scope</code></a></td>
     <td></td>
     <td>Edits an Audit Manager assessment.</td>
 </tr>
 <tr>
     <td><a href="#update_assessment_status"><CopyableCode code="update_assessment_status" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-assessment_id"><code>assessment_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-status"><code>status</code></a></td>
     <td></td>
     <td>Updates the status of an assessment in Audit Manager.</td>
@@ -350,7 +350,7 @@ assessment
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_assessment_control_set_status"
@@ -365,7 +365,7 @@ assessment
 Updates the status of a control set in an Audit Manager assessment.
 
 ```sql
-UPDATE aws.auditmanager.assessments
+REPLACE aws.auditmanager.assessments
 SET 
 status = '{{ status }}',
 comment = '{{ comment }}'
@@ -384,7 +384,7 @@ control_set;
 Edits an Audit Manager assessment.
 
 ```sql
-UPDATE aws.auditmanager.assessments
+REPLACE aws.auditmanager.assessments
 SET 
 assessmentName = '{{ assessmentName }}',
 assessmentDescription = '{{ assessmentDescription }}',
@@ -404,7 +404,7 @@ assessment;
 Updates the status of an assessment in Audit Manager.
 
 ```sql
-UPDATE aws.auditmanager.assessments
+REPLACE aws.auditmanager.assessments
 SET 
 status = '{{ status }}'
 WHERE 

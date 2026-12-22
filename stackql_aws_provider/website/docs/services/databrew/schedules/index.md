@@ -202,7 +202,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_schedule"><CopyableCode code="update_schedule" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-CronExpression"><code>CronExpression</code></a></td>
     <td></td>
     <td>Modifies the definition of an existing DataBrew schedule.</td>
@@ -370,7 +370,7 @@ name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_schedule"
@@ -383,7 +383,7 @@ name
 Modifies the definition of an existing DataBrew schedule.
 
 ```sql
-UPDATE aws.databrew.schedules
+REPLACE aws.databrew.schedules
 SET 
 JobNames = '{{ JobNames }}',
 CronExpression = '{{ CronExpression }}'

@@ -63,7 +63,7 @@ paths:
                 $ref: '#/components/schemas/AssociateAgentCollaboratorResponse'
       x-stackql-resource: agent_collaborators
       x-stackql-method: associate_agent_collaborator
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     post:
       operationId: ListAgentCollaborators
       description: Retrieve a list of an agent's collaborators.
@@ -148,7 +148,7 @@ paths:
                 $ref: '#/components/schemas/AssociateAgentKnowledgeBaseResponse'
       x-stackql-resource: agent_knowledge_bases
       x-stackql-method: associate_agent_knowledge_base
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     post:
       operationId: ListAgentKnowledgeBases
       description: Lists knowledge bases associated with an agent and information about each one.
@@ -1102,7 +1102,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAgentResponse'
       x-stackql-resource: agents
       x-stackql-method: update_agent
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /agents/{agent_id}/agentversions/{agent_version}/actiongroups/{action_group_id}/:
     delete:
       operationId: DeleteAgentActionGroup
@@ -1232,7 +1232,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAgentActionGroupResponse'
       x-stackql-resource: agent_action_groups
       x-stackql-method: update_agent_action_group
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /agents/{agent_id}/agentaliases/{agent_alias_id}/:
     delete:
       operationId: DeleteAgentAlias
@@ -1329,7 +1329,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAgentAliasResponse'
       x-stackql-resource: agent_alias
       x-stackql-method: update_agent_alias
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /agents/{agent_id}/agentversions/{agent_version}/:
     delete:
       operationId: DeleteAgentVersion
@@ -1493,7 +1493,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDataSourceResponse'
       x-stackql-resource: data_sources
       x-stackql-method: update_data_source
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /flows/{flow_identifier}/:
     delete:
       operationId: DeleteFlow
@@ -1611,7 +1611,7 @@ paths:
                 $ref: '#/components/schemas/UpdateFlowResponse'
       x-stackql-resource: flows
       x-stackql-method: update_flow
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /flows/{flow_identifier}/aliases/{alias_identifier}:
     delete:
       operationId: DeleteFlowAlias
@@ -1710,7 +1710,7 @@ paths:
                 $ref: '#/components/schemas/UpdateFlowAliasResponse'
       x-stackql-resource: flow_alias
       x-stackql-method: update_flow_alias
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /flows/{flow_identifier}/versions/{flow_version}/:
     delete:
       operationId: DeleteFlowVersion
@@ -1866,7 +1866,7 @@ paths:
                 $ref: '#/components/schemas/UpdateKnowledgeBaseResponse'
       x-stackql-resource: knowledge_bases
       x-stackql-method: update_knowledge_base
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /knowledgebases/{knowledge_base_id}/datasources/{data_source_id}/documents/deleteDocuments:
     post:
       operationId: DeleteKnowledgeBaseDocuments
@@ -2013,7 +2013,7 @@ paths:
                 $ref: '#/components/schemas/UpdatePromptResponse'
       x-stackql-resource: prompts
       x-stackql-method: update_prompt
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /resourcepolicy/{resource_arn}:
     delete:
       operationId: DeleteResourcePolicy
@@ -2213,7 +2213,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAgentCollaboratorResponse'
       x-stackql-resource: agent_collaborators
       x-stackql-method: update_agent_collaborator
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /agents/{agent_id}/agentversions/{agent_version}/knowledgebases/{knowledge_base_id}/:
     delete:
       operationId: DisassociateAgentKnowledgeBase
@@ -2322,7 +2322,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAgentKnowledgeBaseResponse'
       x-stackql-resource: agent_knowledge_bases
       x-stackql-method: update_agent_knowledge_base
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /knowledgebases/{knowledge_base_id}/datasources/{data_source_id}/ingestionjobs/{ingestion_job_id}:
     get:
       operationId: GetIngestionJob

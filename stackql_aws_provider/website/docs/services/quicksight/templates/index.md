@@ -152,7 +152,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_template"><CopyableCode code="update_template" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-template_id"><code>template_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a template from an existing Amazon Quick Sight analysis or another template.</td>
@@ -584,7 +584,7 @@ version_arn
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_template"
@@ -597,7 +597,7 @@ version_arn
 Updates a template from an existing Amazon Quick Sight analysis or another template.
 
 ```sql
-UPDATE aws.quicksight.templates
+REPLACE aws.quicksight.templates
 SET 
 SourceEntity = '{{ SourceEntity }}',
 VersionDescription = '{{ VersionDescription }}',

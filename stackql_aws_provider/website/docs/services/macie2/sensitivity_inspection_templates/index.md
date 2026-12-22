@@ -135,7 +135,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_sensitivity_inspection_template"><CopyableCode code="update_sensitivity_inspection_template" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the settings for the sensitivity inspection template for an account.</td>
@@ -223,7 +223,7 @@ AND nextToken = '{{ nextToken }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_sensitivity_inspection_template"
@@ -236,7 +236,7 @@ AND nextToken = '{{ nextToken }}'
 Updates the settings for the sensitivity inspection template for an account.
 
 ```sql
-UPDATE aws.macie2.sensitivity_inspection_templates
+REPLACE aws.macie2.sensitivity_inspection_templates
 SET 
 description = '{{ description }}',
 excludes = '{{ excludes }}',

@@ -669,7 +669,7 @@ paths:
                 $ref: '#/components/schemas/UpdateLinkRoutingRuleResponse'
       x-stackql-resource: link_routing_rules
       x-stackql-method: update_link_routing_rule
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /requester-gateway/{gateway_id}/outbound-external-link/{link_id}:
     delete:
       operationId: DeleteOutboundExternalLink

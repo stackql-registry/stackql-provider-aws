@@ -88,7 +88,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_phone_number_settings"><CopyableCode code="update_phone_number_settings" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-CallingName"><code>CallingName</code></a></td>
     <td></td>
     <td>Updates the phone number settings for the administrator's AWS account, such as the default outbound calling name. You can update the default outbound calling name once every seven days. Outbound calling names can take up to 72 hours to update.</td>
@@ -141,7 +141,7 @@ WHERE region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_phone_number_settings"
@@ -154,7 +154,7 @@ WHERE region = '{{ region }}' -- required
 Updates the phone number settings for the administrator's AWS account, such as the default outbound calling name. You can update the default outbound calling name once every seven days. Outbound calling names can take up to 72 hours to update.
 
 ```sql
-UPDATE aws.chime.phone_number_settings
+REPLACE aws.chime.phone_number_settings
 SET 
 CallingName = '{{ CallingName }}'
 WHERE 

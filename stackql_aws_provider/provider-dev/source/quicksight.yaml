@@ -441,7 +441,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAccountCustomizationResponse'
       x-stackql-resource: account_customizations
       x-stackql-method: update_account_customization
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /account/{aws_account_id}:
     post:
       operationId: CreateAccountSubscription
@@ -923,7 +923,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAnalysisResponse'
       x-stackql-resource: analysis
       x-stackql-method: update_analysis
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /governance/approvalworkflows/policies:
     post:
       operationId: CreateApprovalPolicy
@@ -1132,7 +1132,7 @@ paths:
                 $ref: '#/components/schemas/UpdateBrandResponse'
       x-stackql-resource: brands
       x-stackql-method: update_brand
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/custom-permissions:
     post:
       operationId: CreateCustomPermissions
@@ -1398,7 +1398,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDashboardResponse'
       x-stackql-resource: dashboards
       x-stackql-method: update_dashboard
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/data-sets:
     post:
       operationId: CreateDataSet
@@ -1743,7 +1743,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDlpSettingResponse'
       x-stackql-resource: dlp_settings
       x-stackql-method: update_dlp_setting
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/flows:
     post:
       operationId: CreateFlow
@@ -1956,7 +1956,7 @@ paths:
                 $ref: '#/components/schemas/UpdateFolderResponse'
       x-stackql-resource: folders
       x-stackql-method: update_folder
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/folders/{folder_id}/members/{member_type}/{member_id}:
     put:
       operationId: CreateFolderMembership
@@ -2667,7 +2667,7 @@ paths:
                 $ref: '#/components/schemas/UpdateRefreshScheduleResponse'
       x-stackql-resource: refresh_schedules
       x-stackql-method: update_refresh_schedule
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/namespaces/{namespace}/roles/{role}/members/{member_name}:
     post:
       operationId: CreateRoleMembership
@@ -2988,7 +2988,7 @@ paths:
                 $ref: '#/components/schemas/UpdateTemplateResponse'
       x-stackql-resource: templates
       x-stackql-method: update_template
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/templates/{template_id}/aliases/{alias_name}:
     post:
       operationId: CreateTemplateAlias
@@ -3147,7 +3147,7 @@ paths:
                 $ref: '#/components/schemas/UpdateTemplateAliasResponse'
       x-stackql-resource: template_alias
       x-stackql-method: update_template_alias
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/themes/{theme_id}:
     post:
       operationId: CreateTheme
@@ -3316,7 +3316,7 @@ paths:
                 $ref: '#/components/schemas/UpdateThemeResponse'
       x-stackql-resource: themes
       x-stackql-method: update_theme
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/themes/{theme_id}/aliases/{alias_name}:
     post:
       operationId: CreateThemeAlias
@@ -3469,7 +3469,7 @@ paths:
                 $ref: '#/components/schemas/UpdateThemeAliasResponse'
       x-stackql-resource: theme_alias
       x-stackql-method: update_theme_alias
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/topics:
     post:
       operationId: CreateTopic
@@ -3846,7 +3846,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAccountCustomPermissionResponse'
       x-stackql-resource: account_custom_permissions
       x-stackql-method: update_account_custom_permission
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/action-connectors/{action_connector_id}:
     delete:
       operationId: DeleteActionConnector
@@ -3948,7 +3948,7 @@ paths:
                 $ref: '#/components/schemas/UpdateActionConnectorResponse'
       x-stackql-resource: action_connectors
       x-stackql-method: update_action_connector
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/agents/{agent_id}:
     delete:
       operationId: DeleteAgent
@@ -4056,7 +4056,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAgentResponse'
       x-stackql-resource: agents
       x-stackql-method: update_agent
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /governance/approvalworkflows/policies/{policy_id}:
     delete:
       operationId: DeleteApprovalPolicy
@@ -4209,7 +4209,7 @@ paths:
                 $ref: '#/components/schemas/UpdateBrandAssignmentResponse'
       x-stackql-resource: brand_assignments
       x-stackql-method: update_brand_assignment
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/custom-permissions/{custom_permissions_name}:
     delete:
       operationId: DeleteCustomPermissions
@@ -4302,7 +4302,7 @@ paths:
                 $ref: '#/components/schemas/UpdateCustomPermissionsResponse'
       x-stackql-resource: custom_permissions
       x-stackql-method: update_custom_permissions
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/data-sets/{data_set_id}:
     delete:
       operationId: DeleteDataSet
@@ -4424,7 +4424,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDataSetResponse'
       x-stackql-resource: data_sets
       x-stackql-method: update_data_set
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/data-sets/{data_set_id}/refresh-properties:
     delete:
       operationId: DeleteDataSetRefreshProperties
@@ -4616,7 +4616,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDataSourceResponse'
       x-stackql-resource: data_sources
       x-stackql-method: update_data_source
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/default-qbusiness-application:
     delete:
       operationId: DeleteDefaultQBusinessApplication
@@ -4711,7 +4711,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDefaultQBusinessApplicationResponse'
       x-stackql-resource: default_q_business_applications
       x-stackql-method: update_default_q_business_application
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/flows/{flow_id}:
     delete:
       operationId: DeleteFlow
@@ -4812,7 +4812,7 @@ paths:
                 $ref: '#/components/schemas/UpdateFlowResponse'
       x-stackql-resource: flows
       x-stackql-method: update_flow
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/namespaces/{namespace}/groups/{group_name}:
     delete:
       operationId: DeleteGroup
@@ -4921,7 +4921,7 @@ paths:
                 $ref: '#/components/schemas/UpdateGroupResponse'
       x-stackql-resource: groups
       x-stackql-method: update_group
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/namespace/{namespace}/iam-policy-assignments/{assignment_name}:
     delete:
       operationId: DeleteIAMPolicyAssignment
@@ -5213,7 +5213,7 @@ paths:
                 $ref: '#/components/schemas/UpdateLimitsProfileResponse'
       x-stackql-resource: limits_profiles
       x-stackql-method: update_limits_profile
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/namespaces/{namespace}:
     delete:
       operationId: DeleteNamespace
@@ -5372,7 +5372,7 @@ paths:
                 $ref: '#/components/schemas/UpdateOAuthClientApplicationResponse'
       x-stackql-resource: o_auth_client_applications
       x-stackql-method: update_o_auth_client_application
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/data-sets/{data_set_id}/refresh-schedules/{schedule_id}:
     delete:
       operationId: DeleteRefreshSchedule
@@ -5548,7 +5548,7 @@ paths:
                 $ref: '#/components/schemas/UpdateRoleCustomPermissionResponse'
       x-stackql-resource: role_custom_permissions
       x-stackql-method: update_role_custom_permission
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/accounts/{aws_account_id}/spaces/{space_id}:
     delete:
       operationId: DeleteSpace
@@ -5644,7 +5644,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSpaceResponse'
       x-stackql-resource: spaces
       x-stackql-method: update_space
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/topics/{topic_id}:
     delete:
       operationId: DeleteTopic
@@ -5739,7 +5739,7 @@ paths:
                 $ref: '#/components/schemas/UpdateTopicResponse'
       x-stackql-resource: topics
       x-stackql-method: update_topic
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/topics/{topic_id}/schedules/{dataset_id}:
     delete:
       operationId: DeleteTopicRefreshSchedule
@@ -5851,7 +5851,7 @@ paths:
                 $ref: '#/components/schemas/UpdateTopicRefreshScheduleResponse'
       x-stackql-resource: topic_refresh_schedules
       x-stackql-method: update_topic_refresh_schedule
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/topicsV2/{topic_id}:
     delete:
       operationId: DeleteTopicV2
@@ -5948,7 +5948,7 @@ paths:
                 $ref: '#/components/schemas/UpdateTopicV2Response'
       x-stackql-resource: topic_v2s
       x-stackql-method: update_topic_v2
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/namespaces/{namespace}/users/{user_name}:
     delete:
       operationId: DeleteUser
@@ -6073,7 +6073,7 @@ paths:
                 $ref: '#/components/schemas/UpdateUserResponse'
       x-stackql-resource: users
       x-stackql-method: update_user
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/namespaces/{namespace}/user-principals/{principal_id}:
     delete:
       operationId: DeleteUserByPrincipalId
@@ -6185,7 +6185,7 @@ paths:
                 $ref: '#/components/schemas/UpdateUserCustomPermissionResponse'
       x-stackql-resource: custom_permissions
       x-stackql-method: update_user_custom_permission
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/vpc-connections/{vpc_connection_id}:
     delete:
       operationId: DeleteVPCConnection
@@ -6289,7 +6289,7 @@ paths:
                 $ref: '#/components/schemas/UpdateVPCConnectionResponse'
       x-stackql-resource: vpc_connections
       x-stackql-method: update_vpc_connection
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/settings:
     get:
       operationId: DescribeAccountSettings
@@ -6346,7 +6346,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAccountSettingsResponse'
       x-stackql-resource: account_settings
       x-stackql-method: update_account_settings
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/action-connectors/{action_connector_id}/permissions:
     get:
       operationId: DescribeActionConnectorPermissions
@@ -6476,7 +6476,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAgentPermissionsResponse'
       x-stackql-resource: agent_permissions
       x-stackql-method: update_agent_permissions
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/analyses/{analysis_id}/definition:
     get:
       operationId: DescribeAnalysisDefinition
@@ -6572,7 +6572,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAnalysisPermissionsResponse'
       x-stackql-resource: analysis_permissions
       x-stackql-method: update_analysis_permissions
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/asset-bundle-export-jobs/{asset_bundle_export_job_id}:
     get:
       operationId: DescribeAssetBundleExportJob
@@ -6748,7 +6748,7 @@ paths:
                 $ref: '#/components/schemas/UpdateBrandPublishedVersionResponse'
       x-stackql-resource: brand_published_versions
       x-stackql-method: update_brand_published_version
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/dashboards/{dashboard_id}/definition:
     get:
       operationId: DescribeDashboardDefinition
@@ -6859,7 +6859,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDashboardPermissionsResponse'
       x-stackql-resource: dashboard_permissions
       x-stackql-method: update_dashboard_permissions
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/dashboards/{dashboard_id}/snapshot-jobs/{snapshot_job_id}:
     get:
       operationId: DescribeDashboardSnapshotJob
@@ -6998,7 +6998,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDashboardsQAConfigurationResponse'
       x-stackql-resource: dashboards_qa_configurations
       x-stackql-method: update_dashboards_qa_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/data-sets/{data_set_id}/permissions:
     get:
       operationId: DescribeDataSetPermissions
@@ -7216,7 +7216,7 @@ paths:
                 $ref: '#/components/schemas/UpdateFolderPermissionsResponse'
       x-stackql-resource: folder_permissions
       x-stackql-method: update_folder_permissions
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/folders/{folder_id}/resolved-permissions:
     get:
       operationId: DescribeFolderResolvedPermissions
@@ -7346,7 +7346,7 @@ paths:
                 $ref: '#/components/schemas/UpdateIAMPolicyAssignmentResponse'
       x-stackql-resource: iam_policy_assignments
       x-stackql-method: update_iam_policy_assignment
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/ip-restriction:
     get:
       operationId: DescribeIpRestriction
@@ -7582,7 +7582,7 @@ paths:
                 $ref: '#/components/schemas/UpdateQPersonalizationConfigurationResponse'
       x-stackql-resource: q_personalization_configurations
       x-stackql-method: update_q_personalization_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/quicksight-q-search-configuration:
     get:
       operationId: DescribeQuickSightQSearchConfiguration
@@ -7636,7 +7636,7 @@ paths:
                 $ref: '#/components/schemas/UpdateQuickSightQSearchConfigurationResponse'
       x-stackql-resource: quick_sight_q_search_configurations
       x-stackql-method: update_quick_sight_q_search_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/namespaces/{namespace}/self-upgrade-configuration:
     get:
       operationId: DescribeSelfUpgradeConfiguration
@@ -7701,7 +7701,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSelfUpgradeConfigurationResponse'
       x-stackql-resource: self_upgrade_configurations
       x-stackql-method: update_self_upgrade_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/accounts/{aws_account_id}/spaces/{space_id}/permissions:
     get:
       operationId: DescribeSpacePermissions
@@ -7765,7 +7765,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSpacePermissionsResponse'
       x-stackql-resource: space_permissions
       x-stackql-method: update_space_permissions
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/templates/{template_id}/definition:
     get:
       operationId: DescribeTemplateDefinition
@@ -7873,7 +7873,7 @@ paths:
                 $ref: '#/components/schemas/UpdateTemplatePermissionsResponse'
       x-stackql-resource: template_permissions
       x-stackql-method: update_template_permissions
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/themes/{theme_id}/permissions:
     get:
       operationId: DescribeThemePermissions
@@ -7943,7 +7943,7 @@ paths:
                 $ref: '#/components/schemas/UpdateThemePermissionsResponse'
       x-stackql-resource: theme_permissions
       x-stackql-method: update_theme_permissions
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/topics/{topic_id}/permissions:
     get:
       operationId: DescribeTopicPermissions
@@ -8010,7 +8010,7 @@ paths:
                 $ref: '#/components/schemas/UpdateTopicPermissionsResponse'
       x-stackql-resource: topic_permissions
       x-stackql-method: update_topic_permissions
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/topicsV2/{topic_id}/permissions:
     get:
       operationId: DescribeTopicPermissionsV2
@@ -8077,7 +8077,7 @@ paths:
                 $ref: '#/components/schemas/UpdateTopicPermissionsV2Response'
       x-stackql-resource: topic_permissions_v2s
       x-stackql-method: update_topic_permissions_v2
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/topics/{topic_id}/refresh/{refresh_id}:
     get:
       operationId: DescribeTopicRefresh
@@ -8442,7 +8442,7 @@ paths:
                 $ref: '#/components/schemas/UpdateFlowPermissionsOutput'
       x-stackql-resource: flow_permissions
       x-stackql-method: update_flow_permissions
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/identity-context:
     post:
       operationId: GetIdentityContext
@@ -9411,7 +9411,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSpaceResourcesResponse'
       x-stackql-resource: space_resources
       x-stackql-method: update_space_resources
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /resources/{resource_arn}/tags:
     get:
       operationId: ListTagsForResource
@@ -10917,7 +10917,7 @@ paths:
                 $ref: '#/components/schemas/UpdateApplicationWithTokenExchangeGrantResponse'
       x-stackql-resource: application_with_token_exchange_grants
       x-stackql-method: update_application_with_token_exchange_grant
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/dashboards/{dashboard_id}/linked-entities:
     put:
       operationId: UpdateDashboardLinks
@@ -10955,7 +10955,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDashboardLinksResponse'
       x-stackql-resource: dashboards
       x-stackql-method: update_dashboard_links
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/dashboards/{dashboard_id}/versions/{version_number}:
     put:
       operationId: UpdateDashboardPublishedVersion
@@ -10988,7 +10988,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDashboardPublishedVersionResponse'
       x-stackql-resource: dashboards
       x-stackql-method: update_dashboard_published_version
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/public-sharing-settings:
     put:
       operationId: UpdatePublicSharingSettings
@@ -11025,7 +11025,7 @@ paths:
                 $ref: '#/components/schemas/UpdatePublicSharingSettingsResponse'
       x-stackql-resource: public_sharing_settings
       x-stackql-method: update_public_sharing_settings
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /accounts/{aws_account_id}/spice-capacity-configuration:
     post:
       operationId: UpdateSPICECapacityConfiguration

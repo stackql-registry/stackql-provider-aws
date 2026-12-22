@@ -177,7 +177,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_environment"><CopyableCode code="update_environment" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-environment_id"><code>environment_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Update your FinSpace environment.</td>
@@ -366,7 +366,7 @@ environment_url
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_environment"
@@ -379,7 +379,7 @@ environment_url
 Update your FinSpace environment.
 
 ```sql
-UPDATE aws.finspace.environments
+REPLACE aws.finspace.environments
 SET 
 name = '{{ name }}',
 description = '{{ description }}',

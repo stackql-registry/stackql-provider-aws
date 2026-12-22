@@ -107,21 +107,21 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_typed_link_facet"><CopyableCode code="update_typed_link_facet" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-x-amz-data-partition"><code>x-amz-data-partition</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-Name"><code>Name</code></a>, <a href="#parameter-AttributeUpdates"><code>AttributeUpdates</code></a>, <a href="#parameter-IdentityAttributeOrder"><code>IdentityAttributeOrder</code></a></td>
     <td></td>
     <td>Updates a TypedLinkFacet. For more information, see Typed Links.</td>
 </tr>
 <tr>
     <td><a href="#add_facet_to_object"><CopyableCode code="add_facet_to_object" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-x-amz-data-partition"><code>x-amz-data-partition</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-SchemaFacet"><code>SchemaFacet</code></a>, <a href="#parameter-ObjectReference"><code>ObjectReference</code></a></td>
     <td></td>
     <td>Adds a new Facet to an object. An object can have more than one facet applied on it.</td>
 </tr>
 <tr>
     <td><a href="#update_facet"><CopyableCode code="update_facet" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-x-amz-data-partition"><code>x-amz-data-partition</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-Name"><code>Name</code></a></td>
     <td></td>
     <td>Does the following: Adds new Attributes, Rules, or ObjectTypes. Updates existing Attributes, Rules, or ObjectTypes. Deletes existing Attributes, Rules, or ObjectTypes.</td>
@@ -313,7 +313,7 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_typed_link_facet"
@@ -328,7 +328,7 @@ SELECT
 Updates a TypedLinkFacet. For more information, see Typed Links.
 
 ```sql
-UPDATE aws.clouddirectory.facets
+REPLACE aws.clouddirectory.facets
 SET 
 Name = '{{ Name }}',
 AttributeUpdates = '{{ AttributeUpdates }}',
@@ -346,7 +346,7 @@ AND IdentityAttributeOrder = '{{ IdentityAttributeOrder }}' --required;
 Adds a new Facet to an object. An object can have more than one facet applied on it.
 
 ```sql
-UPDATE aws.clouddirectory.facets
+REPLACE aws.clouddirectory.facets
 SET 
 SchemaFacet = '{{ SchemaFacet }}',
 ObjectAttributeList = '{{ ObjectAttributeList }}',
@@ -363,7 +363,7 @@ AND ObjectReference = '{{ ObjectReference }}' --required;
 Does the following: Adds new Attributes, Rules, or ObjectTypes. Updates existing Attributes, Rules, or ObjectTypes. Deletes existing Attributes, Rules, or ObjectTypes.
 
 ```sql
-UPDATE aws.clouddirectory.facets
+REPLACE aws.clouddirectory.facets
 SET 
 Name = '{{ Name }}',
 AttributeUpdates = '{{ AttributeUpdates }}',

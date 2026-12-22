@@ -88,7 +88,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_folder_permissions"><CopyableCode code="update_folder_permissions" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-folder_id"><code>folder_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates permissions of a folder.</td>
@@ -171,7 +171,7 @@ AND `next-token` = '{{ next-token }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_folder_permissions"
@@ -184,7 +184,7 @@ AND `next-token` = '{{ next-token }}'
 Updates permissions of a folder.
 
 ```sql
-UPDATE aws.quicksight.folder_permissions
+REPLACE aws.quicksight.folder_permissions
 SET 
 GrantPermissions = '{{ GrantPermissions }}',
 RevokePermissions = '{{ RevokePermissions }}'

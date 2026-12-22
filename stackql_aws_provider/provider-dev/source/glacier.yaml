@@ -717,7 +717,7 @@ paths:
           description: Success
       x-stackql-resource: vault_access_policies
       x-stackql-method: set_vault_access_policy
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /{account_id}/vaults/{vault_name}/notification-configuration:
     delete:
       operationId: DeleteVaultNotifications
@@ -834,7 +834,7 @@ paths:
           description: Success
       x-stackql-resource: vault_notifications
       x-stackql-method: set_vault_notifications
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /{account_id}/vaults/{vault_name}/jobs/{job_id}:
     get:
       operationId: DescribeJob
@@ -936,7 +936,7 @@ paths:
           description: Success
       x-stackql-resource: data_retrieval_policies
       x-stackql-method: set_data_retrieval_policy
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /{account_id}/vaults/{vault_name}/jobs/{job_id}/output:
     get:
       operationId: GetJobOutput

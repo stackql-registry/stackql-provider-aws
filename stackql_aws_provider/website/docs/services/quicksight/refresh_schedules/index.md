@@ -142,7 +142,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_refresh_schedule"><CopyableCode code="update_refresh_schedule" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-data_set_id"><code>data_set_id</code></a>, <a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-Schedule"><code>Schedule</code></a></td>
     <td></td>
     <td>Updates a refresh schedule for a dataset.</td>
@@ -307,7 +307,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_refresh_schedule"
@@ -320,7 +320,7 @@ status
 Updates a refresh schedule for a dataset.
 
 ```sql
-UPDATE aws.quicksight.refresh_schedules
+REPLACE aws.quicksight.refresh_schedules
 SET 
 Schedule = '{{ Schedule }}'
 WHERE 

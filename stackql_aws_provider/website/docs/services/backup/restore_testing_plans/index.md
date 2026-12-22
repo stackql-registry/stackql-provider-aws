@@ -197,7 +197,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_restore_testing_plan"><CopyableCode code="update_restore_testing_plan" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-restore_testing_plan_name"><code>restore_testing_plan_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-RestoreTestingPlan"><code>RestoreTestingPlan</code></a></td>
     <td></td>
     <td>This request will send changes to your specified restore testing plan. RestoreTestingPlanName cannot be updated after it is created. RecoveryPointSelection can contain: Algorithm ExcludeVaults IncludeVaults RecoveryPointTypes SelectionWindowDays</td>
@@ -370,7 +370,7 @@ restore_testing_plan_name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_restore_testing_plan"
@@ -383,7 +383,7 @@ restore_testing_plan_name
 This request will send changes to your specified restore testing plan. RestoreTestingPlanName cannot be updated after it is created. RecoveryPointSelection can contain: Algorithm ExcludeVaults IncludeVaults RecoveryPointTypes SelectionWindowDays
 
 ```sql
-UPDATE aws.backup.restore_testing_plans
+REPLACE aws.backup.restore_testing_plans
 SET 
 RestoreTestingPlan = '{{ RestoreTestingPlan }}'
 WHERE 

@@ -155,7 +155,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_email_template"><CopyableCode code="update_email_template" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-template-name"><code>template-name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-EmailTemplateRequest"><code>EmailTemplateRequest</code></a></td>
     <td><a href="#parameter-create-new-version"><code>create-new-version</code></a>, <a href="#parameter-version"><code>version</code></a></td>
     <td>Updates an existing message template for messages that are sent through the email channel.</td>
@@ -303,7 +303,7 @@ create_template_message_body
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_email_template"
@@ -316,7 +316,7 @@ create_template_message_body
 Updates an existing message template for messages that are sent through the email channel.
 
 ```sql
-UPDATE aws.pinpoint.email_templates
+REPLACE aws.pinpoint.email_templates
 SET 
 EmailTemplateRequest = '{{ EmailTemplateRequest }}'
 WHERE 

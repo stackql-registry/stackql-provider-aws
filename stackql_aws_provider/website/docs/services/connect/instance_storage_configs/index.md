@@ -159,13 +159,6 @@ The following methods are available for this resource:
     <td>This API is in preview release for Connect Customer and is subject to change. Returns a paginated list of storage configs for the identified instance and resource type.</td>
 </tr>
 <tr>
-    <td><a href="#associate_instance_storage_config"><CopyableCode code="associate_instance_storage_config" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ResourceType"><code>ResourceType</code></a>, <a href="#parameter-StorageConfig"><code>StorageConfig</code></a></td>
-    <td></td>
-    <td>This API is in preview release for Connect Customer and is subject to change. Associates a storage resource type for the first time. You can only associate one type of storage configuration in a single call. This means, for example, that you can't define an instance with multiple S3 buckets for storing chat transcripts. This API does not create a resource that doesn't exist. It only associates it to the instance. Ensure that the resource being specified in the storage configuration, like an S3 bucket, exists when being used for association.</td>
-</tr>
-<tr>
     <td><a href="#update_instance_storage_config"><CopyableCode code="update_instance_storage_config" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-association_id"><code>association_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-StorageConfig"><code>StorageConfig</code></a></td>
@@ -178,6 +171,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-association_id"><code>association_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td><a href="#parameter-resourceType"><code>resourceType</code></a>, <a href="#parameter-clientToken"><code>clientToken</code></a></td>
     <td>This API is in preview release for Connect Customer and is subject to change. Removes the storage type configurations for the specified resource type and association ID.</td>
+</tr>
+<tr>
+    <td><a href="#associate_instance_storage_config"><CopyableCode code="associate_instance_storage_config" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ResourceType"><code>ResourceType</code></a>, <a href="#parameter-StorageConfig"><code>StorageConfig</code></a></td>
+    <td></td>
+    <td>This API is in preview release for Connect Customer and is subject to change. Associates a storage resource type for the first time. You can only associate one type of storage configuration in a single call. This means, for example, that you can't define an instance with multiple S3 buckets for storing chat transcripts. This API does not create a resource that doesn't exist. It only associates it to the instance. Ensure that the resource being specified in the storage configuration, like an S3 bucket, exists when being used for association.</td>
 </tr>
 </tbody>
 </table>
@@ -289,32 +289,12 @@ AND maxResults = '{{ maxResults }}'
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="associate_instance_storage_config"
+    defaultValue="update_instance_storage_config"
     values={[
-        { label: 'associate_instance_storage_config', value: 'associate_instance_storage_config' },
         { label: 'update_instance_storage_config', value: 'update_instance_storage_config' },
         { label: 'disassociate_instance_storage_config', value: 'disassociate_instance_storage_config' }
     ]}
 >
-<TabItem value="associate_instance_storage_config">
-
-This API is in preview release for Connect Customer and is subject to change. Associates a storage resource type for the first time. You can only associate one type of storage configuration in a single call. This means, for example, that you can't define an instance with multiple S3 buckets for storing chat transcripts. This API does not create a resource that doesn't exist. It only associates it to the instance. Ensure that the resource being specified in the storage configuration, like an S3 bucket, exists when being used for association.
-
-```sql
-UPDATE aws.connect.instance_storage_configs
-SET 
-ResourceType = '{{ ResourceType }}',
-StorageConfig = '{{ StorageConfig }}',
-ClientToken = '{{ ClientToken }}'
-WHERE 
-instance_id = '{{ instance_id }}' --required
-AND region = '{{ region }}' --required
-AND ResourceType = '{{ ResourceType }}' --required
-AND StorageConfig = '{{ StorageConfig }}' --required
-RETURNING
-association_id;
-```
-</TabItem>
 <TabItem value="update_instance_storage_config">
 
 This API is in preview release for Connect Customer and is subject to change. Updates an existing configuration for a resource type. This API is idempotent.
@@ -346,6 +326,36 @@ AND association_id = '{{ association_id }}' --required
 AND region = '{{ region }}' --required
 AND resourceType = '{{ resourceType}}'
 AND clientToken = '{{ clientToken}}';
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_instance_storage_config"
+    values={[
+        { label: 'associate_instance_storage_config', value: 'associate_instance_storage_config' }
+    ]}
+>
+<TabItem value="associate_instance_storage_config">
+
+This API is in preview release for Connect Customer and is subject to change. Associates a storage resource type for the first time. You can only associate one type of storage configuration in a single call. This means, for example, that you can't define an instance with multiple S3 buckets for storing chat transcripts. This API does not create a resource that doesn't exist. It only associates it to the instance. Ensure that the resource being specified in the storage configuration, like an S3 bucket, exists when being used for association.
+
+```sql
+REPLACE aws.connect.instance_storage_configs
+SET 
+ResourceType = '{{ ResourceType }}',
+StorageConfig = '{{ StorageConfig }}',
+ClientToken = '{{ ClientToken }}'
+WHERE 
+instance_id = '{{ instance_id }}' --required
+AND region = '{{ region }}' --required
+AND ResourceType = '{{ ResourceType }}' --required
+AND StorageConfig = '{{ StorageConfig }}' --required
+RETURNING
+association_id;
 ```
 </TabItem>
 </Tabs>

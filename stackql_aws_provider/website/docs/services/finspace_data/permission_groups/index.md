@@ -184,7 +184,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_permission_group"><CopyableCode code="update_permission_group" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-permission_group_id"><code>permission_group_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Modifies the details of a permission group. You cannot modify a permissionGroupID.</td>
@@ -365,8 +365,7 @@ permission_group_id
 <Tabs
     defaultValue="associate_user_to_permission_group"
     values={[
-        { label: 'associate_user_to_permission_group', value: 'associate_user_to_permission_group' },
-        { label: 'update_permission_group', value: 'update_permission_group' }
+        { label: 'associate_user_to_permission_group', value: 'associate_user_to_permission_group' }
     ]}
 >
 <TabItem value="associate_user_to_permission_group">
@@ -385,12 +384,23 @@ RETURNING
 status_code;
 ```
 </TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="update_permission_group"
+    values={[
+        { label: 'update_permission_group', value: 'update_permission_group' }
+    ]}
+>
 <TabItem value="update_permission_group">
 
 Modifies the details of a permission group. You cannot modify a permissionGroupID.
 
 ```sql
-UPDATE aws.finspace_data.permission_groups
+REPLACE aws.finspace_data.permission_groups
 SET 
 name = '{{ name }}',
 description = '{{ description }}',

@@ -205,7 +205,7 @@ paths:
                 $ref: '#/components/schemas/UpdateChannelResponse'
       x-stackql-resource: channels
       x-stackql-method: update_channel
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /sourceLocation/{source_location_name}/liveSource/{live_source_name}:
     post:
       operationId: CreateLiveSource
@@ -334,7 +334,7 @@ paths:
                 $ref: '#/components/schemas/UpdateLiveSourceResponse'
       x-stackql-resource: live_sources
       x-stackql-method: update_live_source
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /prefetchSchedule/{playback_configuration_name}/{name}:
     post:
       operationId: CreatePrefetchSchedule
@@ -588,7 +588,7 @@ paths:
                 $ref: '#/components/schemas/UpdateProgramResponse'
       x-stackql-resource: programs
       x-stackql-method: update_program
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /sourceLocation/{source_location_name}:
     post:
       operationId: CreateSourceLocation
@@ -709,7 +709,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSourceLocationResponse'
       x-stackql-resource: source_locations
       x-stackql-method: update_source_location
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /sourceLocation/{source_location_name}/vodSource/{vod_source_name}:
     post:
       operationId: CreateVodSource
@@ -838,7 +838,7 @@ paths:
                 $ref: '#/components/schemas/UpdateVodSourceResponse'
       x-stackql-resource: vod_sources
       x-stackql-method: update_vod_source
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /channel/{channel_name}/policy:
     delete:
       operationId: DeleteChannelPolicy

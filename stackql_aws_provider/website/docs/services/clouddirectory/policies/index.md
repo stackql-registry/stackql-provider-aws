@@ -88,7 +88,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#attach_policy"><CopyableCode code="attach_policy" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-x-amz-data-partition"><code>x-amz-data-partition</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-PolicyReference"><code>PolicyReference</code></a>, <a href="#parameter-ObjectReference"><code>ObjectReference</code></a></td>
     <td></td>
     <td>Attaches a policy object to a regular object. An object can have a limited number of attached policies.</td>
@@ -154,7 +154,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="attach_policy"
@@ -167,7 +167,7 @@ AND region = '{{ region }}' -- required
 Attaches a policy object to a regular object. An object can have a limited number of attached policies.
 
 ```sql
-UPDATE aws.clouddirectory.policies
+REPLACE aws.clouddirectory.policies
 SET 
 PolicyReference = '{{ PolicyReference }}',
 ObjectReference = '{{ ObjectReference }}'

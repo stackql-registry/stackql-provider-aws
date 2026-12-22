@@ -95,7 +95,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#attach_to_index"><CopyableCode code="attach_to_index" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-x-amz-data-partition"><code>x-amz-data-partition</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-IndexReference"><code>IndexReference</code></a>, <a href="#parameter-TargetReference"><code>TargetReference</code></a></td>
     <td></td>
     <td>Attaches the specified object to the specified index.</td>
@@ -232,7 +232,7 @@ object_identifier
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="attach_to_index"
@@ -245,7 +245,7 @@ object_identifier
 Attaches the specified object to the specified index.
 
 ```sql
-UPDATE aws.clouddirectory.indexes
+REPLACE aws.clouddirectory.indexes
 SET 
 IndexReference = '{{ IndexReference }}',
 TargetReference = '{{ TargetReference }}'

@@ -519,7 +519,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAnalyzerResponse'
       x-stackql-resource: analyzers
       x-stackql-method: update_analyzer
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /analyzer/{analyzer_name}/archive-rule/{rule_name}:
     delete:
       operationId: DeleteArchiveRule
@@ -611,7 +611,7 @@ paths:
           description: Success
       x-stackql-resource: archive_rules
       x-stackql-method: update_archive_rule
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /service-linked-analyzer/{analyzer_name}:
     delete:
       operationId: DeleteServiceLinkedAnalyzer
@@ -1009,7 +1009,7 @@ paths:
           description: Success
       x-stackql-resource: findings
       x-stackql-method: update_findings
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /findingv2:
     post:
       operationId: ListFindingsV2

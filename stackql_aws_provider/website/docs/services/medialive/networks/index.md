@@ -177,7 +177,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_network"><CopyableCode code="update_network" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-network_id"><code>network_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Change the settings for a Network.</td>
@@ -356,7 +356,7 @@ state
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_network"
@@ -369,7 +369,7 @@ state
 Change the settings for a Network.
 
 ```sql
-UPDATE aws.medialive.networks
+REPLACE aws.medialive.networks
 SET 
 IpPools = '{{ IpPools }}',
 Name = '{{ Name }}',

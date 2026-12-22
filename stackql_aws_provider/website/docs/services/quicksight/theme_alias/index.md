@@ -100,7 +100,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_theme_alias"><CopyableCode code="update_theme_alias" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-theme_id"><code>theme_id</code></a>, <a href="#parameter-alias_name"><code>alias_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ThemeVersionNumber"><code>ThemeVersionNumber</code></a></td>
     <td></td>
     <td>Updates an alias of a theme.</td>
@@ -238,7 +238,7 @@ theme_alias
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_theme_alias"
@@ -251,7 +251,7 @@ theme_alias
 Updates an alias of a theme.
 
 ```sql
-UPDATE aws.quicksight.theme_alias
+REPLACE aws.quicksight.theme_alias
 SET 
 ThemeVersionNumber = {{ ThemeVersionNumber }}
 WHERE 

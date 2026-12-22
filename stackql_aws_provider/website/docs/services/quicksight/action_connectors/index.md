@@ -224,7 +224,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_action_connector"><CopyableCode code="update_action_connector" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-action_connector_id"><code>action_connector_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-AuthenticationConfig"><code>AuthenticationConfig</code></a></td>
     <td></td>
     <td>Updates an existing action connector with new configuration details, authentication settings, or enabled actions. You can modify the connector's name, description, authentication configuration, and which actions are enabled. For more information, https:​//docs.aws.amazon.com/quicksuite/latest/userguide/quick-action-auth.html.</td>
@@ -471,7 +471,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_action_connector"
@@ -484,7 +484,7 @@ status
 Updates an existing action connector with new configuration details, authentication settings, or enabled actions. You can modify the connector's name, description, authentication configuration, and which actions are enabled. For more information, https://docs.aws.amazon.com/quicksuite/latest/userguide/quick-action-auth.html.
 
 ```sql
-UPDATE aws.quicksight.action_connectors
+REPLACE aws.quicksight.action_connectors
 SET 
 Name = '{{ Name }}',
 AuthenticationConfig = '{{ AuthenticationConfig }}',

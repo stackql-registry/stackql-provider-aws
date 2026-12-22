@@ -385,13 +385,6 @@ The following methods are available for this resource:
     <td>Creates a job. A job is a set of instructions that Deadline Cloud uses to schedule and run work on available workers. For more information, see Deadline Cloud jobs.</td>
 </tr>
 <tr>
-    <td><a href="#associate_member_to_job"><CopyableCode code="associate_member_to_job" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-farm_id"><code>farm_id</code></a>, <a href="#parameter-queue_id"><code>queue_id</code></a>, <a href="#parameter-job_id"><code>job_id</code></a>, <a href="#parameter-principal_id"><code>principal_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-principalType"><code>principalType</code></a>, <a href="#parameter-identityStoreId"><code>identityStoreId</code></a>, <a href="#parameter-membershipLevel"><code>membershipLevel</code></a></td>
-    <td></td>
-    <td>Assigns a job membership level to a member</td>
-</tr>
-<tr>
     <td><a href="#disassociate_member_from_job"><CopyableCode code="disassociate_member_from_job" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-farm_id"><code>farm_id</code></a>, <a href="#parameter-queue_id"><code>queue_id</code></a>, <a href="#parameter-job_id"><code>job_id</code></a>, <a href="#parameter-principal_id"><code>principal_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
@@ -404,6 +397,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-farm_id"><code>farm_id</code></a>, <a href="#parameter-queue_id"><code>queue_id</code></a>, <a href="#parameter-job_id"><code>job_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td><a href="#parameter-X-Amz-Client-Token"><code>X-Amz-Client-Token</code></a></td>
     <td>Updates a job. When you change the status of the job to ARCHIVED, the job can't be scheduled or archived. An archived jobs and its steps and tasks are deleted after 120 days. The job can't be recovered.</td>
+</tr>
+<tr>
+    <td><a href="#associate_member_to_job"><CopyableCode code="associate_member_to_job" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-farm_id"><code>farm_id</code></a>, <a href="#parameter-queue_id"><code>queue_id</code></a>, <a href="#parameter-job_id"><code>job_id</code></a>, <a href="#parameter-principal_id"><code>principal_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-principalType"><code>principalType</code></a>, <a href="#parameter-identityStoreId"><code>identityStoreId</code></a>, <a href="#parameter-membershipLevel"><code>membershipLevel</code></a></td>
+    <td></td>
+    <td>Assigns a job membership level to a member</td>
 </tr>
 <tr>
     <td><a href="#copy_job_template"><CopyableCode code="copy_job_template" /></a></td>
@@ -441,7 +441,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-principal_id">
     <td><CopyableCode code="principal_id" /></td>
     <td><code>string</code></td>
-    <td>A member's principal ID to disassociate from a job.</td>
+    <td>The member's principal ID to associate with the job.</td>
 </tr>
 <tr id="parameter-queue_id">
     <td><CopyableCode code="queue_id" /></td>
@@ -715,35 +715,12 @@ job_id
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="associate_member_to_job"
+    defaultValue="disassociate_member_from_job"
     values={[
-        { label: 'associate_member_to_job', value: 'associate_member_to_job' },
         { label: 'disassociate_member_from_job', value: 'disassociate_member_from_job' },
         { label: 'update_job', value: 'update_job' }
     ]}
 >
-<TabItem value="associate_member_to_job">
-
-Assigns a job membership level to a member
-
-```sql
-UPDATE aws.deadline.jobs
-SET 
-principalType = '{{ principalType }}',
-identityStoreId = '{{ identityStoreId }}',
-membershipLevel = '{{ membershipLevel }}',
-identityCenterRegion = '{{ identityCenterRegion }}'
-WHERE 
-farm_id = '{{ farm_id }}' --required
-AND queue_id = '{{ queue_id }}' --required
-AND job_id = '{{ job_id }}' --required
-AND principal_id = '{{ principal_id }}' --required
-AND region = '{{ region }}' --required
-AND principalType = '{{ principalType }}' --required
-AND identityStoreId = '{{ identityStoreId }}' --required
-AND membershipLevel = '{{ membershipLevel }}' --required;
-```
-</TabItem>
 <TabItem value="disassociate_member_from_job">
 
 Disassociates a member from a job.
@@ -781,6 +758,39 @@ AND queue_id = '{{ queue_id }}' --required
 AND job_id = '{{ job_id }}' --required
 AND region = '{{ region }}' --required
 AND `X-Amz-Client-Token` = '{{ X-Amz-Client-Token}}';
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_member_to_job"
+    values={[
+        { label: 'associate_member_to_job', value: 'associate_member_to_job' }
+    ]}
+>
+<TabItem value="associate_member_to_job">
+
+Assigns a job membership level to a member
+
+```sql
+REPLACE aws.deadline.jobs
+SET 
+principalType = '{{ principalType }}',
+identityStoreId = '{{ identityStoreId }}',
+membershipLevel = '{{ membershipLevel }}',
+identityCenterRegion = '{{ identityCenterRegion }}'
+WHERE 
+farm_id = '{{ farm_id }}' --required
+AND queue_id = '{{ queue_id }}' --required
+AND job_id = '{{ job_id }}' --required
+AND principal_id = '{{ principal_id }}' --required
+AND region = '{{ region }}' --required
+AND principalType = '{{ principalType }}' --required
+AND identityStoreId = '{{ identityStoreId }}' --required
+AND membershipLevel = '{{ membershipLevel }}' --required;
 ```
 </TabItem>
 </Tabs>

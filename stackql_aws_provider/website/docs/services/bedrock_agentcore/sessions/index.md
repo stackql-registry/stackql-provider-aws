@@ -93,7 +93,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_browser_stream"><CopyableCode code="update_browser_stream" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-browser_identifier"><code>browser_identifier</code></a>, <a href="#parameter-sessionId"><code>sessionId</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-streamUpdate"><code>streamUpdate</code></a></td>
     <td></td>
     <td>Updates a browser stream. To use this operation, you must have permissions to perform the bedrock:UpdateBrowserStream action.</td>
@@ -208,7 +208,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_browser_stream"
@@ -221,7 +221,7 @@ AND region = '{{ region }}' -- required
 Updates a browser stream. To use this operation, you must have permissions to perform the bedrock:UpdateBrowserStream action.
 
 ```sql
-UPDATE aws.bedrock_agentcore.sessions
+REPLACE aws.bedrock_agentcore.sessions
 SET 
 streamUpdate = '{{ streamUpdate }}',
 clientToken = '{{ clientToken }}'

@@ -93,7 +93,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_group_certificate_configuration"><CopyableCode code="update_group_certificate_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-group_id"><code>group_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the Certificate expiry time for a group.</td>
@@ -153,7 +153,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_group_certificate_configuration"
@@ -166,7 +166,7 @@ AND region = '{{ region }}' -- required
 Updates the Certificate expiry time for a group.
 
 ```sql
-UPDATE aws.greengrass.group_certificate_configurations
+REPLACE aws.greengrass.group_certificate_configurations
 SET 
 CertificateExpiryInMilliseconds = '{{ CertificateExpiryInMilliseconds }}'
 WHERE 

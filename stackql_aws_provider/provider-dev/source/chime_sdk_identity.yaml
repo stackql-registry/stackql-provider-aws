@@ -358,7 +358,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAppInstanceResponse'
       x-stackql-resource: app_instances
       x-stackql-method: update_app_instance
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /app-instances/{app_instance_arn}/admins/{app_instance_admin_arn}:
     delete:
       operationId: DeleteAppInstanceAdmin
@@ -482,7 +482,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAppInstanceBotResponse'
       x-stackql-resource: app_instance_bots
       x-stackql-method: update_app_instance_bot
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /app-instance-users/{app_instance_user_arn}:
     delete:
       operationId: DeleteAppInstanceUser
@@ -554,7 +554,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAppInstanceUserResponse'
       x-stackql-resource: app_instance_users
       x-stackql-method: update_app_instance_user
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /app-instance-users/{app_instance_user_arn}/endpoints/{endpoint_id}:
     delete:
       operationId: DeregisterAppInstanceUserEndpoint
@@ -641,7 +641,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAppInstanceUserEndpointResponse'
       x-stackql-resource: app_instance_user_endpoints
       x-stackql-method: update_app_instance_user_endpoint
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /app-instances/{app_instance_arn}/retention-settings:
     get:
       operationId: GetAppInstanceRetentionSettings

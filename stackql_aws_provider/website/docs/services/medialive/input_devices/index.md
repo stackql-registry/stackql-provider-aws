@@ -260,7 +260,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_input_device"><CopyableCode code="update_input_device" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-input_device_id"><code>input_device_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the parameters for the input device.</td>
@@ -408,7 +408,7 @@ AND nextToken = '{{ nextToken }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_input_device"
@@ -421,7 +421,7 @@ AND nextToken = '{{ nextToken }}'
 Updates the parameters for the input device.
 
 ```sql
-UPDATE aws.medialive.input_devices
+REPLACE aws.medialive.input_devices
 SET 
 HdDeviceSettings = '{{ HdDeviceSettings }}',
 Name = '{{ Name }}',

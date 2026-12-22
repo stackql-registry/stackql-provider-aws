@@ -137,7 +137,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_storage_lens_group"><CopyableCode code="update_storage_lens_group" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-x-amz-account-id"><code>x-amz-account-id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-StorageLensGroup"><code>StorageLensGroup</code></a></td>
     <td></td>
     <td>Updates the existing Storage Lens group. To use this operation, you must have the permission to perform the s3:UpdateStorageLensGroup action. For more information about the required Storage Lens Groups permissions, see Setting account permissions to use S3 Storage Lens groups. For information about Storage Lens groups errors, see List of Amazon S3 Storage Lens error codes.</td>
@@ -329,7 +329,7 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_storage_lens_group"
@@ -342,7 +342,7 @@ SELECT
 Updates the existing Storage Lens group. To use this operation, you must have the permission to perform the s3:UpdateStorageLensGroup action. For more information about the required Storage Lens Groups permissions, see Setting account permissions to use S3 Storage Lens groups. For information about Storage Lens groups errors, see List of Amazon S3 Storage Lens error codes.
 
 ```sql
-UPDATE aws.s3control.storage_lens_groups
+REPLACE aws.s3control.storage_lens_groups
 SET 
 StorageLensGroup = '{{ StorageLensGroup }}'
 WHERE 

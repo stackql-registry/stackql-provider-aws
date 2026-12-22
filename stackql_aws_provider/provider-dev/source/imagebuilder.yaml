@@ -2397,7 +2397,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDistributionConfigurationResponse'
       x-stackql-resource: distribution_configurations
       x-stackql-method: update_distribution_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /UpdateImagePipeline:
     put:
       operationId: UpdateImagePipeline
@@ -2458,7 +2458,7 @@ paths:
                 $ref: '#/components/schemas/UpdateImagePipelineResponse'
       x-stackql-resource: image_pipelines
       x-stackql-method: update_image_pipeline
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /UpdateInfrastructureConfiguration:
     put:
       operationId: UpdateInfrastructureConfiguration
@@ -2513,7 +2513,7 @@ paths:
                 $ref: '#/components/schemas/UpdateInfrastructureConfigurationResponse'
       x-stackql-resource: infrastructure_configurations
       x-stackql-method: update_infrastructure_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /UpdateLifecyclePolicy:
     put:
       operationId: UpdateLifecyclePolicy
@@ -2558,7 +2558,7 @@ paths:
                 $ref: '#/components/schemas/UpdateLifecyclePolicyResponse'
       x-stackql-resource: lifecycle_policies
       x-stackql-method: update_lifecycle_policy
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
 components:
   parameters:
     X-Amz-Content-Sha256:

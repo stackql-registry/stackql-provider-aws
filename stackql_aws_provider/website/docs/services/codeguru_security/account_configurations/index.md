@@ -83,7 +83,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_account_configuration"><CopyableCode code="update_account_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-encryptionConfig"><code>encryptionConfig</code></a></td>
     <td></td>
     <td>Use to update the encryption configuration for an account.</td>
@@ -135,7 +135,7 @@ WHERE region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_account_configuration"
@@ -148,7 +148,7 @@ WHERE region = '{{ region }}' -- required
 Use to update the encryption configuration for an account.
 
 ```sql
-UPDATE aws.codeguru_security.account_configurations
+REPLACE aws.codeguru_security.account_configurations
 SET 
 encryptionConfig = '{{ encryptionConfig }}'
 WHERE 

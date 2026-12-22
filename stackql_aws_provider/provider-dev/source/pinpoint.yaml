@@ -303,7 +303,7 @@ paths:
                 $ref: '#/components/schemas/UpdateEmailTemplateResponse'
       x-stackql-resource: email_templates
       x-stackql-method: update_email_template
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/apps/{application-id}/jobs/export:
     post:
       operationId: CreateExportJob
@@ -603,7 +603,7 @@ paths:
                 $ref: '#/components/schemas/UpdateInAppTemplateResponse'
       x-stackql-resource: in_app_templates
       x-stackql-method: update_in_app_template
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/apps/{application-id}/journeys:
     post:
       operationId: CreateJourney
@@ -837,7 +837,7 @@ paths:
                 $ref: '#/components/schemas/UpdatePushTemplateResponse'
       x-stackql-resource: push_templates
       x-stackql-method: update_push_template
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/recommenders:
     post:
       operationId: CreateRecommenderConfiguration
@@ -1126,7 +1126,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSmsTemplateResponse'
       x-stackql-resource: sms_templates
       x-stackql-method: update_sms_template
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/templates/{template-name}/voice:
     post:
       operationId: CreateVoiceTemplate
@@ -1290,7 +1290,7 @@ paths:
                 $ref: '#/components/schemas/UpdateVoiceTemplateResponse'
       x-stackql-resource: voice_templates
       x-stackql-method: update_voice_template
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/apps/{application-id}/channels/adm:
     delete:
       operationId: DeleteAdmChannel
@@ -1367,7 +1367,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAdmChannelResponse'
       x-stackql-resource: adm_channels
       x-stackql-method: update_adm_channel
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/apps/{application-id}/channels/apns:
     delete:
       operationId: DeleteApnsChannel
@@ -1444,7 +1444,7 @@ paths:
                 $ref: '#/components/schemas/UpdateApnsChannelResponse'
       x-stackql-resource: apns_channels
       x-stackql-method: update_apns_channel
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/apps/{application-id}/channels/apns_sandbox:
     delete:
       operationId: DeleteApnsSandboxChannel
@@ -1521,7 +1521,7 @@ paths:
                 $ref: '#/components/schemas/UpdateApnsSandboxChannelResponse'
       x-stackql-resource: apns_sandbox_channels
       x-stackql-method: update_apns_sandbox_channel
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/apps/{application-id}/channels/apns_voip:
     delete:
       operationId: DeleteApnsVoipChannel
@@ -1598,7 +1598,7 @@ paths:
                 $ref: '#/components/schemas/UpdateApnsVoipChannelResponse'
       x-stackql-resource: apns_voip_channels
       x-stackql-method: update_apns_voip_channel
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/apps/{application-id}/channels/apns_voip_sandbox:
     delete:
       operationId: DeleteApnsVoipSandboxChannel
@@ -1675,7 +1675,7 @@ paths:
                 $ref: '#/components/schemas/UpdateApnsVoipSandboxChannelResponse'
       x-stackql-resource: apns_voip_sandbox_channels
       x-stackql-method: update_apns_voip_sandbox_channel
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/apps/{application-id}:
     delete:
       operationId: DeleteApp
@@ -1796,7 +1796,7 @@ paths:
                 $ref: '#/components/schemas/UpdateBaiduChannelResponse'
       x-stackql-resource: baidu_channels
       x-stackql-method: update_baidu_channel
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/apps/{application-id}/campaigns/{campaign-id}:
     delete:
       operationId: DeleteCampaign
@@ -1890,7 +1890,7 @@ paths:
                 $ref: '#/components/schemas/UpdateCampaignResponse'
       x-stackql-resource: campaigns
       x-stackql-method: update_campaign
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/apps/{application-id}/channels/email:
     delete:
       operationId: DeleteEmailChannel
@@ -1967,7 +1967,7 @@ paths:
                 $ref: '#/components/schemas/UpdateEmailChannelResponse'
       x-stackql-resource: email_channels
       x-stackql-method: update_email_channel
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/apps/{application-id}/endpoints/{endpoint-id}:
     delete:
       operationId: DeleteEndpoint
@@ -2064,7 +2064,7 @@ paths:
                 $ref: '#/components/schemas/UpdateEndpointResponse'
       x-stackql-resource: endpoints
       x-stackql-method: update_endpoint
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/apps/{application-id}/eventstream:
     delete:
       operationId: DeleteEventStream
@@ -2218,7 +2218,7 @@ paths:
                 $ref: '#/components/schemas/UpdateGcmChannelResponse'
       x-stackql-resource: gcm_channels
       x-stackql-method: update_gcm_channel
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/apps/{application-id}/journeys/{journey-id}:
     delete:
       operationId: DeleteJourney
@@ -2312,7 +2312,7 @@ paths:
                 $ref: '#/components/schemas/UpdateJourneyResponse'
       x-stackql-resource: journeys
       x-stackql-method: update_journey
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/recommenders/{recommender-id}:
     delete:
       operationId: DeleteRecommenderConfiguration
@@ -2388,7 +2388,7 @@ paths:
                 $ref: '#/components/schemas/UpdateRecommenderConfigurationResponse'
       x-stackql-resource: recommender_configurations
       x-stackql-method: update_recommender_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/apps/{application-id}/segments/{segment-id}:
     delete:
       operationId: DeleteSegment
@@ -2484,7 +2484,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSegmentResponse'
       x-stackql-resource: segments
       x-stackql-method: update_segment
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/apps/{application-id}/channels/sms:
     delete:
       operationId: DeleteSmsChannel
@@ -2561,7 +2561,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSmsChannelResponse'
       x-stackql-resource: sms_channels
       x-stackql-method: update_sms_channel
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/apps/{application-id}/users/{user-id}:
     delete:
       operationId: DeleteUserEndpoints
@@ -2694,7 +2694,7 @@ paths:
                 $ref: '#/components/schemas/UpdateVoiceChannelResponse'
       x-stackql-resource: voice_channels
       x-stackql-method: update_voice_channel
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/apps/{application-id}/kpis/daterange/{kpi-name}:
     get:
       operationId: GetApplicationDateRangeKpi
@@ -2812,7 +2812,7 @@ paths:
                 $ref: '#/components/schemas/UpdateApplicationSettingsResponse'
       x-stackql-resource: application_settings
       x-stackql-method: update_application_settings
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/apps/{application-id}/campaigns/{campaign-id}/activities:
     get:
       operationId: GetCampaignActivities
@@ -3846,7 +3846,7 @@ paths:
                 $ref: '#/components/schemas/RemoveAttributesResponse'
       x-stackql-resource: attributes
       x-stackql-method: remove_attributes
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/apps/{application-id}/messages:
     post:
       operationId: SendMessages
@@ -3980,7 +3980,7 @@ paths:
                 $ref: '#/components/schemas/UpdateEndpointsBatchResponse'
       x-stackql-resource: endpoints
       x-stackql-method: update_endpoints_batch
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/apps/{application-id}/journeys/{journey-id}/state:
     put:
       operationId: UpdateJourneyState
@@ -4019,7 +4019,7 @@ paths:
                 $ref: '#/components/schemas/UpdateJourneyStateResponse'
       x-stackql-resource: journeys
       x-stackql-method: update_journey_state
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/templates/{template-name}/{template-type}/active-version:
     put:
       operationId: UpdateTemplateActiveVersion
@@ -4060,7 +4060,7 @@ paths:
                 $ref: '#/components/schemas/UpdateTemplateActiveVersionResponse'
       x-stackql-resource: templates
       x-stackql-method: update_template_active_version
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/apps/{application-id}/verify-otp:
     post:
       operationId: VerifyOTPMessage

@@ -237,7 +237,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_dataset"><CopyableCode code="update_dataset" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a dataset's metadata. Synchronous operation. Only provided fields are updated; omitted fields remain unchanged. To modify dataset content, use AddDatasetExamples, UpdateDatasetExamples, or DeleteDatasetExamples.</td>
@@ -435,7 +435,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_dataset"
@@ -448,7 +448,7 @@ status
 Updates a dataset's metadata. Synchronous operation. Only provided fields are updated; omitted fields remain unchanged. To modify dataset content, use AddDatasetExamples, UpdateDatasetExamples, or DeleteDatasetExamples.
 
 ```sql
-UPDATE aws.bedrock_agentcore_control.datasets
+REPLACE aws.bedrock_agentcore_control.datasets
 SET 
 clientToken = '{{ clientToken }}',
 description = '{{ description }}'

@@ -103,7 +103,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_topic_permissions"><CopyableCode code="update_topic_permissions" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-topic_id"><code>topic_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the permissions of a topic.</td>
@@ -171,7 +171,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_topic_permissions"
@@ -184,7 +184,7 @@ AND region = '{{ region }}' -- required
 Updates the permissions of a topic.
 
 ```sql
-UPDATE aws.quicksight.topic_permissions
+REPLACE aws.quicksight.topic_permissions
 SET 
 GrantPermissions = '{{ GrantPermissions }}',
 RevokePermissions = '{{ RevokePermissions }}'

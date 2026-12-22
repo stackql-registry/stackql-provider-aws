@@ -202,7 +202,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_data_automation_project"><CopyableCode code="update_data_automation_project" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-project_arn"><code>project_arn</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-standardOutputConfiguration"><code>standardOutputConfiguration</code></a></td>
     <td></td>
     <td>Updates an existing Amazon Bedrock Data Automation Project</td>
@@ -527,7 +527,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_data_automation_project"
@@ -540,7 +540,7 @@ status
 Updates an existing Amazon Bedrock Data Automation Project
 
 ```sql
-UPDATE aws.bedrock_data_automation.data_automation_projects
+REPLACE aws.bedrock_data_automation.data_automation_projects
 SET 
 projectStage = '{{ projectStage }}',
 projectDescription = '{{ projectDescription }}',

@@ -162,7 +162,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_data_automation_library"><CopyableCode code="update_data_automation_library" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-library_arn"><code>library_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing Amazon Bedrock Data Automation Library</td>
@@ -329,7 +329,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_data_automation_library"
@@ -342,7 +342,7 @@ status
 Updates an existing Amazon Bedrock Data Automation Library
 
 ```sql
-UPDATE aws.bedrock_data_automation.data_automation_libraries
+REPLACE aws.bedrock_data_automation.data_automation_libraries
 SET 
 libraryDescription = '{{ libraryDescription }}',
 clientToken = '{{ clientToken }}'

@@ -337,7 +337,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_managed_thing"><CopyableCode code="update_managed_thing" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-identifier"><code>identifier</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Update the attributes and capabilities associated with a managed thing.</td>
@@ -677,7 +677,7 @@ id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_managed_thing"
@@ -690,7 +690,7 @@ id
 Update the attributes and capabilities associated with a managed thing.
 
 ```sql
-UPDATE aws.iot_managed_integrations.managed_things
+REPLACE aws.iot_managed_integrations.managed_things
 SET 
 Owner = '{{ Owner }}',
 CredentialLockerId = '{{ CredentialLockerId }}',

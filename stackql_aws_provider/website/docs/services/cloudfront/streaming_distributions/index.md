@@ -172,7 +172,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_streaming_distribution"><CopyableCode code="update_streaming_distribution" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-StreamingDistributionConfig"><code>StreamingDistributionConfig</code></a></td>
     <td><a href="#parameter-If-Match"><code>If-Match</code></a></td>
     <td>Update a streaming distribution.</td>
@@ -348,7 +348,7 @@ streaming_distribution_config
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_streaming_distribution"
@@ -361,7 +361,7 @@ streaming_distribution_config
 Update a streaming distribution.
 
 ```sql
-UPDATE aws.cloudfront.streaming_distributions
+REPLACE aws.cloudfront.streaming_distributions
 SET 
 StreamingDistributionConfig = '{{ StreamingDistributionConfig }}'
 WHERE 

@@ -132,7 +132,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_iam_policy_assignment"><CopyableCode code="update_iam_policy_assignment" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-assignment_name"><code>assignment_name</code></a>, <a href="#parameter-namespace"><code>namespace</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing IAM policy assignment. This operation updates only the optional parameter or parameters that are specified in the request. This overwrites all of the users included in Identities.</td>
@@ -316,7 +316,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_iam_policy_assignment"
@@ -329,7 +329,7 @@ status
 Updates an existing IAM policy assignment. This operation updates only the optional parameter or parameters that are specified in the request. This overwrites all of the users included in Identities.
 
 ```sql
-UPDATE aws.quicksight.iam_policy_assignments
+REPLACE aws.quicksight.iam_policy_assignments
 SET 
 AssignmentStatus = '{{ AssignmentStatus }}',
 PolicyArn = '{{ PolicyArn }}',

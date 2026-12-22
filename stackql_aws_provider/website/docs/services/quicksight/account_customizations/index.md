@@ -115,7 +115,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_account_customization"><CopyableCode code="update_account_customization" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-AccountCustomization"><code>AccountCustomization</code></a></td>
     <td><a href="#parameter-namespace"><code>namespace</code></a></td>
     <td>Updates Amazon Quick Sight customizations. Currently, the only customization that you can use is a theme. You can use customizations for your Amazon Web Services account or, if you specify a namespace, for a Quick Sight namespace instead. Customizations that apply to a namespace override customizations that apply to an Amazon Web Services account. To find out which customizations apply, use the DescribeAccountCustomization API operation.</td>
@@ -265,7 +265,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_account_customization"
@@ -278,7 +278,7 @@ status
 Updates Amazon Quick Sight customizations. Currently, the only customization that you can use is a theme. You can use customizations for your Amazon Web Services account or, if you specify a namespace, for a Quick Sight namespace instead. Customizations that apply to a namespace override customizations that apply to an Amazon Web Services account. To find out which customizations apply, use the DescribeAccountCustomization API operation.
 
 ```sql
-UPDATE aws.quicksight.account_customizations
+REPLACE aws.quicksight.account_customizations
 SET 
 AccountCustomization = '{{ AccountCustomization }}'
 WHERE 

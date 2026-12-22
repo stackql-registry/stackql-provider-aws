@@ -1613,7 +1613,7 @@ paths:
                 $ref: '#/components/schemas/UpdateChannelResponse'
       x-stackql-resource: channels
       x-stackql-method: update_channel
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /prod/clusters/{cluster_id}/channelplacementgroups/{channel_placement_group_id}:
     delete:
       operationId: DeleteChannelPlacementGroup
@@ -1703,7 +1703,7 @@ paths:
                 $ref: '#/components/schemas/UpdateChannelPlacementGroupResponse'
       x-stackql-resource: channel_placement_groups
       x-stackql-method: update_channel_placement_group
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /prod/cloudwatch-alarm-templates/{identifier}:
     delete:
       operationId: DeleteCloudWatchAlarmTemplate
@@ -1930,7 +1930,7 @@ paths:
                 $ref: '#/components/schemas/UpdateClusterResponse'
       x-stackql-resource: clusters
       x-stackql-method: update_cluster
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /prod/eventbridge-rule-templates/{identifier}:
     delete:
       operationId: DeleteEventBridgeRuleTemplate
@@ -2163,7 +2163,7 @@ paths:
                 $ref: '#/components/schemas/UpdateInputResponse'
       x-stackql-resource: inputs
       x-stackql-method: update_input
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /prod/inputSecurityGroups/{input_security_group_id}:
     delete:
       operationId: DeleteInputSecurityGroup
@@ -2235,7 +2235,7 @@ paths:
                 $ref: '#/components/schemas/UpdateInputSecurityGroupResponse'
       x-stackql-resource: input_security_groups
       x-stackql-method: update_input_security_group
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /prod/multiplexes/{multiplex_id}:
     delete:
       operationId: DeleteMultiplex
@@ -2309,7 +2309,7 @@ paths:
                 $ref: '#/components/schemas/UpdateMultiplexResponse'
       x-stackql-resource: multiplexes
       x-stackql-method: update_multiplex
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /prod/multiplexes/{multiplex_id}/programs/{program_name}:
     delete:
       operationId: DeleteMultiplexProgram
@@ -2397,7 +2397,7 @@ paths:
                 $ref: '#/components/schemas/UpdateMultiplexProgramResponse'
       x-stackql-resource: multiplex_programs
       x-stackql-method: update_multiplex_program
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /prod/networks/{network_id}:
     delete:
       operationId: DeleteNetwork
@@ -2471,7 +2471,7 @@ paths:
                 $ref: '#/components/schemas/UpdateNetworkResponse'
       x-stackql-resource: networks
       x-stackql-method: update_network
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /prod/clusters/{cluster_id}/nodes/{node_id}:
     delete:
       operationId: DeleteNode
@@ -2563,7 +2563,7 @@ paths:
                 $ref: '#/components/schemas/UpdateNodeResponse'
       x-stackql-resource: nodes
       x-stackql-method: update_node
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /prod/reservations/{reservation_id}:
     delete:
       operationId: DeleteReservation
@@ -2635,7 +2635,7 @@ paths:
                 $ref: '#/components/schemas/UpdateReservationResponse'
       x-stackql-resource: reservations
       x-stackql-method: update_reservation
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /prod/sdiSources/{sdi_source_id}:
     delete:
       operationId: DeleteSdiSource
@@ -2711,7 +2711,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSdiSourceResponse'
       x-stackql-resource: sdi_sources
       x-stackql-method: update_sdi_source
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /prod/signal-maps/{identifier}:
     delete:
       operationId: DeleteSignalMap
@@ -2827,7 +2827,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAccountConfigurationResponse'
       x-stackql-resource: account_configurations
       x-stackql-method: update_account_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /prod/inputDevices/{input_device_id}:
     get:
       operationId: DescribeInputDevice
@@ -2883,7 +2883,7 @@ paths:
                 $ref: '#/components/schemas/UpdateInputDeviceResponse'
       x-stackql-resource: input_devices
       x-stackql-method: update_input_device
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /prod/inputDevices/{input_device_id}/thumbnailData:
     get:
       operationId: DescribeInputDeviceThumbnail
@@ -3738,7 +3738,7 @@ paths:
                 $ref: '#/components/schemas/UpdateChannelClassResponse'
       x-stackql-resource: channels
       x-stackql-method: update_channel_class
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /prod/clusters/{cluster_id}/nodes/{node_id}/state:
     put:
       operationId: UpdateNodeState
@@ -3774,7 +3774,7 @@ paths:
                 $ref: '#/components/schemas/UpdateNodeStateResponse'
       x-stackql-resource: nodes
       x-stackql-method: update_node_state
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
 components:
   parameters:
     X-Amz-Content-Sha256:

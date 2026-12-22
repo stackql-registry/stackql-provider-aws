@@ -344,7 +344,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_router_output"><CopyableCode code="update_router_output" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-arn"><code>arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the configuration of an existing router output in AWS Elemental MediaConnect.</td>
@@ -643,7 +643,7 @@ router_output
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_router_output"
@@ -656,7 +656,7 @@ router_output
 Updates the configuration of an existing router output in AWS Elemental MediaConnect.
 
 ```sql
-UPDATE aws.mediaconnect.router_outputs
+REPLACE aws.mediaconnect.router_outputs
 SET 
 Name = '{{ Name }}',
 Configuration = '{{ Configuration }}',

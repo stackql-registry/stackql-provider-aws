@@ -2345,7 +2345,7 @@ paths:
                 $ref: '#/components/schemas/UpdateEncryptionKeyResponse'
       x-stackql-resource: encryption_keys
       x-stackql-method: update_encryption_key
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /filters/update:
     post:
       operationId: UpdateFilter

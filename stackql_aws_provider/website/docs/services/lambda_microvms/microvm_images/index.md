@@ -177,7 +177,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_microvm_image"><CopyableCode code="update_microvm_image" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-image_identifier"><code>image_identifier</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-baseImageArn"><code>baseImageArn</code></a>, <a href="#parameter-buildRoleArn"><code>buildRoleArn</code></a>, <a href="#parameter-codeArtifact"><code>codeArtifact</code></a></td>
     <td></td>
     <td>Updates the configuration of a MicroVM image and triggers a new version build. This operation uses PUT semantics — all required fields (codeArtifact, baseImageArn, buildRoleArn) must be provided with every request.</td>
@@ -445,7 +445,7 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_microvm_image"
@@ -458,7 +458,7 @@ updated_at
 Updates the configuration of a MicroVM image and triggers a new version build. This operation uses PUT semantics — all required fields (codeArtifact, baseImageArn, buildRoleArn) must be provided with every request.
 
 ```sql
-UPDATE aws.lambda_microvms.microvm_images
+REPLACE aws.lambda_microvms.microvm_images
 SET 
 baseImageArn = '{{ baseImageArn }}',
 baseImageVersion = '{{ baseImageVersion }}',

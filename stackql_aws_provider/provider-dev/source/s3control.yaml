@@ -1097,7 +1097,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAccessGrantsLocationOutputDisplay'
       x-stackql-resource: access_grants_locations
       x-stackql-method: update_access_grants_location
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdateAccessGrantsLocationOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /v20180820/accesspoint/{name}/policy:
@@ -2497,7 +2497,7 @@ paths:
           description: Success
       x-stackql-resource: storage_lens_groups
       x-stackql-method: update_storage_lens_group
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v20180820/jobs/{id}:
     get:
       operationId: DescribeJob

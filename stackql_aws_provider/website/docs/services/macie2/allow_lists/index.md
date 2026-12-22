@@ -182,7 +182,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_allow_list"><CopyableCode code="update_allow_list" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-criteria"><code>criteria</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td></td>
     <td>Updates the settings for an allow list.</td>
@@ -357,7 +357,7 @@ arn
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_allow_list"
@@ -370,7 +370,7 @@ arn
 Updates the settings for an allow list.
 
 ```sql
-UPDATE aws.macie2.allow_lists
+REPLACE aws.macie2.allow_lists
 SET 
 criteria = '{{ criteria }}',
 description = '{{ description }}',

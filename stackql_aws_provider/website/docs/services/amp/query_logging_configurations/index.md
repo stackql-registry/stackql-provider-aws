@@ -110,7 +110,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_query_logging_configuration"><CopyableCode code="update_query_logging_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-workspace_id"><code>workspace_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-destinations"><code>destinations</code></a></td>
     <td></td>
     <td>Updates the query logging configuration for the specified workspace.</td>
@@ -243,7 +243,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_query_logging_configuration"
@@ -256,7 +256,7 @@ status
 Updates the query logging configuration for the specified workspace.
 
 ```sql
-UPDATE aws.amp.query_logging_configurations
+REPLACE aws.amp.query_logging_configurations
 SET 
 destinations = '{{ destinations }}',
 clientToken = '{{ clientToken }}'

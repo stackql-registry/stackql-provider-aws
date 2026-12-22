@@ -110,7 +110,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_subscription"><CopyableCode code="update_subscription" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-application_id"><code>application_id</code></a>, <a href="#parameter-subscription_id"><code>subscription_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-type"><code>type</code></a></td>
     <td></td>
     <td>Updates the pricing tier for an Amazon Q Business subscription. Upgrades are instant. Downgrades apply at the start of the next month. Subscription tier determines feature access for the user. For more information on subscriptions and pricing tiers, see Amazon Q Business pricing.</td>
@@ -259,7 +259,7 @@ subscription_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_subscription"
@@ -272,7 +272,7 @@ subscription_id
 Updates the pricing tier for an Amazon Q Business subscription. Upgrades are instant. Downgrades apply at the start of the next month. Subscription tier determines feature access for the user. For more information on subscriptions and pricing tiers, see Amazon Q Business pricing.
 
 ```sql
-UPDATE aws.qbusiness.subscriptions
+REPLACE aws.qbusiness.subscriptions
 SET 
 type = '{{ type }}'
 WHERE 

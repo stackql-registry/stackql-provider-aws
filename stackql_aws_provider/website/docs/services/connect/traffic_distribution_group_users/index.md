@@ -83,7 +83,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#associate_traffic_distribution_group_user"><CopyableCode code="associate_traffic_distribution_group_user" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-traffic_distribution_group_id"><code>traffic_distribution_group_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-UserId"><code>UserId</code></a>, <a href="#parameter-InstanceId"><code>InstanceId</code></a></td>
     <td></td>
     <td>Associates an agent with a traffic distribution group. This API can be called only in the Region where the traffic distribution group is created.</td>
@@ -170,7 +170,7 @@ AND nextToken = '{{ nextToken }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="associate_traffic_distribution_group_user"
@@ -183,7 +183,7 @@ AND nextToken = '{{ nextToken }}'
 Associates an agent with a traffic distribution group. This API can be called only in the Region where the traffic distribution group is created.
 
 ```sql
-UPDATE aws.connect.traffic_distribution_group_users
+REPLACE aws.connect.traffic_distribution_group_users
 SET 
 UserId = '{{ UserId }}',
 InstanceId = '{{ InstanceId }}'

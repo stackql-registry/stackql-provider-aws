@@ -180,7 +180,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_bot_recommendation"><CopyableCode code="update_bot_recommendation" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-bot_id"><code>bot_id</code></a>, <a href="#parameter-bot_version"><code>bot_version</code></a>, <a href="#parameter-locale_id"><code>locale_id</code></a>, <a href="#parameter-bot_recommendation_id"><code>bot_recommendation_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-encryptionSetting"><code>encryptionSetting</code></a></td>
     <td></td>
     <td>Updates an existing bot recommendation request.</td>
@@ -286,7 +286,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_bot_recommendation"
@@ -299,7 +299,7 @@ AND region = '{{ region }}' -- required
 Updates an existing bot recommendation request.
 
 ```sql
-UPDATE aws.lexv2_models.bot_recommendations
+REPLACE aws.lexv2_models.bot_recommendations
 SET 
 encryptionSetting = '{{ encryptionSetting }}'
 WHERE 

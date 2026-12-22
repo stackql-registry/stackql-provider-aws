@@ -975,7 +975,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAgentContextResponse'
       x-stackql-resource: agent_contexts
       x-stackql-method: update_agent_context
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /api/v1/agent-profiles/{profile_arn}/goals/{id}:
     delete:
       operationId: DeleteAgentGoal
@@ -1070,7 +1070,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAgentGoalResponse'
       x-stackql-resource: agent_goals
       x-stackql-method: update_agent_goal
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /api/v1/agent-profiles/{profile_arn}:
     delete:
       operationId: DeleteAgentProfile
@@ -1155,7 +1155,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAgentProfileResponse'
       x-stackql-resource: agent_profiles
       x-stackql-method: update_agent_profile
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /lenses/{lens_alias}:
     delete:
       operationId: DeleteLens

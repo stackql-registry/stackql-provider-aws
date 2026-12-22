@@ -151,13 +151,6 @@ The following methods are available for this resource:
     <td>Creates a multicast group.</td>
 </tr>
 <tr>
-    <td><a href="#associate_wireless_device_with_multicast_group"><CopyableCode code="associate_wireless_device_with_multicast_group" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-WirelessDeviceId"><code>WirelessDeviceId</code></a></td>
-    <td></td>
-    <td>Associates a wireless device with a multicast group.</td>
-</tr>
-<tr>
     <td><a href="#disassociate_wireless_device_from_multicast_group"><CopyableCode code="disassociate_wireless_device_from_multicast_group" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-wireless_device_id"><code>wireless_device_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
@@ -170,6 +163,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates properties of a multicast group session.</td>
+</tr>
+<tr>
+    <td><a href="#associate_wireless_device_with_multicast_group"><CopyableCode code="associate_wireless_device_with_multicast_group" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-WirelessDeviceId"><code>WirelessDeviceId</code></a></td>
+    <td></td>
+    <td>Associates a wireless device with a multicast group.</td>
 </tr>
 <tr>
     <td><a href="#delete_multicast_group"><CopyableCode code="delete_multicast_group" /></a></td>
@@ -365,27 +365,12 @@ id
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="associate_wireless_device_with_multicast_group"
+    defaultValue="disassociate_wireless_device_from_multicast_group"
     values={[
-        { label: 'associate_wireless_device_with_multicast_group', value: 'associate_wireless_device_with_multicast_group' },
         { label: 'disassociate_wireless_device_from_multicast_group', value: 'disassociate_wireless_device_from_multicast_group' },
         { label: 'update_multicast_group', value: 'update_multicast_group' }
     ]}
 >
-<TabItem value="associate_wireless_device_with_multicast_group">
-
-Associates a wireless device with a multicast group.
-
-```sql
-UPDATE aws.iotwireless.multicast_groups
-SET 
-WirelessDeviceId = '{{ WirelessDeviceId }}'
-WHERE 
-id = '{{ id }}' --required
-AND region = '{{ region }}' --required
-AND WirelessDeviceId = '{{ WirelessDeviceId }}' --required;
-```
-</TabItem>
 <TabItem value="disassociate_wireless_device_from_multicast_group">
 
 Disassociates a wireless device from a multicast group.
@@ -413,6 +398,31 @@ LoRaWAN = '{{ LoRaWAN }}'
 WHERE 
 id = '{{ id }}' --required
 AND region = '{{ region }}' --required;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_wireless_device_with_multicast_group"
+    values={[
+        { label: 'associate_wireless_device_with_multicast_group', value: 'associate_wireless_device_with_multicast_group' }
+    ]}
+>
+<TabItem value="associate_wireless_device_with_multicast_group">
+
+Associates a wireless device with a multicast group.
+
+```sql
+REPLACE aws.iotwireless.multicast_groups
+SET 
+WirelessDeviceId = '{{ WirelessDeviceId }}'
+WHERE 
+id = '{{ id }}' --required
+AND region = '{{ region }}' --required
+AND WirelessDeviceId = '{{ WirelessDeviceId }}' --required;
 ```
 </TabItem>
 </Tabs>

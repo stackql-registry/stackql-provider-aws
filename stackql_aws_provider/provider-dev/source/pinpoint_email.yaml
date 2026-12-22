@@ -455,7 +455,7 @@ paths:
                 $ref: '#/components/schemas/UpdateConfigurationSetEventDestinationResponse'
       x-stackql-resource: configuration_set_event_destinations
       x-stackql-method: update_configuration_set_event_destination
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/email/dedicated-ip-pools/{pool_name}:
     delete:
       operationId: DeleteDedicatedIpPool

@@ -157,7 +157,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_user"><CopyableCode code="update_user" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-broker-id"><code>broker-id</code></a>, <a href="#parameter-username"><code>username</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the information for an ActiveMQ user.</td>
@@ -325,7 +325,7 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_user"
@@ -338,7 +338,7 @@ SELECT
 Updates the information for an ActiveMQ user.
 
 ```sql
-UPDATE aws.mq.users
+REPLACE aws.mq.users
 SET 
 ConsoleAccess = {{ ConsoleAccess }},
 Groups = '{{ Groups }}',

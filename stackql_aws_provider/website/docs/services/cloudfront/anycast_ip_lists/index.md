@@ -182,7 +182,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_anycast_ip_list"><CopyableCode code="update_anycast_ip_list" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-If-Match"><code>If-Match</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an Anycast static IP list.</td>
@@ -366,7 +366,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_anycast_ip_list"
@@ -379,7 +379,7 @@ status
 Updates an Anycast static IP list.
 
 ```sql
-UPDATE aws.cloudfront.anycast_ip_lists
+REPLACE aws.cloudfront.anycast_ip_lists
 SET 
 IpAddressType = '{{ IpAddressType }}',
 IpamCidrConfigs = '{{ IpamCidrConfigs }}'

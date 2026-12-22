@@ -150,7 +150,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_program"><CopyableCode code="update_program" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-channel_name"><code>channel_name</code></a>, <a href="#parameter-program_name"><code>program_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ScheduleConfiguration"><code>ScheduleConfiguration</code></a></td>
     <td></td>
     <td>Updates a program within a channel.</td>
@@ -355,7 +355,7 @@ vod_source_name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_program"
@@ -368,7 +368,7 @@ vod_source_name
 Updates a program within a channel.
 
 ```sql
-UPDATE aws.mediatailor.programs
+REPLACE aws.mediatailor.programs
 SET 
 AdBreaks = '{{ AdBreaks }}',
 ScheduleConfiguration = '{{ ScheduleConfiguration }}',

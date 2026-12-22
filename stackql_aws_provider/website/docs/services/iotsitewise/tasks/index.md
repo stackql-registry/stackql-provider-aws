@@ -187,7 +187,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_task"><CopyableCode code="update_task" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-workspace_name"><code>workspace_name</code></a>, <a href="#parameter-task_name"><code>task_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing task in the specified workspace. Only the fields provided in the request are updated; fields not included in the request are preserved unchanged.</td>
@@ -383,7 +383,7 @@ version
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_task"
@@ -396,7 +396,7 @@ version
 Updates an existing task in the specified workspace. Only the fields provided in the request are updated; fields not included in the request are preserved unchanged.
 
 ```sql
-UPDATE aws.iotsitewise.tasks
+REPLACE aws.iotsitewise.tasks
 SET 
 description = '{{ description }}',
 taskConfiguration = '{{ taskConfiguration }}'

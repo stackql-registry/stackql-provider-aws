@@ -396,7 +396,7 @@ paths:
                 $ref: '#/components/schemas/UpdateCellResponse'
       x-stackql-resource: cells
       x-stackql-method: update_cell
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /crossaccountauthorizations/{cross_account_authorization}:
     delete:
       operationId: DeleteCrossAccountAuthorization
@@ -485,7 +485,7 @@ paths:
                 $ref: '#/components/schemas/UpdateReadinessCheckResponse'
       x-stackql-resource: readiness_checks
       x-stackql-method: update_readiness_check
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /recoverygroups/{recovery_group_name}:
     delete:
       operationId: DeleteRecoveryGroup
@@ -553,7 +553,7 @@ paths:
                 $ref: '#/components/schemas/UpdateRecoveryGroupResponse'
       x-stackql-resource: recovery_groups
       x-stackql-method: update_recovery_group
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /resourcesets/{resource_set_name}:
     delete:
       operationId: DeleteResourceSet
@@ -624,7 +624,7 @@ paths:
                 $ref: '#/components/schemas/UpdateResourceSetResponse'
       x-stackql-resource: resource_sets
       x-stackql-method: update_resource_set
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /recoverygroups/{recovery_group_name}/architectureRecommendations:
     get:
       operationId: GetArchitectureRecommendations

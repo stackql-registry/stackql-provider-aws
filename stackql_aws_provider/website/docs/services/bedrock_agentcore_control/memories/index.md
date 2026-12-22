@@ -217,7 +217,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_memory"><CopyableCode code="update_memory" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-memory_id"><code>memory_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Update an Amazon Bedrock AgentCore Memory resource memory.</td>
@@ -549,7 +549,7 @@ memory
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_memory"
@@ -562,7 +562,7 @@ memory
 Update an Amazon Bedrock AgentCore Memory resource memory.
 
 ```sql
-UPDATE aws.bedrock_agentcore_control.memories
+REPLACE aws.bedrock_agentcore_control.memories
 SET 
 clientToken = '{{ clientToken }}',
 description = '{{ description }}',

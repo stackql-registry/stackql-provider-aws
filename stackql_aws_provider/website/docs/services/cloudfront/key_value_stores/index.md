@@ -157,7 +157,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_key_value_store"><CopyableCode code="update_key_value_store" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-If-Match"><code>If-Match</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Specifies the key value store to update.</td>
@@ -334,7 +334,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_key_value_store"
@@ -347,7 +347,7 @@ status
 Specifies the key value store to update.
 
 ```sql
-UPDATE aws.cloudfront.key_value_stores
+REPLACE aws.cloudfront.key_value_stores
 SET 
 Comment = '{{ Comment }}'
 WHERE 

@@ -162,7 +162,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_topic"><CopyableCode code="update_topic" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-cluster_arn"><code>cluster_arn</code></a>, <a href="#parameter-topic_name"><code>topic_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the configuration of the specified topic.</td>
@@ -335,7 +335,7 @@ topic_name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_topic"
@@ -348,7 +348,7 @@ topic_name
 Updates the configuration of the specified topic.
 
 ```sql
-UPDATE aws.kafka.topics
+REPLACE aws.kafka.topics
 SET 
 Configs = '{{ Configs }}',
 PartitionCount = {{ PartitionCount }}

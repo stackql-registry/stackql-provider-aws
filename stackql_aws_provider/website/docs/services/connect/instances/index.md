@@ -194,13 +194,6 @@ The following methods are available for this resource:
     <td>Adds a new participant into an on-going chat contact or webRTC call. For more information, see Customize chat flow experiences by integrating custom participants or Enable multi-user web, in-app, and video calling.</td>
 </tr>
 <tr>
-    <td><a href="#associate_flow"><CopyableCode code="associate_flow" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ResourceId"><code>ResourceId</code></a>, <a href="#parameter-FlowId"><code>FlowId</code></a>, <a href="#parameter-ResourceType"><code>ResourceType</code></a></td>
-    <td></td>
-    <td>Associates a connect resource to a flow.</td>
-</tr>
-<tr>
     <td><a href="#disassociate_flow"><CopyableCode code="disassociate_flow" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-resource_id"><code>resource_id</code></a>, <a href="#parameter-resource_type"><code>resource_type</code></a>, <a href="#parameter-region"><code>region</code></a></td>
@@ -208,25 +201,32 @@ The following methods are available for this resource:
     <td>Disassociates a connect resource from a flow.</td>
 </tr>
 <tr>
-    <td><a href="#update_participant_role_config"><CopyableCode code="update_participant_role_config" /></a></td>
+    <td><a href="#update_participant_authentication"><CopyableCode code="update_participant_authentication" /></a></td>
     <td><CopyableCode code="update" /></td>
+    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-State"><code>State</code></a>, <a href="#parameter-InstanceId"><code>InstanceId</code></a></td>
+    <td></td>
+    <td>Instructs Connect Customer to resume the authentication process. The subsequent actions depend on the request body contents: If a code is provided: Connect retrieves the identity information from Amazon Cognito and imports it into Connect Customer Profiles. If an error is provided: The error branch of the Authenticate Customer block is executed. The API returns a success response to acknowledge the request. However, the interaction and exchange of identity information occur asynchronously after the response is returned.</td>
+</tr>
+<tr>
+    <td><a href="#associate_flow"><CopyableCode code="associate_flow" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ResourceId"><code>ResourceId</code></a>, <a href="#parameter-FlowId"><code>FlowId</code></a>, <a href="#parameter-ResourceType"><code>ResourceType</code></a></td>
+    <td></td>
+    <td>Associates a connect resource to a flow.</td>
+</tr>
+<tr>
+    <td><a href="#update_participant_role_config"><CopyableCode code="update_participant_role_config" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-contact_id"><code>contact_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ChannelConfiguration"><code>ChannelConfiguration</code></a></td>
     <td></td>
     <td>Updates timeouts for when human chat participants are to be considered idle, and when agents are automatically disconnected from a chat due to idleness. You can set four timers: Customer idle timeout Customer auto-disconnect timeout Agent idle timeout Agent auto-disconnect timeout For more information about how chat timeouts work, see Set up chat timeouts for human participants.</td>
 </tr>
 <tr>
     <td><a href="#associate_analytics_data_set"><CopyableCode code="associate_analytics_data_set" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-DataSetId"><code>DataSetId</code></a></td>
     <td></td>
     <td>Associates the specified dataset for a Connect Customer instance with the target account. You can associate only one dataset in a single call.</td>
-</tr>
-<tr>
-    <td><a href="#update_participant_authentication"><CopyableCode code="update_participant_authentication" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-State"><code>State</code></a>, <a href="#parameter-InstanceId"><code>InstanceId</code></a></td>
-    <td></td>
-    <td>Instructs Connect Customer to resume the authentication process. The subsequent actions depend on the request body contents: If a code is provided: Connect retrieves the identity information from Amazon Cognito and imports it into Connect Customer Profiles. If an error is provided: The error branch of the Authenticate Customer block is executed. The API returns a success response to acknowledge the request. However, the interaction and exchange of identity information occur asynchronously after the response is returned.</td>
 </tr>
 <tr>
     <td><a href="#delete_push_notification_registration"><CopyableCode code="delete_push_notification_registration" /></a></td>
@@ -760,33 +760,12 @@ participant_id
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="associate_flow"
+    defaultValue="disassociate_flow"
     values={[
-        { label: 'associate_flow', value: 'associate_flow' },
         { label: 'disassociate_flow', value: 'disassociate_flow' },
-        { label: 'update_participant_role_config', value: 'update_participant_role_config' },
-        { label: 'associate_analytics_data_set', value: 'associate_analytics_data_set' },
         { label: 'update_participant_authentication', value: 'update_participant_authentication' }
     ]}
 >
-<TabItem value="associate_flow">
-
-Associates a connect resource to a flow.
-
-```sql
-UPDATE aws.connect.instances
-SET 
-ResourceId = '{{ ResourceId }}',
-FlowId = '{{ FlowId }}',
-ResourceType = '{{ ResourceType }}'
-WHERE 
-instance_id = '{{ instance_id }}' --required
-AND region = '{{ region }}' --required
-AND ResourceId = '{{ ResourceId }}' --required
-AND FlowId = '{{ FlowId }}' --required
-AND ResourceType = '{{ ResourceType }}' --required;
-```
-</TabItem>
 <TabItem value="disassociate_flow">
 
 Disassociates a connect resource from a flow.
@@ -800,41 +779,6 @@ instance_id = '{{ instance_id }}' --required
 AND resource_id = '{{ resource_id }}' --required
 AND resource_type = '{{ resource_type }}' --required
 AND region = '{{ region }}' --required;
-```
-</TabItem>
-<TabItem value="update_participant_role_config">
-
-Updates timeouts for when human chat participants are to be considered idle, and when agents are automatically disconnected from a chat due to idleness. You can set four timers: Customer idle timeout Customer auto-disconnect timeout Agent idle timeout Agent auto-disconnect timeout For more information about how chat timeouts work, see Set up chat timeouts for human participants.
-
-```sql
-UPDATE aws.connect.instances
-SET 
-ChannelConfiguration = '{{ ChannelConfiguration }}'
-WHERE 
-instance_id = '{{ instance_id }}' --required
-AND contact_id = '{{ contact_id }}' --required
-AND region = '{{ region }}' --required
-AND ChannelConfiguration = '{{ ChannelConfiguration }}' --required;
-```
-</TabItem>
-<TabItem value="associate_analytics_data_set">
-
-Associates the specified dataset for a Connect Customer instance with the target account. You can associate only one dataset in a single call.
-
-```sql
-UPDATE aws.connect.instances
-SET 
-DataSetId = '{{ DataSetId }}',
-TargetAccountId = '{{ TargetAccountId }}'
-WHERE 
-instance_id = '{{ instance_id }}' --required
-AND region = '{{ region }}' --required
-AND DataSetId = '{{ DataSetId }}' --required
-RETURNING
-data_set_id,
-resource_share_arn,
-resource_share_id,
-target_account_id;
 ```
 </TabItem>
 <TabItem value="update_participant_authentication">
@@ -853,6 +797,72 @@ WHERE
 region = '{{ region }}' --required
 AND State = '{{ State }}' --required
 AND InstanceId = '{{ InstanceId }}' --required;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_flow"
+    values={[
+        { label: 'associate_flow', value: 'associate_flow' },
+        { label: 'update_participant_role_config', value: 'update_participant_role_config' },
+        { label: 'associate_analytics_data_set', value: 'associate_analytics_data_set' }
+    ]}
+>
+<TabItem value="associate_flow">
+
+Associates a connect resource to a flow.
+
+```sql
+REPLACE aws.connect.instances
+SET 
+ResourceId = '{{ ResourceId }}',
+FlowId = '{{ FlowId }}',
+ResourceType = '{{ ResourceType }}'
+WHERE 
+instance_id = '{{ instance_id }}' --required
+AND region = '{{ region }}' --required
+AND ResourceId = '{{ ResourceId }}' --required
+AND FlowId = '{{ FlowId }}' --required
+AND ResourceType = '{{ ResourceType }}' --required;
+```
+</TabItem>
+<TabItem value="update_participant_role_config">
+
+Updates timeouts for when human chat participants are to be considered idle, and when agents are automatically disconnected from a chat due to idleness. You can set four timers: Customer idle timeout Customer auto-disconnect timeout Agent idle timeout Agent auto-disconnect timeout For more information about how chat timeouts work, see Set up chat timeouts for human participants.
+
+```sql
+REPLACE aws.connect.instances
+SET 
+ChannelConfiguration = '{{ ChannelConfiguration }}'
+WHERE 
+instance_id = '{{ instance_id }}' --required
+AND contact_id = '{{ contact_id }}' --required
+AND region = '{{ region }}' --required
+AND ChannelConfiguration = '{{ ChannelConfiguration }}' --required;
+```
+</TabItem>
+<TabItem value="associate_analytics_data_set">
+
+Associates the specified dataset for a Connect Customer instance with the target account. You can associate only one dataset in a single call.
+
+```sql
+REPLACE aws.connect.instances
+SET 
+DataSetId = '{{ DataSetId }}',
+TargetAccountId = '{{ TargetAccountId }}'
+WHERE 
+instance_id = '{{ instance_id }}' --required
+AND region = '{{ region }}' --required
+AND DataSetId = '{{ DataSetId }}' --required
+RETURNING
+data_set_id,
+resource_share_arn,
+resource_share_id,
+target_account_id;
 ```
 </TabItem>
 </Tabs>

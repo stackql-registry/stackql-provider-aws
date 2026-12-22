@@ -83,7 +83,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_global_settings"><CopyableCode code="update_global_settings" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-VoiceConnector"><code>VoiceConnector</code></a></td>
     <td></td>
     <td>Updates global settings for the Amazon Chime SDK Voice Connectors in an AWS account.</td>
@@ -135,7 +135,7 @@ WHERE region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_global_settings"
@@ -148,7 +148,7 @@ WHERE region = '{{ region }}' -- required
 Updates global settings for the Amazon Chime SDK Voice Connectors in an AWS account.
 
 ```sql
-UPDATE aws.chime_sdk_voice.global_settings
+REPLACE aws.chime_sdk_voice.global_settings
 SET 
 VoiceConnector = '{{ VoiceConnector }}'
 WHERE 

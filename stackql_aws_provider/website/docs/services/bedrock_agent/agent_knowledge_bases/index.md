@@ -154,18 +154,18 @@ The following methods are available for this resource:
     <td>Lists knowledge bases associated with an agent and information about each one.</td>
 </tr>
 <tr>
-    <td><a href="#associate_agent_knowledge_base"><CopyableCode code="associate_agent_knowledge_base" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-agent_version"><code>agent_version</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-knowledgeBaseId"><code>knowledgeBaseId</code></a>, <a href="#parameter-description"><code>description</code></a></td>
-    <td></td>
-    <td>Associates a knowledge base with an agent. If a knowledge base is associated and its indexState is set to Enabled, the agent queries the knowledge base for information to augment its response to the user.</td>
-</tr>
-<tr>
     <td><a href="#disassociate_agent_knowledge_base"><CopyableCode code="disassociate_agent_knowledge_base" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-agent_version"><code>agent_version</code></a>, <a href="#parameter-knowledge_base_id"><code>knowledge_base_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Disassociates a knowledge base from an agent.</td>
+</tr>
+<tr>
+    <td><a href="#associate_agent_knowledge_base"><CopyableCode code="associate_agent_knowledge_base" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-agent_version"><code>agent_version</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-knowledgeBaseId"><code>knowledgeBaseId</code></a>, <a href="#parameter-description"><code>description</code></a></td>
+    <td></td>
+    <td>Associates a knowledge base with an agent. If a knowledge base is associated and its indexState is set to Enabled, the agent queries the knowledge base for information to augment its response to the user.</td>
 </tr>
 <tr>
     <td><a href="#update_agent_knowledge_base"><CopyableCode code="update_agent_knowledge_base" /></a></td>
@@ -266,32 +266,11 @@ AND region = '{{ region }}' -- required
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="associate_agent_knowledge_base"
+    defaultValue="disassociate_agent_knowledge_base"
     values={[
-        { label: 'associate_agent_knowledge_base', value: 'associate_agent_knowledge_base' },
         { label: 'disassociate_agent_knowledge_base', value: 'disassociate_agent_knowledge_base' }
     ]}
 >
-<TabItem value="associate_agent_knowledge_base">
-
-Associates a knowledge base with an agent. If a knowledge base is associated and its indexState is set to Enabled, the agent queries the knowledge base for information to augment its response to the user.
-
-```sql
-UPDATE aws.bedrock_agent.agent_knowledge_bases
-SET 
-knowledgeBaseId = '{{ knowledgeBaseId }}',
-description = '{{ description }}',
-knowledgeBaseState = '{{ knowledgeBaseState }}'
-WHERE 
-agent_id = '{{ agent_id }}' --required
-AND agent_version = '{{ agent_version }}' --required
-AND region = '{{ region }}' --required
-AND knowledgeBaseId = '{{ knowledgeBaseId }}' --required
-AND description = '{{ description }}' --required
-RETURNING
-agent_knowledge_base;
-```
-</TabItem>
 <TabItem value="disassociate_agent_knowledge_base">
 
 Disassociates a knowledge base from an agent.
@@ -305,6 +284,37 @@ agent_id = '{{ agent_id }}' --required
 AND agent_version = '{{ agent_version }}' --required
 AND knowledge_base_id = '{{ knowledge_base_id }}' --required
 AND region = '{{ region }}' --required;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_agent_knowledge_base"
+    values={[
+        { label: 'associate_agent_knowledge_base', value: 'associate_agent_knowledge_base' }
+    ]}
+>
+<TabItem value="associate_agent_knowledge_base">
+
+Associates a knowledge base with an agent. If a knowledge base is associated and its indexState is set to Enabled, the agent queries the knowledge base for information to augment its response to the user.
+
+```sql
+REPLACE aws.bedrock_agent.agent_knowledge_bases
+SET 
+knowledgeBaseId = '{{ knowledgeBaseId }}',
+description = '{{ description }}',
+knowledgeBaseState = '{{ knowledgeBaseState }}'
+WHERE 
+agent_id = '{{ agent_id }}' --required
+AND agent_version = '{{ agent_version }}' --required
+AND region = '{{ region }}' --required
+AND knowledgeBaseId = '{{ knowledgeBaseId }}' --required
+AND description = '{{ description }}' --required
+RETURNING
+agent_knowledge_base;
 ```
 </TabItem>
 </Tabs>

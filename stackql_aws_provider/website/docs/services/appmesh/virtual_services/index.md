@@ -172,7 +172,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_virtual_service"><CopyableCode code="update_virtual_service" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-mesh_name"><code>mesh_name</code></a>, <a href="#parameter-virtual_service_name"><code>virtual_service_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-spec"><code>spec</code></a></td>
     <td><a href="#parameter-meshOwner"><code>meshOwner</code></a></td>
     <td>Updates an existing virtual service in a specified service mesh.</td>
@@ -361,7 +361,7 @@ virtual_service
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_virtual_service"
@@ -374,7 +374,7 @@ virtual_service
 Updates an existing virtual service in a specified service mesh.
 
 ```sql
-UPDATE aws.appmesh.virtual_services
+REPLACE aws.appmesh.virtual_services
 SET 
 clientToken = '{{ clientToken }}',
 spec = '{{ spec }}'

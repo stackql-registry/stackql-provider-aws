@@ -157,7 +157,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_routing_control"><CopyableCode code="update_routing_control" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-RoutingControlArn"><code>RoutingControlArn</code></a>, <a href="#parameter-RoutingControlName"><code>RoutingControlName</code></a></td>
     <td></td>
     <td>Updates a routing control. You can only update the name of the routing control. To get or update the routing control state, see the Recovery Cluster (data plane) API actions for Amazon Route 53 Application Recovery Controller.</td>
@@ -315,7 +315,7 @@ routing_control
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_routing_control"
@@ -328,7 +328,7 @@ routing_control
 Updates a routing control. You can only update the name of the routing control. To get or update the routing control state, see the Recovery Cluster (data plane) API actions for Amazon Route 53 Application Recovery Controller.
 
 ```sql
-UPDATE aws.route53_recovery_control_config.routing_controls
+REPLACE aws.route53_recovery_control_config.routing_controls
 SET 
 RoutingControlArn = '{{ RoutingControlArn }}',
 RoutingControlName = '{{ RoutingControlName }}'

@@ -70,7 +70,7 @@ paths:
                 $ref: '#/components/schemas/AddThingToBillingGroupResponse'
       x-stackql-resource: billing_groups
       x-stackql-method: add_thing_to_billing_group
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /thing-groups/addThingToThingGroup:
     put:
       operationId: AddThingToThingGroup
@@ -102,7 +102,7 @@ paths:
                 $ref: '#/components/schemas/AddThingToThingGroupResponse'
       x-stackql-resource: thing_groups
       x-stackql-method: add_thing_to_thing_group
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /packages/{package_name}/versions/{version_name}/sbom:
     put:
       operationId: AssociateSbomWithPackageVersion
@@ -148,7 +148,7 @@ paths:
                 $ref: '#/components/schemas/AssociateSbomWithPackageVersionResponse'
       x-stackql-resource: package_versions
       x-stackql-method: associate_sbom_with_package_version
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateSbomFromPackageVersion
       description: Disassociates the selected software bill of materials (SBOM) from a specific software package version.
@@ -256,7 +256,7 @@ paths:
           description: Success
       x-stackql-resource: policies
       x-stackql-method: attach_policy
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     post:
       operationId: DetachPolicy
       description: Detaches a policy from the specified target. Because of the distributed nature of Amazon Web Services,
@@ -311,7 +311,7 @@ paths:
           description: Success
       x-stackql-resource: principal_policies
       x-stackql-method: attach_principal_policy
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DetachPrincipalPolicy
       description: 'Removes the specified policy from the specified certificate. Note: This action is deprecated and works
@@ -365,7 +365,7 @@ paths:
                 $ref: '#/components/schemas/AttachSecurityProfileResponse'
       x-stackql-resource: security_profiles
       x-stackql-method: attach_security_profile
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DetachSecurityProfile
       description: Disassociates a Device Defender security profile from a thing group or from this account. Requires permission
@@ -467,7 +467,7 @@ paths:
                 $ref: '#/components/schemas/AttachThingPrincipalResponse'
       x-stackql-resource: thing_principals
       x-stackql-method: attach_thing_principal
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DetachThingPrincipal
       description: Detaches the specified principal from the specified thing. A principal can be X.509 certificates, IAM users,
@@ -953,7 +953,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAuthorizerResponse'
       x-stackql-resource: authorizers
       x-stackql-method: update_authorizer
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /billing-groups/{billing_group_name}:
     post:
       operationId: CreateBillingGroup
@@ -1272,7 +1272,7 @@ paths:
                 $ref: '#/components/schemas/UpdateCertificateProviderResponse'
       x-stackql-resource: certificate_providers
       x-stackql-method: update_certificate_provider
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /commands/{command_id}:
     put:
       operationId: CreateCommand
@@ -1763,7 +1763,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDomainConfigurationResponse'
       x-stackql-resource: domain_configurations
       x-stackql-method: update_domain_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /dynamic-thing-groups/{thing_group_name}:
     post:
       operationId: CreateDynamicThingGroup
@@ -3245,7 +3245,7 @@ paths:
                 $ref: '#/components/schemas/UpdateRoleAliasResponse'
       x-stackql-resource: role_alias
       x-stackql-method: update_role_alias
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /audit/scheduledaudits/{scheduled_audit_name}:
     post:
       operationId: CreateScheduledAudit
@@ -3623,7 +3623,7 @@ paths:
                 $ref: '#/components/schemas/UpdateStreamResponse'
       x-stackql-resource: streams
       x-stackql-method: update_stream
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /things/{thing_name}:
     post:
       operationId: CreateThing
@@ -4068,7 +4068,7 @@ paths:
           description: Success
       x-stackql-resource: topic_rules
       x-stackql-method: replace_topic_rule
-      x-stackql-verb: REPLACE
+      x-stackql-verb: UPDATE
   /destinations:
     post:
       operationId: CreateTopicRuleDestination
@@ -4334,7 +4334,7 @@ paths:
           description: Success
       x-stackql-resource: ca_certificates
       x-stackql-method: update_ca_certificate
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /certificates/{certificate_id}:
     delete:
       operationId: DeleteCertificate
@@ -4410,7 +4410,7 @@ paths:
           description: Success
       x-stackql-resource: certificates
       x-stackql-method: update_certificate
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /command-executions/{execution_id}:
     delete:
       operationId: DeleteCommandExecution
@@ -8754,7 +8754,7 @@ paths:
                 $ref: '#/components/schemas/RemoveThingFromBillingGroupResponse'
       x-stackql-resource: billing_groups
       x-stackql-method: remove_thing_from_billing_group
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /thing-groups/removeThingFromThingGroup:
     put:
       operationId: RemoveThingFromThingGroup
@@ -8786,7 +8786,7 @@ paths:
                 $ref: '#/components/schemas/RemoveThingFromThingGroupResponse'
       x-stackql-resource: thing_groups
       x-stackql-method: remove_thing_from_thing_group
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /indices/search:
     post:
       operationId: SearchIndex
@@ -9071,7 +9071,7 @@ paths:
                 $ref: '#/components/schemas/UpdateThingGroupsForThingResponse'
       x-stackql-resource: thing_groups_for_things
       x-stackql-method: update_thing_groups_for_thing
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /security-profile-behaviors/validate:
     post:
       operationId: ValidateSecurityProfileBehaviors

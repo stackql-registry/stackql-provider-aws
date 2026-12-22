@@ -289,7 +289,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_rule"><CopyableCode code="update_rule" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a>, <a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-Function"><code>Function</code></a>, <a href="#parameter-Actions"><code>Actions</code></a>, <a href="#parameter-PublishStatus"><code>PublishStatus</code></a></td>
     <td></td>
     <td>Updates a rule for the specified Connect Customer instance. Use the Rules Function language to code conditions for the rule.</td>
@@ -570,7 +570,7 @@ rule_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_rule"
@@ -583,7 +583,7 @@ rule_id
 Updates a rule for the specified Connect Customer instance. Use the Rules Function language to code conditions for the rule.
 
 ```sql
-UPDATE aws.connect.rules
+REPLACE aws.connect.rules
 SET 
 Name = '{{ Name }}',
 Function = '{{ Function }}',

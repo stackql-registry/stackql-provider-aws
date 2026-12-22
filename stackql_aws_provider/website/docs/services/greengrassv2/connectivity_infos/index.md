@@ -88,7 +88,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_connectivity_info"><CopyableCode code="update_connectivity_info" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-thing_name"><code>thing_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-connectivityInfo"><code>connectivityInfo</code></a></td>
     <td></td>
     <td>Updates connectivity information for a Greengrass core device. Connectivity information includes endpoints and ports where client devices can connect to an MQTT broker on the core device. When a client device calls the IoT Greengrass discovery API, IoT Greengrass returns connectivity information for all of the core devices where the client device can connect. For more information, see Connect client devices to core devices in the IoT Greengrass Version 2 Developer Guide.</td>
@@ -147,7 +147,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_connectivity_info"
@@ -160,7 +160,7 @@ AND region = '{{ region }}' -- required
 Updates connectivity information for a Greengrass core device. Connectivity information includes endpoints and ports where client devices can connect to an MQTT broker on the core device. When a client device calls the IoT Greengrass discovery API, IoT Greengrass returns connectivity information for all of the core devices where the client device can connect. For more information, see Connect client devices to core devices in the IoT Greengrass Version 2 Developer Guide.
 
 ```sql
-UPDATE aws.greengrassv2.connectivity_infos
+REPLACE aws.greengrassv2.connectivity_infos
 SET 
 connectivityInfo = '{{ connectivityInfo }}'
 WHERE 

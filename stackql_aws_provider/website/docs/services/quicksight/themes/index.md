@@ -152,7 +152,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_theme"><CopyableCode code="update_theme" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-theme_id"><code>theme_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-BaseThemeId"><code>BaseThemeId</code></a></td>
     <td></td>
     <td>Updates a theme.</td>
@@ -488,7 +488,7 @@ version_arn
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_theme"
@@ -501,7 +501,7 @@ version_arn
 Updates a theme.
 
 ```sql
-UPDATE aws.quicksight.themes
+REPLACE aws.quicksight.themes
 SET 
 Name = '{{ Name }}',
 BaseThemeId = '{{ BaseThemeId }}',

@@ -141,25 +141,25 @@ The following methods are available for this resource:
     <td>Creates a channel flow, a container for processors. Processors are AWS Lambda functions that perform actions on chat messages, such as stripping out profanity. You can associate channel flows with channels, and the processors in the channel flow then take action on all messages sent to that channel. This is a developer API. Channel flows process the following items: New and updated messages Persistent and non-persistent messages The Standard message type Channel flows don't process Control or System messages. For more information about the message types provided by Chime SDK messaging, refer to Message types in the Amazon Chime developer guide.</td>
 </tr>
 <tr>
-    <td><a href="#associate_channel_flow"><CopyableCode code="associate_channel_flow" /></a></td>
+    <td><a href="#disassociate_channel_flow"><CopyableCode code="disassociate_channel_flow" /></a></td>
     <td><CopyableCode code="update" /></td>
+    <td><a href="#parameter-channel_arn"><code>channel_arn</code></a>, <a href="#parameter-channel_flow_arn"><code>channel_flow_arn</code></a>, <a href="#parameter-x-amz-chime-bearer"><code>x-amz-chime-bearer</code></a>, <a href="#parameter-region"><code>region</code></a></td>
+    <td></td>
+    <td>Disassociates a channel flow from all its channels. Once disassociated, all messages to that channel stop going through the channel flow processor. Only administrators or channel moderators can disassociate a channel flow. The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.</td>
+</tr>
+<tr>
+    <td><a href="#associate_channel_flow"><CopyableCode code="associate_channel_flow" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-channel_arn"><code>channel_arn</code></a>, <a href="#parameter-x-amz-chime-bearer"><code>x-amz-chime-bearer</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ChannelFlowArn"><code>ChannelFlowArn</code></a></td>
     <td></td>
     <td>Associates a channel flow with a channel. Once associated, all messages to that channel go through channel flow processors. To stop processing, use the DisassociateChannelFlow API. Only administrators or channel moderators can associate a channel flow. The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.</td>
 </tr>
 <tr>
     <td><a href="#update_channel_flow"><CopyableCode code="update_channel_flow" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-channel_flow_arn"><code>channel_flow_arn</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-Processors"><code>Processors</code></a>, <a href="#parameter-Name"><code>Name</code></a></td>
     <td></td>
     <td>Updates channel flow attributes. This is a developer API.</td>
-</tr>
-<tr>
-    <td><a href="#disassociate_channel_flow"><CopyableCode code="disassociate_channel_flow" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-channel_arn"><code>channel_arn</code></a>, <a href="#parameter-channel_flow_arn"><code>channel_flow_arn</code></a>, <a href="#parameter-x-amz-chime-bearer"><code>x-amz-chime-bearer</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td></td>
-    <td>Disassociates a channel flow from all its channels. Once disassociated, all messages to that channel stop going through the channel flow processor. Only administrators or channel moderators can disassociate a channel flow. The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.</td>
 </tr>
 <tr>
     <td><a href="#delete_channel_flow"><CopyableCode code="delete_channel_flow" /></a></td>
@@ -344,11 +344,36 @@ channel_flow_arn
 ## `UPDATE` examples
 
 <Tabs
+    defaultValue="disassociate_channel_flow"
+    values={[
+        { label: 'disassociate_channel_flow', value: 'disassociate_channel_flow' }
+    ]}
+>
+<TabItem value="disassociate_channel_flow">
+
+Disassociates a channel flow from all its channels. Once disassociated, all messages to that channel stop going through the channel flow processor. Only administrators or channel moderators can disassociate a channel flow. The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
+
+```sql
+UPDATE aws.chime_sdk_messaging.channel_flows
+SET 
+-- No updatable properties
+WHERE 
+channel_arn = '{{ channel_arn }}' --required
+AND channel_flow_arn = '{{ channel_flow_arn }}' --required
+AND `x-amz-chime-bearer` = '{{ x-amz-chime-bearer }}' --required
+AND region = '{{ region }}' --required;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
     defaultValue="associate_channel_flow"
     values={[
         { label: 'associate_channel_flow', value: 'associate_channel_flow' },
-        { label: 'update_channel_flow', value: 'update_channel_flow' },
-        { label: 'disassociate_channel_flow', value: 'disassociate_channel_flow' }
+        { label: 'update_channel_flow', value: 'update_channel_flow' }
     ]}
 >
 <TabItem value="associate_channel_flow">
@@ -356,7 +381,7 @@ channel_flow_arn
 Associates a channel flow with a channel. Once associated, all messages to that channel go through channel flow processors. To stop processing, use the DisassociateChannelFlow API. Only administrators or channel moderators can associate a channel flow. The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
 
 ```sql
-UPDATE aws.chime_sdk_messaging.channel_flows
+REPLACE aws.chime_sdk_messaging.channel_flows
 SET 
 ChannelFlowArn = '{{ ChannelFlowArn }}'
 WHERE 
@@ -371,7 +396,7 @@ AND ChannelFlowArn = '{{ ChannelFlowArn }}' --required;
 Updates channel flow attributes. This is a developer API.
 
 ```sql
-UPDATE aws.chime_sdk_messaging.channel_flows
+REPLACE aws.chime_sdk_messaging.channel_flows
 SET 
 Processors = '{{ Processors }}',
 Name = '{{ Name }}'
@@ -382,21 +407,6 @@ AND Processors = '{{ Processors }}' --required
 AND Name = '{{ Name }}' --required
 RETURNING
 channel_flow_arn;
-```
-</TabItem>
-<TabItem value="disassociate_channel_flow">
-
-Disassociates a channel flow from all its channels. Once disassociated, all messages to that channel stop going through the channel flow processor. Only administrators or channel moderators can disassociate a channel flow. The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
-
-```sql
-UPDATE aws.chime_sdk_messaging.channel_flows
-SET 
--- No updatable properties
-WHERE 
-channel_arn = '{{ channel_arn }}' --required
-AND channel_flow_arn = '{{ channel_flow_arn }}' --required
-AND `x-amz-chime-bearer` = '{{ x-amz-chime-bearer }}' --required
-AND region = '{{ region }}' --required;
 ```
 </TabItem>
 </Tabs>

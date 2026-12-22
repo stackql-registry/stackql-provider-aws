@@ -164,7 +164,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_media_insights_pipeline_configuration"><CopyableCode code="update_media_insights_pipeline_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-identifier"><code>identifier</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ResourceAccessRoleArn"><code>ResourceAccessRoleArn</code></a>, <a href="#parameter-Elements"><code>Elements</code></a></td>
     <td></td>
     <td>Updates the media insights pipeline's configuration settings.</td>
@@ -462,7 +462,7 @@ media_insights_pipeline
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_media_insights_pipeline_configuration"
@@ -475,7 +475,7 @@ media_insights_pipeline
 Updates the media insights pipeline's configuration settings.
 
 ```sql
-UPDATE aws.chime_sdk_media_pipelines.media_insights_pipeline_configurations
+REPLACE aws.chime_sdk_media_pipelines.media_insights_pipeline_configurations
 SET 
 ResourceAccessRoleArn = '{{ ResourceAccessRoleArn }}',
 RealTimeAlertConfiguration = '{{ RealTimeAlertConfiguration }}',

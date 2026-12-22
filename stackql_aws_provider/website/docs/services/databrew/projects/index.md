@@ -247,7 +247,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_project"><CopyableCode code="update_project" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-RoleArn"><code>RoleArn</code></a></td>
     <td></td>
     <td>Modifies the definition of an existing DataBrew project.</td>
@@ -443,7 +443,7 @@ name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_project"
@@ -456,7 +456,7 @@ name
 Modifies the definition of an existing DataBrew project.
 
 ```sql
-UPDATE aws.databrew.projects
+REPLACE aws.databrew.projects
 SET 
 Sample = '{{ Sample }}',
 RoleArn = '{{ RoleArn }}'

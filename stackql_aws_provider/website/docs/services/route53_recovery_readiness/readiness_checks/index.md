@@ -147,7 +147,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_readiness_check"><CopyableCode code="update_readiness_check" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-readiness_check_name"><code>readiness_check_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ResourceSetName"><code>ResourceSetName</code></a></td>
     <td></td>
     <td>Updates a readiness check.</td>
@@ -298,7 +298,7 @@ tags
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_readiness_check"
@@ -311,7 +311,7 @@ tags
 Updates a readiness check.
 
 ```sql
-UPDATE aws.route53_recovery_readiness.readiness_checks
+REPLACE aws.route53_recovery_readiness.readiness_checks
 SET 
 ResourceSetName = '{{ ResourceSetName }}'
 WHERE 

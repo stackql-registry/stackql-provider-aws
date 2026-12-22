@@ -146,13 +146,6 @@ The following methods are available for this resource:
     <td>Creates a browser settings resource that can be associated with a web portal. Once associated with a web portal, browser settings control how the browser will behave once a user starts a streaming session for the web portal.</td>
 </tr>
 <tr>
-    <td><a href="#associate_browser_settings"><CopyableCode code="associate_browser_settings" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-portal_arn"><code>portal_arn</code></a>, <a href="#parameter-browserSettingsArn"><code>browserSettingsArn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td></td>
-    <td>Associates a browser settings resource with a web portal.</td>
-</tr>
-<tr>
     <td><a href="#disassociate_browser_settings"><CopyableCode code="disassociate_browser_settings" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-portal_arn"><code>portal_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
@@ -165,6 +158,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-browser_settings_arn"><code>browser_settings_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates browser settings.</td>
+</tr>
+<tr>
+    <td><a href="#associate_browser_settings"><CopyableCode code="associate_browser_settings" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-portal_arn"><code>portal_arn</code></a>, <a href="#parameter-browserSettingsArn"><code>browserSettingsArn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
+    <td></td>
+    <td>Associates a browser settings resource with a web portal.</td>
 </tr>
 <tr>
     <td><a href="#delete_browser_settings"><CopyableCode code="delete_browser_settings" /></a></td>
@@ -342,30 +342,12 @@ browser_settings_arn
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="associate_browser_settings"
+    defaultValue="disassociate_browser_settings"
     values={[
-        { label: 'associate_browser_settings', value: 'associate_browser_settings' },
         { label: 'disassociate_browser_settings', value: 'disassociate_browser_settings' },
         { label: 'update_browser_settings', value: 'update_browser_settings' }
     ]}
 >
-<TabItem value="associate_browser_settings">
-
-Associates a browser settings resource with a web portal.
-
-```sql
-UPDATE aws.workspaces_web.browser_settings
-SET 
--- No updatable properties
-WHERE 
-portal_arn = '{{ portal_arn }}' --required
-AND browserSettingsArn = '{{ browserSettingsArn }}' --required
-AND region = '{{ region }}' --required
-RETURNING
-browser_settings_arn,
-portal_arn;
-```
-</TabItem>
 <TabItem value="disassociate_browser_settings">
 
 Disassociates browser settings from a web portal.
@@ -394,6 +376,34 @@ browser_settings_arn = '{{ browser_settings_arn }}' --required
 AND region = '{{ region }}' --required
 RETURNING
 browser_settings;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_browser_settings"
+    values={[
+        { label: 'associate_browser_settings', value: 'associate_browser_settings' }
+    ]}
+>
+<TabItem value="associate_browser_settings">
+
+Associates a browser settings resource with a web portal.
+
+```sql
+REPLACE aws.workspaces_web.browser_settings
+SET 
+-- No updatable properties
+WHERE 
+portal_arn = '{{ portal_arn }}' --required
+AND browserSettingsArn = '{{ browserSettingsArn }}' --required
+AND region = '{{ region }}' --required
+RETURNING
+browser_settings_arn,
+portal_arn;
 ```
 </TabItem>
 </Tabs>

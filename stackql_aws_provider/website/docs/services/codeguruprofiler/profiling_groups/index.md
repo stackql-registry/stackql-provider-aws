@@ -175,13 +175,6 @@ The following methods are available for this resource:
     <td>Add up to 2 anomaly notifications channels for a profiling group.</td>
 </tr>
 <tr>
-    <td><a href="#update_profiling_group"><CopyableCode code="update_profiling_group" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-profiling_group_name"><code>profiling_group_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-agentOrchestrationConfig"><code>agentOrchestrationConfig</code></a></td>
-    <td></td>
-    <td>Updates a profiling group.</td>
-</tr>
-<tr>
     <td><a href="#remove_notification_channel"><CopyableCode code="remove_notification_channel" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-channel_id"><code>channel_id</code></a>, <a href="#parameter-profiling_group_name"><code>profiling_group_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
@@ -194,6 +187,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-action_group"><code>action_group</code></a>, <a href="#parameter-profiling_group_name"><code>profiling_group_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-principals"><code>principals</code></a></td>
     <td></td>
     <td>Adds permissions to a profiling group's resource-based policy that are provided using an action group. If a profiling group doesn't have a resource-based policy, one is created for it using the permissions in the action group and the roles and users in the principals parameter. <code>&lt;p&gt;</code> The one supported action group that can be added is <code>&lt;code&gt;</code>agentPermission&lt;/code&gt; which grants <code>&lt;code&gt;</code>ConfigureAgent&lt;/code&gt; and <code>&lt;code&gt;</code>PostAgent&lt;/code&gt; permissions. For more information, see &lt;a href="https:​//docs.aws.amazon.com/codeguru/latest/profiler-ug/resource-based-policies.html"&gt;Resource-based policies in CodeGuru Profiler&lt;/a&gt; in the <code>&lt;i&gt;</code>Amazon CodeGuru Profiler User Guide&lt;/i&gt;, &lt;a href="https:​//docs.aws.amazon.com/codeguru/latest/profiler-api/API_ConfigureAgent.html"&gt; <code>&lt;code&gt;</code>ConfigureAgent&lt;/code&gt; &lt;/a&gt;, and &lt;a href="https:​//docs.aws.amazon.com/codeguru/latest/profiler-api/API_PostAgentProfile.html"&gt; <code>&lt;code&gt;</code>PostAgentProfile&lt;/code&gt; &lt;/a&gt;. &lt;/p&gt; <code>&lt;p&gt;</code> The first time you call <code>&lt;code&gt;</code>PutPermission&lt;/code&gt; on a profiling group, do not specify a <code>&lt;code&gt;</code>revisionId&lt;/code&gt; because it doesn't have a resource-based policy. Subsequent calls must provide a <code>&lt;code&gt;</code>revisionId&lt;/code&gt; to specify which revision of the resource-based policy to add the permissions to. &lt;/p&gt; <code>&lt;p&gt;</code> The response contains the profiling group's JSON-formatted resource policy. &lt;/p&gt;</td>
+</tr>
+<tr>
+    <td><a href="#update_profiling_group"><CopyableCode code="update_profiling_group" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-profiling_group_name"><code>profiling_group_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-agentOrchestrationConfig"><code>agentOrchestrationConfig</code></a></td>
+    <td></td>
+    <td>Updates a profiling group.</td>
 </tr>
 <tr>
     <td><a href="#delete_profiling_group"><CopyableCode code="delete_profiling_group" /></a></td>
@@ -421,7 +421,6 @@ profiling_group
     values={[
         { label: 'remove_permission', value: 'remove_permission' },
         { label: 'add_notification_channels', value: 'add_notification_channels' },
-        { label: 'update_profiling_group', value: 'update_profiling_group' },
         { label: 'remove_notification_channel', value: 'remove_notification_channel' }
     ]}
 >
@@ -459,22 +458,6 @@ RETURNING
 notification_configuration;
 ```
 </TabItem>
-<TabItem value="update_profiling_group">
-
-Updates a profiling group.
-
-```sql
-UPDATE aws.codeguruprofiler.profiling_groups
-SET 
-agentOrchestrationConfig = '{{ agentOrchestrationConfig }}'
-WHERE 
-profiling_group_name = '{{ profiling_group_name }}' --required
-AND region = '{{ region }}' --required
-AND agentOrchestrationConfig = '{{ agentOrchestrationConfig }}' --required
-RETURNING
-profiling_group;
-```
-</TabItem>
 <TabItem value="remove_notification_channel">
 
 Remove one anomaly notifications channel for a profiling group.
@@ -499,7 +482,8 @@ notification_configuration;
 <Tabs
     defaultValue="put_permission"
     values={[
-        { label: 'put_permission', value: 'put_permission' }
+        { label: 'put_permission', value: 'put_permission' },
+        { label: 'update_profiling_group', value: 'update_profiling_group' }
     ]}
 >
 <TabItem value="put_permission">
@@ -519,6 +503,22 @@ AND principals = '{{ principals }}' --required
 RETURNING
 policy,
 revision_id;
+```
+</TabItem>
+<TabItem value="update_profiling_group">
+
+Updates a profiling group.
+
+```sql
+REPLACE aws.codeguruprofiler.profiling_groups
+SET 
+agentOrchestrationConfig = '{{ agentOrchestrationConfig }}'
+WHERE 
+profiling_group_name = '{{ profiling_group_name }}' --required
+AND region = '{{ region }}' --required
+AND agentOrchestrationConfig = '{{ agentOrchestrationConfig }}' --required
+RETURNING
+profiling_group;
 ```
 </TabItem>
 </Tabs>

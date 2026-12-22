@@ -45,7 +45,7 @@ paths:
                 $ref: '#/components/schemas/AssociateAttributeGroupResponse'
       x-stackql-resource: attribute_groups
       x-stackql-method: associate_attribute_group
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateAttributeGroup
       description: Disassociates an attribute group from an application to remove the extra attributes contained in the attribute
@@ -120,7 +120,7 @@ paths:
                 $ref: '#/components/schemas/AssociateResourceResponse'
       x-stackql-resource: resources
       x-stackql-method: associate_resource
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateResource
       description: Disassociates a resource from application. Both the resource and the application can be specified either

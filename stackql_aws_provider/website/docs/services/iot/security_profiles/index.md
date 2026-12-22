@@ -171,18 +171,18 @@ The following methods are available for this resource:
     <td>Creates a Device Defender security profile. Requires permission to access the CreateSecurityProfile action.</td>
 </tr>
 <tr>
-    <td><a href="#attach_security_profile"><CopyableCode code="attach_security_profile" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-security_profile_name"><code>security_profile_name</code></a>, <a href="#parameter-securityProfileTargetArn"><code>securityProfileTargetArn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td></td>
-    <td>Associates a Device Defender security profile with a thing group or this account. Each thing group or account can have up to five security profiles associated with it. Requires permission to access the AttachSecurityProfile action.</td>
-</tr>
-<tr>
     <td><a href="#update_security_profile"><CopyableCode code="update_security_profile" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-security_profile_name"><code>security_profile_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td><a href="#parameter-expectedVersion"><code>expectedVersion</code></a></td>
     <td>Updates a Device Defender security profile. Requires permission to access the UpdateSecurityProfile action.</td>
+</tr>
+<tr>
+    <td><a href="#attach_security_profile"><CopyableCode code="attach_security_profile" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-security_profile_name"><code>security_profile_name</code></a>, <a href="#parameter-securityProfileTargetArn"><code>securityProfileTargetArn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
+    <td></td>
+    <td>Associates a Device Defender security profile with a thing group or this account. Each thing group or account can have up to five security profiles associated with it. Requires permission to access the AttachSecurityProfile action.</td>
 </tr>
 <tr>
     <td><a href="#delete_security_profile"><CopyableCode code="delete_security_profile" /></a></td>
@@ -430,26 +430,11 @@ security_profile_name
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="attach_security_profile"
+    defaultValue="update_security_profile"
     values={[
-        { label: 'attach_security_profile', value: 'attach_security_profile' },
         { label: 'update_security_profile', value: 'update_security_profile' }
     ]}
 >
-<TabItem value="attach_security_profile">
-
-Associates a Device Defender security profile with a thing group or this account. Each thing group or account can have up to five security profiles associated with it. Requires permission to access the AttachSecurityProfile action.
-
-```sql
-UPDATE aws.iot.security_profiles
-SET 
--- No updatable properties
-WHERE 
-security_profile_name = '{{ security_profile_name }}' --required
-AND securityProfileTargetArn = '{{ securityProfileTargetArn }}' --required
-AND region = '{{ region }}' --required;
-```
-</TabItem>
 <TabItem value="update_security_profile">
 
 Updates a Device Defender security profile. Requires permission to access the UpdateSecurityProfile action.
@@ -483,6 +468,31 @@ security_profile_arn,
 security_profile_description,
 security_profile_name,
 version;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="attach_security_profile"
+    values={[
+        { label: 'attach_security_profile', value: 'attach_security_profile' }
+    ]}
+>
+<TabItem value="attach_security_profile">
+
+Associates a Device Defender security profile with a thing group or this account. Each thing group or account can have up to five security profiles associated with it. Requires permission to access the AttachSecurityProfile action.
+
+```sql
+REPLACE aws.iot.security_profiles
+SET 
+-- No updatable properties
+WHERE 
+security_profile_name = '{{ security_profile_name }}' --required
+AND securityProfileTargetArn = '{{ securityProfileTargetArn }}' --required
+AND region = '{{ region }}' --required;
 ```
 </TabItem>
 </Tabs>

@@ -76,7 +76,7 @@ paths:
                 $ref: '#/components/schemas/AssociatePricingRulesOutput'
       x-stackql-resource: pricing_rules
       x-stackql-method: associate_pricing_rules
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /batch-associate-resources-to-custom-line-item:
     put:
       operationId: BatchAssociateResourcesToCustomLineItem
@@ -499,7 +499,7 @@ paths:
                 $ref: '#/components/schemas/DisassociatePricingRulesOutput'
       x-stackql-resource: pricing_rules
       x-stackql-method: disassociate_pricing_rules
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /get-billing-group-cost-report:
     post:
       operationId: GetBillingGroupCostReport
@@ -1077,7 +1077,7 @@ paths:
                 $ref: '#/components/schemas/UpdatePricingPlanOutput'
       x-stackql-resource: pricing_plans
       x-stackql-method: update_pricing_plan
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /update-pricing-rule:
     put:
       operationId: UpdatePricingRule
@@ -1113,7 +1113,7 @@ paths:
                 $ref: '#/components/schemas/UpdatePricingRuleOutput'
       x-stackql-resource: pricing_rules
       x-stackql-method: update_pricing_rule
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
 components:
   parameters:
     X-Amz-Content-Sha256:

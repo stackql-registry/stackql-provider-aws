@@ -109,7 +109,7 @@ paths:
                 $ref: '#/components/schemas/UpdateClusterResponse'
       x-stackql-resource: clusters
       x-stackql-method: update_cluster
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /controlpanel:
     post:
       operationId: CreateControlPanel
@@ -174,7 +174,7 @@ paths:
                 $ref: '#/components/schemas/UpdateControlPanelResponse'
       x-stackql-resource: control_panels
       x-stackql-method: update_control_panel
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /routingcontrol:
     post:
       operationId: CreateRoutingControl
@@ -239,7 +239,7 @@ paths:
                 $ref: '#/components/schemas/UpdateRoutingControlResponse'
       x-stackql-resource: routing_controls
       x-stackql-method: update_routing_control
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /safetyrule:
     post:
       operationId: CreateSafetyRule
@@ -303,7 +303,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSafetyRuleResponse'
       x-stackql-resource: safety_rules
       x-stackql-method: update_safety_rule
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /cluster/{cluster_arn}:
     delete:
       operationId: DeleteCluster

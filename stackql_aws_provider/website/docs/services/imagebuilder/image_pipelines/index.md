@@ -237,7 +237,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_image_pipeline"><CopyableCode code="update_image_pipeline" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-imagePipelineArn"><code>imagePipelineArn</code></a>, <a href="#parameter-infrastructureConfigurationArn"><code>infrastructureConfigurationArn</code></a>, <a href="#parameter-clientToken"><code>clientToken</code></a></td>
     <td></td>
     <td>Updates an image pipeline. Image pipelines enable you to automate the creation and distribution of images. You must specify exactly one recipe for your image, using either a containerRecipeArn or an imageRecipeArn. UpdateImagePipeline does not support selective updates for the pipeline. You must specify all of the required properties in the update request, not just the properties that have changed.</td>
@@ -481,7 +481,7 @@ request_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_image_pipeline"
@@ -494,7 +494,7 @@ request_id
 Updates an image pipeline. Image pipelines enable you to automate the creation and distribution of images. You must specify exactly one recipe for your image, using either a containerRecipeArn or an imageRecipeArn. UpdateImagePipeline does not support selective updates for the pipeline. You must specify all of the required properties in the update request, not just the properties that have changed.
 
 ```sql
-UPDATE aws.imagebuilder.image_pipelines
+REPLACE aws.imagebuilder.image_pipelines
 SET 
 imagePipelineArn = '{{ imagePipelineArn }}',
 description = '{{ description }}',

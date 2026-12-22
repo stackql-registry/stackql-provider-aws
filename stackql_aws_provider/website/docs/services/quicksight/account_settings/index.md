@@ -93,7 +93,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_account_settings"><CopyableCode code="update_account_settings" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-DefaultNamespace"><code>DefaultNamespace</code></a></td>
     <td></td>
     <td>Updates the Amazon Quick Sight settings in your Amazon Web Services account.</td>
@@ -153,7 +153,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_account_settings"
@@ -166,7 +166,7 @@ AND region = '{{ region }}' -- required
 Updates the Amazon Quick Sight settings in your Amazon Web Services account.
 
 ```sql
-UPDATE aws.quicksight.account_settings
+REPLACE aws.quicksight.account_settings
 SET 
 DefaultNamespace = '{{ DefaultNamespace }}',
 NotificationEmail = '{{ NotificationEmail }}',

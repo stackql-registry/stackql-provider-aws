@@ -425,7 +425,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSessionResponse'
       x-stackql-resource: sessions
       x-stackql-method: update_session
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /sessions/{session_identifier}:
     patch:
       operationId: EndSession

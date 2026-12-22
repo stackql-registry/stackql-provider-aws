@@ -118,7 +118,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_settings"><CopyableCode code="update_settings" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates Audit Manager settings for the current account.</td>
@@ -183,7 +183,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_settings"
@@ -196,7 +196,7 @@ AND region = '{{ region }}' -- required
 Updates Audit Manager settings for the current account.
 
 ```sql
-UPDATE aws.auditmanager.settings
+REPLACE aws.auditmanager.settings
 SET 
 snsTopic = '{{ snsTopic }}',
 defaultAssessmentReportsDestination = '{{ defaultAssessmentReportsDestination }}',

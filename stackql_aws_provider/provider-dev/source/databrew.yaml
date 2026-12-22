@@ -592,7 +592,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDatasetResponse'
       x-stackql-resource: datasets
       x-stackql-method: update_dataset
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /jobs/{name}:
     delete:
       operationId: DeleteJob
@@ -707,7 +707,7 @@ paths:
                 $ref: '#/components/schemas/UpdateProjectResponse'
       x-stackql-resource: projects
       x-stackql-method: update_project
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /recipes/{name}/recipeVersion/{recipe_version}:
     delete:
       operationId: DeleteRecipeVersion
@@ -809,7 +809,7 @@ paths:
                 $ref: '#/components/schemas/UpdateRulesetResponse'
       x-stackql-resource: rulesets
       x-stackql-method: update_ruleset
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /schedules/{name}:
     delete:
       operationId: DeleteSchedule
@@ -883,7 +883,7 @@ paths:
                 $ref: '#/components/schemas/UpdateScheduleResponse'
       x-stackql-resource: schedules
       x-stackql-method: update_schedule
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /jobs/{name}/jobRun/{run_id}:
     get:
       operationId: DescribeJobRun
@@ -969,7 +969,7 @@ paths:
                 $ref: '#/components/schemas/UpdateRecipeResponse'
       x-stackql-resource: recipes
       x-stackql-method: update_recipe
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /jobs/{name}/jobRuns:
     get:
       operationId: ListJobRuns
@@ -1368,7 +1368,7 @@ paths:
                 $ref: '#/components/schemas/UpdateProfileJobResponse'
       x-stackql-resource: jobs
       x-stackql-method: update_profile_job
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /recipeJobs/{name}:
     put:
       operationId: UpdateRecipeJob
@@ -1418,7 +1418,7 @@ paths:
                 $ref: '#/components/schemas/UpdateRecipeJobResponse'
       x-stackql-resource: jobs
       x-stackql-method: update_recipe_job
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
 components:
   parameters:
     X-Amz-Content-Sha256:

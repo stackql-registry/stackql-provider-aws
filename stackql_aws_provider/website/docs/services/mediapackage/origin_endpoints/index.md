@@ -277,7 +277,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_origin_endpoint"><CopyableCode code="update_origin_endpoint" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing OriginEndpoint.</td>
@@ -640,7 +640,7 @@ whitelist
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_origin_endpoint"
@@ -653,7 +653,7 @@ whitelist
 Updates an existing OriginEndpoint.
 
 ```sql
-UPDATE aws.mediapackage.origin_endpoints
+REPLACE aws.mediapackage.origin_endpoints
 SET 
 Authorization = '{{ Authorization }}',
 CmafPackage = '{{ CmafPackage }}',

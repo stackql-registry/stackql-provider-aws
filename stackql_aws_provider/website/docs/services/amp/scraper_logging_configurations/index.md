@@ -103,7 +103,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_scraper_logging_configuration"><CopyableCode code="update_scraper_logging_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-scraper_id"><code>scraper_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-loggingDestination"><code>loggingDestination</code></a></td>
     <td></td>
     <td>Updates the logging configuration for a Amazon Managed Service for Prometheus scraper.</td>
@@ -177,7 +177,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_scraper_logging_configuration"
@@ -190,7 +190,7 @@ AND region = '{{ region }}' -- required
 Updates the logging configuration for a Amazon Managed Service for Prometheus scraper.
 
 ```sql
-UPDATE aws.amp.scraper_logging_configurations
+REPLACE aws.amp.scraper_logging_configurations
 SET 
 loggingDestination = '{{ loggingDestination }}',
 scraperComponents = '{{ scraperComponents }}'

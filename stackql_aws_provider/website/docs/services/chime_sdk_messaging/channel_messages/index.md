@@ -200,7 +200,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_channel_message"><CopyableCode code="update_channel_message" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-channel_arn"><code>channel_arn</code></a>, <a href="#parameter-message_id"><code>message_id</code></a>, <a href="#parameter-x-amz-chime-bearer"><code>x-amz-chime-bearer</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-Content"><code>Content</code></a></td>
     <td></td>
     <td>Updates the content of a message. The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.</td>
@@ -347,7 +347,7 @@ AND `sub-channel-id` = '{{ sub-channel-id }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_channel_message"
@@ -360,7 +360,7 @@ AND `sub-channel-id` = '{{ sub-channel-id }}'
 Updates the content of a message. The x-amz-chime-bearer request header is mandatory. Use the ARN of the AppInstanceUser or AppInstanceBot that makes the API call as the value in the header.
 
 ```sql
-UPDATE aws.chime_sdk_messaging.channel_messages
+REPLACE aws.chime_sdk_messaging.channel_messages
 SET 
 Content = '{{ Content }}',
 Metadata = '{{ Metadata }}',

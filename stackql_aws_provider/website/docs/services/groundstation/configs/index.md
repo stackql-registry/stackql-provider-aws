@@ -157,7 +157,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_config"><CopyableCode code="update_config" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-config_id"><code>config_id</code></a>, <a href="#parameter-config_type"><code>config_type</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-configData"><code>configData</code></a></td>
     <td></td>
     <td>Updates the Config used when scheduling contacts. Updating a Config will not update the execution parameters for existing future contacts scheduled with this Config.</td>
@@ -365,7 +365,7 @@ config_type
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_config"
@@ -378,7 +378,7 @@ config_type
 Updates the Config used when scheduling contacts. Updating a Config will not update the execution parameters for existing future contacts scheduled with this Config.
 
 ```sql
-UPDATE aws.groundstation.configs
+REPLACE aws.groundstation.configs
 SET 
 name = '{{ name }}',
 configData = '{{ configData }}'

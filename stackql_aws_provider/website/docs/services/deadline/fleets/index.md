@@ -276,13 +276,6 @@ The following methods are available for this resource:
     <td>Creates a fleet. Fleets gather information relating to compute, or capacity, for renders within your farms. You can choose to manage your own capacity or opt to have fleets fully managed by Deadline Cloud.</td>
 </tr>
 <tr>
-    <td><a href="#associate_member_to_fleet"><CopyableCode code="associate_member_to_fleet" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-farm_id"><code>farm_id</code></a>, <a href="#parameter-fleet_id"><code>fleet_id</code></a>, <a href="#parameter-principal_id"><code>principal_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-principalType"><code>principalType</code></a>, <a href="#parameter-identityStoreId"><code>identityStoreId</code></a>, <a href="#parameter-membershipLevel"><code>membershipLevel</code></a></td>
-    <td></td>
-    <td>Assigns a fleet membership level to a member.</td>
-</tr>
-<tr>
     <td><a href="#disassociate_member_from_fleet"><CopyableCode code="disassociate_member_from_fleet" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-farm_id"><code>farm_id</code></a>, <a href="#parameter-fleet_id"><code>fleet_id</code></a>, <a href="#parameter-principal_id"><code>principal_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
@@ -295,6 +288,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-farm_id"><code>farm_id</code></a>, <a href="#parameter-fleet_id"><code>fleet_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td><a href="#parameter-X-Amz-Client-Token"><code>X-Amz-Client-Token</code></a></td>
     <td>Updates a fleet.</td>
+</tr>
+<tr>
+    <td><a href="#associate_member_to_fleet"><CopyableCode code="associate_member_to_fleet" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-farm_id"><code>farm_id</code></a>, <a href="#parameter-fleet_id"><code>fleet_id</code></a>, <a href="#parameter-principal_id"><code>principal_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-principalType"><code>principalType</code></a>, <a href="#parameter-identityStoreId"><code>identityStoreId</code></a>, <a href="#parameter-membershipLevel"><code>membershipLevel</code></a></td>
+    <td></td>
+    <td>Assigns a fleet membership level to a member.</td>
 </tr>
 <tr>
     <td><a href="#delete_fleet"><CopyableCode code="delete_fleet" /></a></td>
@@ -339,7 +339,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-principal_id">
     <td><CopyableCode code="principal_id" /></td>
     <td><code>string</code></td>
-    <td>A member's principal ID to disassociate from a fleet.</td>
+    <td>The member's principal ID to associate with a fleet.</td>
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
@@ -625,34 +625,12 @@ fleet_id
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="associate_member_to_fleet"
+    defaultValue="disassociate_member_from_fleet"
     values={[
-        { label: 'associate_member_to_fleet', value: 'associate_member_to_fleet' },
         { label: 'disassociate_member_from_fleet', value: 'disassociate_member_from_fleet' },
         { label: 'update_fleet', value: 'update_fleet' }
     ]}
 >
-<TabItem value="associate_member_to_fleet">
-
-Assigns a fleet membership level to a member.
-
-```sql
-UPDATE aws.deadline.fleets
-SET 
-principalType = '{{ principalType }}',
-identityStoreId = '{{ identityStoreId }}',
-membershipLevel = '{{ membershipLevel }}',
-identityCenterRegion = '{{ identityCenterRegion }}'
-WHERE 
-farm_id = '{{ farm_id }}' --required
-AND fleet_id = '{{ fleet_id }}' --required
-AND principal_id = '{{ principal_id }}' --required
-AND region = '{{ region }}' --required
-AND principalType = '{{ principalType }}' --required
-AND identityStoreId = '{{ identityStoreId }}' --required
-AND membershipLevel = '{{ membershipLevel }}' --required;
-```
-</TabItem>
 <TabItem value="disassociate_member_from_fleet">
 
 Disassociates a member from a fleet.
@@ -687,6 +665,38 @@ farm_id = '{{ farm_id }}' --required
 AND fleet_id = '{{ fleet_id }}' --required
 AND region = '{{ region }}' --required
 AND `X-Amz-Client-Token` = '{{ X-Amz-Client-Token}}';
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_member_to_fleet"
+    values={[
+        { label: 'associate_member_to_fleet', value: 'associate_member_to_fleet' }
+    ]}
+>
+<TabItem value="associate_member_to_fleet">
+
+Assigns a fleet membership level to a member.
+
+```sql
+REPLACE aws.deadline.fleets
+SET 
+principalType = '{{ principalType }}',
+identityStoreId = '{{ identityStoreId }}',
+membershipLevel = '{{ membershipLevel }}',
+identityCenterRegion = '{{ identityCenterRegion }}'
+WHERE 
+farm_id = '{{ farm_id }}' --required
+AND fleet_id = '{{ fleet_id }}' --required
+AND principal_id = '{{ principal_id }}' --required
+AND region = '{{ region }}' --required
+AND principalType = '{{ principalType }}' --required
+AND identityStoreId = '{{ identityStoreId }}' --required
+AND membershipLevel = '{{ membershipLevel }}' --required;
 ```
 </TabItem>
 </Tabs>

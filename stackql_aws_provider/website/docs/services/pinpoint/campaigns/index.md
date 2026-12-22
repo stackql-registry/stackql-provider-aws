@@ -242,7 +242,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_campaign"><CopyableCode code="update_campaign" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-application-id"><code>application-id</code></a>, <a href="#parameter-campaign-id"><code>campaign-id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-WriteCampaignRequest"><code>WriteCampaignRequest</code></a></td>
     <td></td>
     <td>Updates the configuration and other settings for a campaign.</td>
@@ -725,7 +725,7 @@ campaign_response
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_campaign"
@@ -738,7 +738,7 @@ campaign_response
 Updates the configuration and other settings for a campaign.
 
 ```sql
-UPDATE aws.pinpoint.campaigns
+REPLACE aws.pinpoint.campaigns
 SET 
 WriteCampaignRequest = '{{ WriteCampaignRequest }}'
 WHERE 

@@ -88,7 +88,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_connectivity_info"><CopyableCode code="update_connectivity_info" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-thing_name"><code>thing_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the connectivity information for the core. Any devices that belong to the group which has this core will receive this information in order to find the location of the core and connect to it.</td>
@@ -147,7 +147,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_connectivity_info"
@@ -160,7 +160,7 @@ AND region = '{{ region }}' -- required
 Updates the connectivity information for the core. Any devices that belong to the group which has this core will receive this information in order to find the location of the core and connect to it.
 
 ```sql
-UPDATE aws.greengrass.connectivity_infos
+REPLACE aws.greengrass.connectivity_infos
 SET 
 ConnectivityInfo = '{{ ConnectivityInfo }}'
 WHERE 

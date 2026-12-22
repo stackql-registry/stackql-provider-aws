@@ -93,7 +93,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_brand_published_version"><CopyableCode code="update_brand_published_version" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-brand_id"><code>brand_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-VersionId"><code>VersionId</code></a></td>
     <td></td>
     <td>Updates the published version of a brand.</td>
@@ -159,7 +159,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_brand_published_version"
@@ -172,7 +172,7 @@ AND region = '{{ region }}' -- required
 Updates the published version of a brand.
 
 ```sql
-UPDATE aws.quicksight.brand_published_versions
+REPLACE aws.quicksight.brand_published_versions
 SET 
 VersionId = '{{ VersionId }}'
 WHERE 

@@ -197,7 +197,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_agent_goal"><CopyableCode code="update_agent_goal" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-profile_arn"><code>profile_arn</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the pillars and title of an existing goal associated with a profile.</td>
@@ -370,7 +370,7 @@ goal
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_agent_goal"
@@ -383,7 +383,7 @@ goal
 Updates the pillars and title of an existing goal associated with a profile.
 
 ```sql
-UPDATE aws.wellarchitected.agent_goals
+REPLACE aws.wellarchitected.agent_goals
 SET 
 clientToken = '{{ clientToken }}',
 pillars = '{{ pillars }}',

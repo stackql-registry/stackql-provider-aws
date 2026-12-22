@@ -157,7 +157,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_user_profile"><CopyableCode code="update_user_profile" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain_identifier"><code>domain_identifier</code></a>, <a href="#parameter-user_identifier"><code>user_identifier</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-status"><code>status</code></a></td>
     <td></td>
     <td>Updates the specified user profile in Amazon DataZone.</td>
@@ -319,7 +319,7 @@ type_
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_user_profile"
@@ -332,7 +332,7 @@ type_
 Updates the specified user profile in Amazon DataZone.
 
 ```sql
-UPDATE aws.datazone.user_profiles
+REPLACE aws.datazone.user_profiles
 SET 
 type = '{{ type }}',
 status = '{{ status }}',

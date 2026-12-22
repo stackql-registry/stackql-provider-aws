@@ -212,7 +212,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_component_type"><CopyableCode code="update_component_type" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-workspace_id"><code>workspace_id</code></a>, <a href="#parameter-component_type_id"><code>component_type_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates information in a component type.</td>
@@ -403,7 +403,7 @@ state
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_component_type"
@@ -416,7 +416,7 @@ state
 Updates information in a component type.
 
 ```sql
-UPDATE aws.iottwinmaker.component_types
+REPLACE aws.iottwinmaker.component_types
 SET 
 isSingleton = {{ isSingleton }},
 description = '{{ description }}',

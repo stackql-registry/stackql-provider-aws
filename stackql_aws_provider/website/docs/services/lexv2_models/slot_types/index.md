@@ -197,7 +197,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_slot_type"><CopyableCode code="update_slot_type" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-slot_type_id"><code>slot_type_id</code></a>, <a href="#parameter-bot_id"><code>bot_id</code></a>, <a href="#parameter-bot_version"><code>bot_version</code></a>, <a href="#parameter-locale_id"><code>locale_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-slotTypeName"><code>slotTypeName</code></a></td>
     <td></td>
     <td>Updates the configuration of an existing slot type.</td>
@@ -431,7 +431,7 @@ value_selection_setting
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_slot_type"
@@ -444,7 +444,7 @@ value_selection_setting
 Updates the configuration of an existing slot type.
 
 ```sql
-UPDATE aws.lexv2_models.slot_types
+REPLACE aws.lexv2_models.slot_types
 SET 
 slotTypeName = '{{ slotTypeName }}',
 description = '{{ description }}',

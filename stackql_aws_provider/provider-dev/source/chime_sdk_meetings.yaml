@@ -567,7 +567,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAttendeeCapabilitiesResponse'
       x-stackql-resource: attendees
       x-stackql-method: update_attendee_capabilities
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
 components:
   parameters:
     X-Amz-Content-Sha256:

@@ -204,7 +204,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_blueprint"><CopyableCode code="update_blueprint" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-blueprint_arn"><code>blueprint_arn</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-schema"><code>schema</code></a></td>
     <td></td>
     <td>Updates an existing Amazon Bedrock Data Automation Blueprint</td>
@@ -426,7 +426,7 @@ blueprint
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_blueprint"
@@ -439,7 +439,7 @@ blueprint
 Updates an existing Amazon Bedrock Data Automation Blueprint
 
 ```sql
-UPDATE aws.bedrock_data_automation.blueprints
+REPLACE aws.bedrock_data_automation.blueprints
 SET 
 schema = '{{ schema }}',
 blueprintStage = '{{ blueprintStage }}',

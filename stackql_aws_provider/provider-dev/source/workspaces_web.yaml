@@ -42,7 +42,7 @@ paths:
                 $ref: '#/components/schemas/AssociateBrowserSettingsResponse'
       x-stackql-resource: browser_settings
       x-stackql-method: associate_browser_settings
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateBrowserSettings
       description: Disassociates browser settings from a web portal.
@@ -89,7 +89,7 @@ paths:
                 $ref: '#/components/schemas/AssociateDataProtectionSettingsResponse'
       x-stackql-resource: data_protection_settings
       x-stackql-method: associate_data_protection_settings
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateDataProtectionSettings
       description: Disassociates data protection settings from a web portal.
@@ -136,7 +136,7 @@ paths:
                 $ref: '#/components/schemas/AssociateIpAccessSettingsResponse'
       x-stackql-resource: ip_access_settings
       x-stackql-method: associate_ip_access_settings
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateIpAccessSettings
       description: Disassociates IP access settings from a web portal.
@@ -183,7 +183,7 @@ paths:
                 $ref: '#/components/schemas/AssociateNetworkSettingsResponse'
       x-stackql-resource: network_settings
       x-stackql-method: associate_network_settings
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateNetworkSettings
       description: Disassociates network settings from a web portal.
@@ -230,7 +230,7 @@ paths:
                 $ref: '#/components/schemas/AssociateSessionLoggerResponse'
       x-stackql-resource: session_loggers
       x-stackql-method: associate_session_logger
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateSessionLogger
       description: Disassociates a session logger from a portal.
@@ -277,7 +277,7 @@ paths:
                 $ref: '#/components/schemas/AssociateTrustStoreResponse'
       x-stackql-resource: trust_stores
       x-stackql-method: associate_trust_store
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateTrustStore
       description: Disassociates a trust store from a web portal.
@@ -324,7 +324,7 @@ paths:
                 $ref: '#/components/schemas/AssociateUserAccessLoggingSettingsResponse'
       x-stackql-resource: user_access_logging_settings
       x-stackql-method: associate_user_access_logging_settings
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateUserAccessLoggingSettings
       description: Disassociates user access logging settings from a web portal.
@@ -371,7 +371,7 @@ paths:
                 $ref: '#/components/schemas/AssociateUserSettingsResponse'
       x-stackql-resource: user_settings
       x-stackql-method: associate_user_settings
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
     delete:
       operationId: DisassociateUserSettings
       description: Disassociates user settings from a web portal.
@@ -1483,7 +1483,7 @@ paths:
                 $ref: '#/components/schemas/UpdatePortalResponse'
       x-stackql-resource: portals
       x-stackql-method: update_portal
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /sessionLoggers/{session_logger_arn}:
     delete:
       operationId: DeleteSessionLogger

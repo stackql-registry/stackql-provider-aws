@@ -172,7 +172,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_virtual_gateway"><CopyableCode code="update_virtual_gateway" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-mesh_name"><code>mesh_name</code></a>, <a href="#parameter-virtual_gateway_name"><code>virtual_gateway_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-spec"><code>spec</code></a></td>
     <td><a href="#parameter-meshOwner"><code>meshOwner</code></a></td>
     <td>Updates an existing virtual gateway in a specified service mesh.</td>
@@ -411,7 +411,7 @@ virtual_gateway
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_virtual_gateway"
@@ -424,7 +424,7 @@ virtual_gateway
 Updates an existing virtual gateway in a specified service mesh.
 
 ```sql
-UPDATE aws.appmesh.virtual_gateways
+REPLACE aws.appmesh.virtual_gateways
 SET 
 clientToken = '{{ clientToken }}',
 spec = '{{ spec }}'

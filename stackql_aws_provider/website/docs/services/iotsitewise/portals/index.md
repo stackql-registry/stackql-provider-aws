@@ -237,7 +237,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_portal"><CopyableCode code="update_portal" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-portal_id"><code>portal_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-portalName"><code>portalName</code></a>, <a href="#parameter-portalContactEmail"><code>portalContactEmail</code></a>, <a href="#parameter-roleArn"><code>roleArn</code></a></td>
     <td></td>
     <td>The IoT SiteWise Monitor feature will no longer be open to new customers starting November 7, 2025. If you would like to use the IoT SiteWise Monitor feature, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see IoT SiteWise Monitor availability change. Updates an IoT SiteWise Monitor portal.</td>
@@ -456,7 +456,7 @@ sso_application_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_portal"
@@ -469,7 +469,7 @@ sso_application_id
 The IoT SiteWise Monitor feature will no longer be open to new customers starting November 7, 2025. If you would like to use the IoT SiteWise Monitor feature, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see IoT SiteWise Monitor availability change. Updates an IoT SiteWise Monitor portal.
 
 ```sql
-UPDATE aws.iotsitewise.portals
+REPLACE aws.iotsitewise.portals
 SET 
 portalName = '{{ portalName }}',
 portalDescription = '{{ portalDescription }}',

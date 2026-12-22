@@ -354,14 +354,14 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_profile_job"><CopyableCode code="update_profile_job" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-OutputLocation"><code>OutputLocation</code></a>, <a href="#parameter-RoleArn"><code>RoleArn</code></a></td>
     <td></td>
     <td>Modifies the definition of an existing profile job.</td>
 </tr>
 <tr>
     <td><a href="#update_recipe_job"><CopyableCode code="update_recipe_job" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-RoleArn"><code>RoleArn</code></a></td>
     <td></td>
     <td>Modifies the definition of an existing DataBrew recipe job.</td>
@@ -754,7 +754,7 @@ name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_profile_job"
@@ -768,7 +768,7 @@ name
 Modifies the definition of an existing profile job.
 
 ```sql
-UPDATE aws.databrew.jobs
+REPLACE aws.databrew.jobs
 SET 
 Configuration = '{{ Configuration }}',
 EncryptionKeyArn = '{{ EncryptionKeyArn }}',
@@ -795,7 +795,7 @@ name;
 Modifies the definition of an existing DataBrew recipe job.
 
 ```sql
-UPDATE aws.databrew.jobs
+REPLACE aws.databrew.jobs
 SET 
 EncryptionKeyArn = '{{ EncryptionKeyArn }}',
 EncryptionMode = '{{ EncryptionMode }}',

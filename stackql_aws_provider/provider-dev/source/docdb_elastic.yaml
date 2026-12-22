@@ -270,7 +270,7 @@ paths:
                 $ref: '#/components/schemas/UpdateClusterOutput'
       x-stackql-resource: clusters
       x-stackql-method: update_cluster
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /cluster-snapshot/{snapshot_arn}:
     delete:
       operationId: DeleteClusterSnapshot

@@ -187,7 +187,7 @@ paths:
                 $ref: '#/components/schemas/UpdateRegistryResponse'
       x-stackql-resource: registries
       x-stackql-method: update_registry
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/registries/name/{registry_name}/schemas/name/{schema_name}:
     post:
       operationId: CreateSchema
@@ -327,7 +327,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSchemaResponse'
       x-stackql-resource: schemas
       x-stackql-method: update_schema
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/discoverers/id/{discoverer_id}:
     delete:
       operationId: DeleteDiscoverer
@@ -395,7 +395,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDiscovererResponse'
       x-stackql-resource: discoverers
       x-stackql-method: update_discoverer
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/policy:
     delete:
       operationId: DeleteResourcePolicy

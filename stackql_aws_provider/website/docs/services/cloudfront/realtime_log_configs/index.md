@@ -110,7 +110,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_realtime_log_config"><CopyableCode code="update_realtime_log_config" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a real-time log configuration. When you update a real-time log configuration, all the parameters are updated with the values provided in the request. You cannot update some parameters independent of others. To update a real-time log configuration: Call GetRealtimeLogConfig to get the current real-time log configuration. Locally modify the parameters in the real-time log configuration that you want to update. Call this API (UpdateRealtimeLogConfig) by providing the entire real-time log configuration, including the parameters that you modified and those that you didn't. You cannot update a real-time log configuration's Name or ARN.</td>
@@ -255,7 +255,7 @@ sampling_rate
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_realtime_log_config"
@@ -268,7 +268,7 @@ sampling_rate
 Updates a real-time log configuration. When you update a real-time log configuration, all the parameters are updated with the values provided in the request. You cannot update some parameters independent of others. To update a real-time log configuration: Call GetRealtimeLogConfig to get the current real-time log configuration. Locally modify the parameters in the real-time log configuration that you want to update. Call this API (UpdateRealtimeLogConfig) by providing the entire real-time log configuration, including the parameters that you modified and those that you didn't. You cannot update a real-time log configuration's Name or ARN.
 
 ```sql
-UPDATE aws.cloudfront.realtime_log_configs
+REPLACE aws.cloudfront.realtime_log_configs
 SET 
 EndPoints = '{{ EndPoints }}',
 Fields = '{{ Fields }}',

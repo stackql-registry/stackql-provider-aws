@@ -100,7 +100,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#associate_security_key"><CopyableCode code="associate_security_key" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>This API is in preview release for Connect Customer and is subject to change. Associates a security key to the instance.</td>
@@ -187,8 +187,7 @@ AND maxResults = '{{ maxResults }}'
 <Tabs
     defaultValue="disassociate_security_key"
     values={[
-        { label: 'disassociate_security_key', value: 'disassociate_security_key' },
-        { label: 'associate_security_key', value: 'associate_security_key' }
+        { label: 'disassociate_security_key', value: 'disassociate_security_key' }
     ]}
 >
 <TabItem value="disassociate_security_key">
@@ -206,12 +205,23 @@ AND region = '{{ region }}' --required
 AND clientToken = '{{ clientToken}}';
 ```
 </TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_security_key"
+    values={[
+        { label: 'associate_security_key', value: 'associate_security_key' }
+    ]}
+>
 <TabItem value="associate_security_key">
 
 This API is in preview release for Connect Customer and is subject to change. Associates a security key to the instance.
 
 ```sql
-UPDATE aws.connect.security_keys
+REPLACE aws.connect.security_keys
 SET 
 Key = '{{ Key }}',
 ClientToken = '{{ ClientToken }}'

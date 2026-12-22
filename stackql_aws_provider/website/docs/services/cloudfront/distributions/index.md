@@ -187,21 +187,21 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#associate_distribution_web_acl"><CopyableCode code="associate_distribution_web_acl" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-WebACLArn"><code>WebACLArn</code></a></td>
     <td><a href="#parameter-If-Match"><code>If-Match</code></a></td>
     <td>Associates the WAF web ACL with a distribution.</td>
 </tr>
 <tr>
     <td><a href="#update_distribution"><CopyableCode code="update_distribution" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-DistributionConfig"><code>DistributionConfig</code></a></td>
     <td><a href="#parameter-If-Match"><code>If-Match</code></a></td>
     <td>Updates the configuration for a CloudFront distribution. The update process includes getting the current distribution configuration, updating it to make your changes, and then submitting an UpdateDistribution request to make the updates. To update a web distribution using the CloudFront API Use GetDistributionConfig to get the current configuration, including the version identifier (ETag). Update the distribution configuration that was returned in the response. Note the following important requirements and restrictions: You must copy the ETag field value from the response. (You'll use it for the IfMatch parameter in your request.) Then, remove the ETag field from the distribution configuration. You can't change the value of CallerReference. Submit an UpdateDistribution request, providing the updated distribution configuration. The new configuration replaces the existing configuration. The values that you specify in an UpdateDistribution request are not merged into your existing configuration. Make sure to include all fields: the ones that you modified and also the ones that you didn't.</td>
 </tr>
 <tr>
     <td><a href="#disassociate_distribution_web_acl"><CopyableCode code="disassociate_distribution_web_acl" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td><a href="#parameter-If-Match"><code>If-Match</code></a></td>
     <td>Disassociates a distribution from the WAF web ACL.</td>
@@ -602,7 +602,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="associate_distribution_web_acl"
@@ -617,7 +617,7 @@ status
 Associates the WAF web ACL with a distribution.
 
 ```sql
-UPDATE aws.cloudfront.distributions
+REPLACE aws.cloudfront.distributions
 SET 
 WebACLArn = '{{ WebACLArn }}'
 WHERE 
@@ -636,7 +636,7 @@ web_acl_arn;
 Updates the configuration for a CloudFront distribution. The update process includes getting the current distribution configuration, updating it to make your changes, and then submitting an UpdateDistribution request to make the updates. To update a web distribution using the CloudFront API Use GetDistributionConfig to get the current configuration, including the version identifier (ETag). Update the distribution configuration that was returned in the response. Note the following important requirements and restrictions: You must copy the ETag field value from the response. (You'll use it for the IfMatch parameter in your request.) Then, remove the ETag field from the distribution configuration. You can't change the value of CallerReference. Submit an UpdateDistribution request, providing the updated distribution configuration. The new configuration replaces the existing configuration. The values that you specify in an UpdateDistribution request are not merged into your existing configuration. Make sure to include all fields: the ones that you modified and also the ones that you didn't.
 
 ```sql
-UPDATE aws.cloudfront.distributions
+REPLACE aws.cloudfront.distributions
 SET 
 DistributionConfig = '{{ DistributionConfig }}'
 WHERE 
@@ -662,7 +662,7 @@ status;
 Disassociates a distribution from the WAF web ACL.
 
 ```sql
-UPDATE aws.cloudfront.distributions
+REPLACE aws.cloudfront.distributions
 SET 
 -- No updatable properties
 WHERE 

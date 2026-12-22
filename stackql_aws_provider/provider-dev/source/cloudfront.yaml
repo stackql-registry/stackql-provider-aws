@@ -47,7 +47,7 @@ paths:
           description: Success
       x-stackql-resource: alias
       x-stackql-method: associate_alias
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /2020-05-31/distribution-tenant/{id}/associate-web-acl:
     put:
       operationId: AssociateDistributionTenantWebACL
@@ -86,7 +86,7 @@ paths:
                 $ref: '#/components/schemas/AssociateDistributionTenantWebACLOutputDisplay'
       x-stackql-resource: distribution_tenants
       x-stackql-method: associate_distribution_tenant_web_acl
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: AssociateDistributionTenantWebACLOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/distribution/{id}/associate-web-acl:
@@ -127,7 +127,7 @@ paths:
                 $ref: '#/components/schemas/AssociateDistributionWebACLOutputDisplay'
       x-stackql-resource: distributions
       x-stackql-method: associate_distribution_web_acl
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: AssociateDistributionWebACLOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/distribution/{primary_distribution_id}/copy:
@@ -1579,7 +1579,7 @@ paths:
                 $ref: '#/components/schemas/UpdateRealtimeLogConfigOutputDisplay'
       x-stackql-resource: realtime_log_configs
       x-stackql-method: update_realtime_log_config
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdateRealtimeLogConfigOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/response-headers-policy:
@@ -1918,7 +1918,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAnycastIpListOutputDisplay'
       x-stackql-resource: anycast_ip_lists
       x-stackql-method: update_anycast_ip_list
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdateAnycastIpListOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/cache-policy/{id}:
@@ -2020,7 +2020,7 @@ paths:
                 $ref: '#/components/schemas/UpdateCachePolicyOutputDisplay'
       x-stackql-resource: cache_policies
       x-stackql-method: update_cache_policy
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdateCachePolicyOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/origin-access-identity/cloudfront/{id}:
@@ -2130,7 +2130,7 @@ paths:
                 $ref: '#/components/schemas/UpdateConnectionFunctionOutputDisplay'
       x-stackql-resource: connection_functions
       x-stackql-method: update_connection_function
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdateConnectionFunctionOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/connection-group/{id}:
@@ -2194,7 +2194,7 @@ paths:
                 $ref: '#/components/schemas/UpdateConnectionGroupOutputDisplay'
       x-stackql-resource: connection_groups
       x-stackql-method: update_connection_group
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdateConnectionGroupOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/continuous-deployment-policy/{id}:
@@ -2288,7 +2288,7 @@ paths:
                 $ref: '#/components/schemas/UpdateContinuousDeploymentPolicyOutputDisplay'
       x-stackql-resource: continuous_deployment_policies
       x-stackql-method: update_continuous_deployment_policy
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdateContinuousDeploymentPolicyOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/distribution/{id}:
@@ -2410,7 +2410,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDistributionTenantOutputDisplay'
       x-stackql-resource: distribution_tenants
       x-stackql-method: update_distribution_tenant
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdateDistributionTenantOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/field-level-encryption/{id}:
@@ -2601,7 +2601,7 @@ paths:
                 $ref: '#/components/schemas/UpdateFunctionOutputDisplay'
       x-stackql-resource: functions
       x-stackql-method: update_function
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdateFunctionOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/key-group/{id}:
@@ -2696,7 +2696,7 @@ paths:
                 $ref: '#/components/schemas/UpdateKeyGroupOutputDisplay'
       x-stackql-resource: key_groups
       x-stackql-method: update_key_group
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdateKeyGroupOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/key-value-store/{name}:
@@ -2778,7 +2778,7 @@ paths:
                 $ref: '#/components/schemas/UpdateKeyValueStoreOutputDisplay'
       x-stackql-resource: key_value_stores
       x-stackql-method: update_key_value_store
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdateKeyValueStoreOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/origin-access-control/{id}:
@@ -2927,7 +2927,7 @@ paths:
                 $ref: '#/components/schemas/UpdateOriginRequestPolicyOutputDisplay'
       x-stackql-resource: origin_request_policies
       x-stackql-method: update_origin_request_policy
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdateOriginRequestPolicyOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/public-key/{id}:
@@ -3121,7 +3121,7 @@ paths:
                 $ref: '#/components/schemas/UpdateResponseHeadersPolicyOutputDisplay'
       x-stackql-resource: response_headers_policies
       x-stackql-method: update_response_headers_policy
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdateResponseHeadersPolicyOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/streaming-distribution/{id}:
@@ -3247,7 +3247,7 @@ paths:
                 $ref: '#/components/schemas/UpdateTrustStoreOutputDisplay'
       x-stackql-resource: trust_stores
       x-stackql-method: update_trust_store
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdateTrustStoreOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/vpc-origin/{id}:
@@ -3338,7 +3338,7 @@ paths:
                 $ref: '#/components/schemas/UpdateVpcOriginOutputDisplay'
       x-stackql-resource: vpc_origins
       x-stackql-method: update_vpc_origin
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdateVpcOriginOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/connection-function/{identifier}/describe:
@@ -3428,7 +3428,7 @@ paths:
                 $ref: '#/components/schemas/DisassociateDistributionTenantWebACLOutputDisplay'
       x-stackql-resource: distribution_tenants
       x-stackql-method: disassociate_distribution_tenant_web_acl
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: DisassociateDistributionTenantWebACLOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/distribution/{id}/disassociate-web-acl:
@@ -3458,7 +3458,7 @@ paths:
                 $ref: '#/components/schemas/DisassociateDistributionWebACLOutputDisplay'
       x-stackql-resource: distributions
       x-stackql-method: disassociate_distribution_web_acl
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: DisassociateDistributionWebACLOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/cache-policy/{id}/config:
@@ -3548,7 +3548,7 @@ paths:
                 $ref: '#/components/schemas/UpdateCloudFrontOriginAccessIdentityOutputDisplay'
       x-stackql-resource: cloud_front_origin_access_identities
       x-stackql-method: update_cloud_front_origin_access_identity
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdateCloudFrontOriginAccessIdentityOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/connection-function/{identifier}:
@@ -3695,7 +3695,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDistributionOutputDisplay'
       x-stackql-resource: distributions
       x-stackql-method: update_distribution
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdateDistributionOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/distribution-tenant/{identifier}:
@@ -3781,7 +3781,7 @@ paths:
                 $ref: '#/components/schemas/UpdateFieldLevelEncryptionConfigOutputDisplay'
       x-stackql-resource: field_level_encryption_configs
       x-stackql-method: update_field_level_encryption_config
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdateFieldLevelEncryptionConfigOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/field-level-encryption-profile/{id}/config:
@@ -3844,7 +3844,7 @@ paths:
                 $ref: '#/components/schemas/UpdateFieldLevelEncryptionProfileOutputDisplay'
       x-stackql-resource: field_level_encryption_profiles
       x-stackql-method: update_field_level_encryption_profile
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdateFieldLevelEncryptionProfileOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/distribution/{distribution_id}/invalidation/{id}:
@@ -4012,7 +4012,7 @@ paths:
                 $ref: '#/components/schemas/UpdateOriginAccessControlOutputDisplay'
       x-stackql-resource: origin_access_controls
       x-stackql-method: update_origin_access_control
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdateOriginAccessControlOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/origin-request-policy/{id}/config:
@@ -4103,7 +4103,7 @@ paths:
                 $ref: '#/components/schemas/UpdatePublicKeyOutputDisplay'
       x-stackql-resource: public_keys
       x-stackql-method: update_public_key
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdatePublicKeyOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/get-realtime-log-config:
@@ -4252,7 +4252,7 @@ paths:
                 $ref: '#/components/schemas/UpdateStreamingDistributionOutputDisplay'
       x-stackql-resource: streaming_distributions
       x-stackql-method: update_streaming_distribution
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdateStreamingDistributionOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/trust-store/{identifier}:
@@ -5305,7 +5305,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDistributionWithStagingConfigOutputDisplay'
       x-stackql-resource: distributions
       x-stackql-method: update_distribution_with_staging_config
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
       x-stackql-responseEnvelope: UpdateDistributionWithStagingConfigOutputDisplay
       x-stackql-responseObjectKey: $.line_items
   /2020-05-31/domain-association:

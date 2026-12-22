@@ -103,7 +103,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_flow_permissions"><CopyableCode code="update_flow_permissions" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-flow_id"><code>flow_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates permissions against principals on a flow.</td>
@@ -171,7 +171,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_flow_permissions"
@@ -184,7 +184,7 @@ AND region = '{{ region }}' -- required
 Updates permissions against principals on a flow.
 
 ```sql
-UPDATE aws.quicksight.flow_permissions
+REPLACE aws.quicksight.flow_permissions
 SET 
 GrantPermissions = '{{ GrantPermissions }}',
 RevokePermissions = '{{ RevokePermissions }}'

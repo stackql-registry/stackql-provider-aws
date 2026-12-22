@@ -378,7 +378,7 @@ paths:
           description: Success
       x-stackql-resource: spaces
       x-stackql-method: update_space
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /spaces/{space_id}/admins/{admin_id}:
     delete:
       operationId: DeregisterAdmin
@@ -489,7 +489,7 @@ paths:
                 $ref: '#/components/schemas/UpdateChannelOutput'
       x-stackql-resource: channels
       x-stackql-method: update_channel
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /tags/{resource_arn}:
     get:
       operationId: ListTagsForResource

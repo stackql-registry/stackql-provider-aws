@@ -90,7 +90,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#associate_approved_origin"><CopyableCode code="associate_approved_origin" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>This API is in preview release for Connect Customer and is subject to change. Associates an approved origin to an Connect Customer instance.</td>
@@ -175,8 +175,7 @@ AND maxResults = '{{ maxResults }}'
 <Tabs
     defaultValue="disassociate_approved_origin"
     values={[
-        { label: 'disassociate_approved_origin', value: 'disassociate_approved_origin' },
-        { label: 'associate_approved_origin', value: 'associate_approved_origin' }
+        { label: 'disassociate_approved_origin', value: 'disassociate_approved_origin' }
     ]}
 >
 <TabItem value="disassociate_approved_origin">
@@ -194,12 +193,23 @@ AND region = '{{ region }}' --required
 AND clientToken = '{{ clientToken}}';
 ```
 </TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_approved_origin"
+    values={[
+        { label: 'associate_approved_origin', value: 'associate_approved_origin' }
+    ]}
+>
 <TabItem value="associate_approved_origin">
 
 This API is in preview release for Connect Customer and is subject to change. Associates an approved origin to an Connect Customer instance.
 
 ```sql
-UPDATE aws.connect.approved_origins
+REPLACE aws.connect.approved_origins
 SET 
 Origin = '{{ Origin }}',
 ClientToken = '{{ ClientToken }}'

@@ -182,7 +182,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_calculated_attribute_definition"><CopyableCode code="update_calculated_attribute_definition" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain_name"><code>domain_name</code></a>, <a href="#parameter-calculated_attribute_name"><code>calculated_attribute_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an existing calculated attribute definition. When updating the Conditions, note that increasing the date range of a calculated attribute will not trigger inclusion of historical data greater than the current date range.</td>
@@ -410,7 +410,7 @@ use_historical_data
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_calculated_attribute_definition"
@@ -423,7 +423,7 @@ use_historical_data
 Updates an existing calculated attribute definition. When updating the Conditions, note that increasing the date range of a calculated attribute will not trigger inclusion of historical data greater than the current date range.
 
 ```sql
-UPDATE aws.customer_profiles.calculated_attribute_definitions
+REPLACE aws.customer_profiles.calculated_attribute_definitions
 SET 
 DisplayName = '{{ DisplayName }}',
 Description = '{{ Description }}',

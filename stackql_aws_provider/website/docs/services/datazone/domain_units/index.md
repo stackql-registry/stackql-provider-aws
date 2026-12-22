@@ -135,7 +135,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_domain_unit"><CopyableCode code="update_domain_unit" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain_identifier"><code>domain_identifier</code></a>, <a href="#parameter-identifier"><code>identifier</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the domain unit.</td>
@@ -282,7 +282,7 @@ parent_domain_unit_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_domain_unit"
@@ -295,7 +295,7 @@ parent_domain_unit_id
 Updates the domain unit.
 
 ```sql
-UPDATE aws.datazone.domain_units
+REPLACE aws.datazone.domain_units
 SET 
 description = '{{ description }}',
 name = '{{ name }}'

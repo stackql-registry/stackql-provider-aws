@@ -142,7 +142,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_app_instance"><CopyableCode code="update_app_instance" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-app_instance_arn"><code>app_instance_arn</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-Name"><code>Name</code></a>, <a href="#parameter-Metadata"><code>Metadata</code></a></td>
     <td></td>
     <td>Updates AppInstance metadata.</td>
@@ -293,7 +293,7 @@ app_instance_arn
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_app_instance"
@@ -306,7 +306,7 @@ app_instance_arn
 Updates AppInstance metadata.
 
 ```sql
-UPDATE aws.chime_sdk_identity.app_instances
+REPLACE aws.chime_sdk_identity.app_instances
 SET 
 Name = '{{ Name }}',
 Metadata = '{{ Metadata }}'

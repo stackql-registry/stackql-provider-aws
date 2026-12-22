@@ -157,7 +157,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_brand"><CopyableCode code="update_brand" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-brand_id"><code>brand_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a brand.</td>
@@ -391,7 +391,7 @@ request_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_brand"
@@ -404,7 +404,7 @@ request_id
 Updates a brand.
 
 ```sql
-UPDATE aws.quicksight.brands
+REPLACE aws.quicksight.brands
 SET 
 BrandDefinition = '{{ BrandDefinition }}'
 WHERE 

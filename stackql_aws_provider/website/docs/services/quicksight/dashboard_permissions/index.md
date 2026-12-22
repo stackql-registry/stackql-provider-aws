@@ -108,7 +108,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_dashboard_permissions"><CopyableCode code="update_dashboard_permissions" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-dashboard_id"><code>dashboard_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates read and write permissions on a dashboard.</td>
@@ -177,7 +177,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_dashboard_permissions"
@@ -190,7 +190,7 @@ AND region = '{{ region }}' -- required
 Updates read and write permissions on a dashboard.
 
 ```sql
-UPDATE aws.quicksight.dashboard_permissions
+REPLACE aws.quicksight.dashboard_permissions
 SET 
 GrantPermissions = '{{ GrantPermissions }}',
 RevokePermissions = '{{ RevokePermissions }}',

@@ -237,7 +237,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_changeset"><CopyableCode code="update_changeset" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-changeset_id"><code>changeset_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-sourceParams"><code>sourceParams</code></a>, <a href="#parameter-formatParams"><code>formatParams</code></a></td>
     <td></td>
     <td>Updates a FinSpace Changeset.</td>
@@ -420,7 +420,7 @@ dataset_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_changeset"
@@ -433,7 +433,7 @@ dataset_id
 Updates a FinSpace Changeset.
 
 ```sql
-UPDATE aws.finspace_data.changesets
+REPLACE aws.finspace_data.changesets
 SET 
 clientToken = '{{ clientToken }}',
 sourceParams = '{{ sourceParams }}',

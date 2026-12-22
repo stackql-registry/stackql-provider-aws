@@ -232,14 +232,14 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_kx_cluster_code_configuration"><CopyableCode code="update_kx_cluster_code_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-environment_id"><code>environment_id</code></a>, <a href="#parameter-cluster_name"><code>cluster_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-code"><code>code</code></a></td>
     <td></td>
     <td>Allows you to update code configuration on a running cluster. By using this API you can update the code, the initialization script path, and the command line arguments for a specific cluster. The configuration that you want to update will override any existing configurations on the cluster.</td>
 </tr>
 <tr>
     <td><a href="#update_kx_cluster_databases"><CopyableCode code="update_kx_cluster_databases" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-environment_id"><code>environment_id</code></a>, <a href="#parameter-cluster_name"><code>cluster_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-databases"><code>databases</code></a></td>
     <td></td>
     <td>Updates the databases mounted on a kdb cluster, which includes the changesetId and all the dbPaths to be cached. This API does not allow you to change a database name or add a database if you created a cluster without one. Using this API you can point a cluster to a different changeset and modify a list of partitions being cached.</td>
@@ -575,7 +575,7 @@ vpc_configuration
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_kx_cluster_code_configuration"
@@ -589,7 +589,7 @@ vpc_configuration
 Allows you to update code configuration on a running cluster. By using this API you can update the code, the initialization script path, and the command line arguments for a specific cluster. The configuration that you want to update will override any existing configurations on the cluster.
 
 ```sql
-UPDATE aws.finspace.kx_clusters
+REPLACE aws.finspace.kx_clusters
 SET 
 clientToken = '{{ clientToken }}',
 code = '{{ code }}',
@@ -608,7 +608,7 @@ AND code = '{{ code }}' --required;
 Updates the databases mounted on a kdb cluster, which includes the changesetId and all the dbPaths to be cached. This API does not allow you to change a database name or add a database if you created a cluster without one. Using this API you can point a cluster to a different changeset and modify a list of partitions being cached.
 
 ```sql
-UPDATE aws.finspace.kx_clusters
+REPLACE aws.finspace.kx_clusters
 SET 
 clientToken = '{{ clientToken }}',
 databases = '{{ databases }}',

@@ -232,7 +232,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_evaluator"><CopyableCode code="update_evaluator" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-evaluator_id"><code>evaluator_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a custom evaluator's configuration, description, or evaluation level. Built-in evaluators cannot be updated. The evaluator must not be locked for modification.</td>
@@ -471,7 +471,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_evaluator"
@@ -484,7 +484,7 @@ status
 Updates a custom evaluator's configuration, description, or evaluation level. Built-in evaluators cannot be updated. The evaluator must not be locked for modification.
 
 ```sql
-UPDATE aws.bedrock_agentcore_control.evaluators
+REPLACE aws.bedrock_agentcore_control.evaluators
 SET 
 clientToken = '{{ clientToken }}',
 description = '{{ description }}',

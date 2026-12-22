@@ -172,7 +172,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_configuration"><CopyableCode code="update_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-configuration-id"><code>configuration-id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-Data"><code>Data</code></a></td>
     <td></td>
     <td>Updates the specified configuration.</td>
@@ -342,7 +342,7 @@ name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_configuration"
@@ -355,7 +355,7 @@ name
 Updates the specified configuration.
 
 ```sql
-UPDATE aws.mq.configurations
+REPLACE aws.mq.configurations
 SET 
 Data = '{{ Data }}',
 Description = '{{ Description }}'

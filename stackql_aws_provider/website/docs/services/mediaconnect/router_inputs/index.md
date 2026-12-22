@@ -349,7 +349,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_router_input"><CopyableCode code="update_router_input" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-arn"><code>arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the configuration of an existing router input in AWS Elemental MediaConnect.</td>
@@ -691,7 +691,7 @@ router_input
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_router_input"
@@ -704,7 +704,7 @@ router_input
 Updates the configuration of an existing router input in AWS Elemental MediaConnect.
 
 ```sql
-UPDATE aws.mediaconnect.router_inputs
+REPLACE aws.mediaconnect.router_inputs
 SET 
 Name = '{{ Name }}',
 Configuration = '{{ Configuration }}',

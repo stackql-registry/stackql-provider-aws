@@ -88,7 +88,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_reveal_configuration"><CopyableCode code="update_reveal_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-configuration"><code>configuration</code></a></td>
     <td></td>
     <td>Updates the status and configuration settings for retrieving occurrences of sensitive data reported by findings.</td>
@@ -141,7 +141,7 @@ WHERE region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_reveal_configuration"
@@ -154,7 +154,7 @@ WHERE region = '{{ region }}' -- required
 Updates the status and configuration settings for retrieving occurrences of sensitive data reported by findings.
 
 ```sql
-UPDATE aws.macie2.reveal_configurations
+REPLACE aws.macie2.reveal_configurations
 SET 
 configuration = '{{ configuration }}',
 retrievalConfiguration = '{{ retrievalConfiguration }}'

@@ -346,7 +346,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_function_code"><CopyableCode code="update_function_code" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-function_name"><code>function_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a Lambda function's code. If code signing is enabled for the function, the code package must be signed by a trusted publisher. For more information, see Configuring code signing for Lambda. If the function's package type is Image, then you must specify the code package in ImageUri as the URI of a container image in the Amazon ECR registry. If the function's package type is Zip, then you must specify the deployment package as a .zip file archive. Enter the Amazon S3 bucket and key of the code .zip file location. You can also provide the function code inline using the ZipFile field. The code in the deployment package must be compatible with the target instruction set architecture of the function (x86-64 or arm64). The function's code is locked when you publish a version. You can't modify the code of a published version, only the unpublished version. For a function defined as a container image, Lambda resolves the image tag to an image digest. In Amazon ECR, if you update the image tag to a new image, Lambda does not automatically update the function.</td>
@@ -820,8 +820,7 @@ vpc_config
     defaultValue="add_permission"
     values={[
         { label: 'add_permission', value: 'add_permission' },
-        { label: 'remove_permission', value: 'remove_permission' },
-        { label: 'update_function_code', value: 'update_function_code' }
+        { label: 'remove_permission', value: 'remove_permission' }
     ]}
 >
 <TabItem value="add_permission">
@@ -868,12 +867,23 @@ AND Qualifier = '{{ Qualifier}}'
 AND RevisionId = '{{ RevisionId}}';
 ```
 </TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="update_function_code"
+    values={[
+        { label: 'update_function_code', value: 'update_function_code' }
+    ]}
+>
 <TabItem value="update_function_code">
 
 Updates a Lambda function's code. If code signing is enabled for the function, the code package must be signed by a trusted publisher. For more information, see Configuring code signing for Lambda. If the function's package type is Image, then you must specify the code package in ImageUri as the URI of a container image in the Amazon ECR registry. If the function's package type is Zip, then you must specify the deployment package as a .zip file archive. Enter the Amazon S3 bucket and key of the code .zip file location. You can also provide the function code inline using the ZipFile field. The code in the deployment package must be compatible with the target instruction set architecture of the function (x86-64 or arm64). The function's code is locked when you publish a version. You can't modify the code of a published version, only the unpublished version. For a function defined as a container image, Lambda resolves the image tag to an image digest. In Amazon ECR, if you update the image tag to a new image, Lambda does not automatically update the function.
 
 ```sql
-UPDATE aws.lambda.functions
+REPLACE aws.lambda.functions
 SET 
 ZipFile = '{{ ZipFile }}',
 S3Bucket = '{{ S3Bucket }}',

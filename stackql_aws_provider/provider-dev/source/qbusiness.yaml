@@ -232,7 +232,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSubscriptionResponse'
       x-stackql-resource: subscriptions
       x-stackql-method: update_subscription
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /applications/{application_id}/conversations:
     post:
       operationId: Chat
@@ -1383,7 +1383,7 @@ paths:
                 $ref: '#/components/schemas/UpdateApplicationResponse'
       x-stackql-resource: applications
       x-stackql-method: update_application
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /applications/{application_id}/conversations/{conversation_id}/attachments/{attachment_id}:
     delete:
       operationId: DeleteAttachment
@@ -1623,7 +1623,7 @@ paths:
                 $ref: '#/components/schemas/UpdateChatResponseConfigurationResponse'
       x-stackql-resource: chat_response_configurations
       x-stackql-method: update_chat_response_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /applications/{application_id}/conversations/{conversation_id}:
     delete:
       operationId: DeleteConversation
@@ -1805,7 +1805,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDataAccessorResponse'
       x-stackql-resource: data_accessors
       x-stackql-method: update_data_accessor
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /applications/{application_id}/indices/{index_id}/datasources/{data_source_id}:
     delete:
       operationId: DeleteDataSource
@@ -1926,7 +1926,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDataSourceResponse'
       x-stackql-resource: data_sources
       x-stackql-method: update_data_source
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /applications/{application_id}/indices/{index_id}/groups/{group_name}:
     delete:
       operationId: DeleteGroup
@@ -2106,7 +2106,7 @@ paths:
                 $ref: '#/components/schemas/UpdateIndexResponse'
       x-stackql-resource: indexes
       x-stackql-method: update_index
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /applications/{application_id}/plugins/{plugin_id}:
     delete:
       operationId: DeletePlugin
@@ -2202,7 +2202,7 @@ paths:
                 $ref: '#/components/schemas/UpdatePluginResponse'
       x-stackql-resource: plugins
       x-stackql-method: update_plugin
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /applications/{application_id}/retrievers/{retriever_id}:
     delete:
       operationId: DeleteRetriever
@@ -2294,7 +2294,7 @@ paths:
                 $ref: '#/components/schemas/UpdateRetrieverResponse'
       x-stackql-resource: retrievers
       x-stackql-method: update_retriever
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /applications/{application_id}/users/{user_id}:
     delete:
       operationId: DeleteUser
@@ -2384,7 +2384,7 @@ paths:
                 $ref: '#/components/schemas/UpdateUserResponse'
       x-stackql-resource: users
       x-stackql-method: update_user
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /applications/{application_id}/experiences/{web_experience_id}:
     delete:
       operationId: DeleteWebExperience
@@ -2490,7 +2490,7 @@ paths:
                 $ref: '#/components/schemas/UpdateWebExperienceResponse'
       x-stackql-resource: web_experiences
       x-stackql-method: update_web_experience
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /applications/{application_id}/policy/{statement_id}:
     delete:
       operationId: DisassociatePermission

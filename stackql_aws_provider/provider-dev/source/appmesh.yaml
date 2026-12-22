@@ -857,7 +857,7 @@ paths:
                 $ref: '#/components/schemas/UpdateGatewayRouteOutput'
       x-stackql-resource: gateway_routes
       x-stackql-method: update_gateway_route
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v20190125/meshes/{mesh_name}:
     delete:
       operationId: DeleteMesh
@@ -939,7 +939,7 @@ paths:
                 $ref: '#/components/schemas/UpdateMeshOutput'
       x-stackql-resource: meshes
       x-stackql-method: update_mesh
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v20190125/meshes/{mesh_name}/virtualRouter/{virtual_router_name}/routes/{route_name}:
     delete:
       operationId: DeleteRoute
@@ -1074,7 +1074,7 @@ paths:
                 $ref: '#/components/schemas/UpdateRouteOutput'
       x-stackql-resource: routes
       x-stackql-method: update_route
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v20190125/meshes/{mesh_name}/virtualGateways/{virtual_gateway_name}:
     delete:
       operationId: DeleteVirtualGateway
@@ -1192,7 +1192,7 @@ paths:
                 $ref: '#/components/schemas/UpdateVirtualGatewayOutput'
       x-stackql-resource: virtual_gateways
       x-stackql-method: update_virtual_gateway
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v20190125/meshes/{mesh_name}/virtualNodes/{virtual_node_name}:
     delete:
       operationId: DeleteVirtualNode
@@ -1310,7 +1310,7 @@ paths:
                 $ref: '#/components/schemas/UpdateVirtualNodeOutput'
       x-stackql-resource: virtual_nodes
       x-stackql-method: update_virtual_node
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v20190125/meshes/{mesh_name}/virtualRouters/{virtual_router_name}:
     delete:
       operationId: DeleteVirtualRouter
@@ -1428,7 +1428,7 @@ paths:
                 $ref: '#/components/schemas/UpdateVirtualRouterOutput'
       x-stackql-resource: virtual_routers
       x-stackql-method: update_virtual_router
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v20190125/meshes/{mesh_name}/virtualServices/{virtual_service_name}:
     delete:
       operationId: DeleteVirtualService
@@ -1545,7 +1545,7 @@ paths:
                 $ref: '#/components/schemas/UpdateVirtualServiceOutput'
       x-stackql-resource: virtual_services
       x-stackql-method: update_virtual_service
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v20190125/tags:
     get:
       operationId: ListTagsForResource
@@ -1622,7 +1622,7 @@ paths:
                 $ref: '#/components/schemas/TagResourceOutput'
       x-stackql-resource: tags
       x-stackql-method: tag_resource
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v20190125/untag:
     put:
       operationId: UntagResource
@@ -1654,7 +1654,7 @@ paths:
                 $ref: '#/components/schemas/UntagResourceOutput'
       x-stackql-resource: tags
       x-stackql-method: untag_resource
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
 components:
   parameters:
     X-Amz-Content-Sha256:

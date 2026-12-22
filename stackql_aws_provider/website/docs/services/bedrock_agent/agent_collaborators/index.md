@@ -194,25 +194,25 @@ The following methods are available for this resource:
     <td>Retrieve a list of an agent's collaborators.</td>
 </tr>
 <tr>
-    <td><a href="#update_agent_collaborator"><CopyableCode code="update_agent_collaborator" /></a></td>
+    <td><a href="#disassociate_agent_collaborator"><CopyableCode code="disassociate_agent_collaborator" /></a></td>
     <td><CopyableCode code="update" /></td>
+    <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-agent_version"><code>agent_version</code></a>, <a href="#parameter-collaborator_id"><code>collaborator_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
+    <td></td>
+    <td>Disassociates an agent collaborator.</td>
+</tr>
+<tr>
+    <td><a href="#update_agent_collaborator"><CopyableCode code="update_agent_collaborator" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-agent_version"><code>agent_version</code></a>, <a href="#parameter-collaborator_id"><code>collaborator_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-agentDescriptor"><code>agentDescriptor</code></a>, <a href="#parameter-collaboratorName"><code>collaboratorName</code></a>, <a href="#parameter-collaborationInstruction"><code>collaborationInstruction</code></a></td>
     <td></td>
     <td>Updates an agent's collaborator.</td>
 </tr>
 <tr>
     <td><a href="#associate_agent_collaborator"><CopyableCode code="associate_agent_collaborator" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-agent_version"><code>agent_version</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-agentDescriptor"><code>agentDescriptor</code></a>, <a href="#parameter-collaboratorName"><code>collaboratorName</code></a>, <a href="#parameter-collaborationInstruction"><code>collaborationInstruction</code></a></td>
     <td></td>
     <td>Makes an agent a collaborator for another agent.</td>
-</tr>
-<tr>
-    <td><a href="#disassociate_agent_collaborator"><CopyableCode code="disassociate_agent_collaborator" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-agent_version"><code>agent_version</code></a>, <a href="#parameter-collaborator_id"><code>collaborator_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td></td>
-    <td>Disassociates an agent collaborator.</td>
 </tr>
 </tbody>
 </table>
@@ -233,12 +233,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-agent_id">
     <td><CopyableCode code="agent_id" /></td>
     <td><code>string</code></td>
-    <td>An agent ID.</td>
+    <td>The agent's ID.</td>
 </tr>
 <tr id="parameter-agent_version">
     <td><CopyableCode code="agent_version" /></td>
     <td><code>string</code></td>
-    <td>The agent's version.</td>
+    <td>An agent version.</td>
 </tr>
 <tr id="parameter-collaborator_id">
     <td><CopyableCode code="collaborator_id" /></td>
@@ -314,11 +314,36 @@ AND region = '{{ region }}' -- required
 ## `UPDATE` examples
 
 <Tabs
+    defaultValue="disassociate_agent_collaborator"
+    values={[
+        { label: 'disassociate_agent_collaborator', value: 'disassociate_agent_collaborator' }
+    ]}
+>
+<TabItem value="disassociate_agent_collaborator">
+
+Disassociates an agent collaborator.
+
+```sql
+UPDATE aws.bedrock_agent.agent_collaborators
+SET 
+-- No updatable properties
+WHERE 
+agent_id = '{{ agent_id }}' --required
+AND agent_version = '{{ agent_version }}' --required
+AND collaborator_id = '{{ collaborator_id }}' --required
+AND region = '{{ region }}' --required;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
     defaultValue="update_agent_collaborator"
     values={[
         { label: 'update_agent_collaborator', value: 'update_agent_collaborator' },
-        { label: 'associate_agent_collaborator', value: 'associate_agent_collaborator' },
-        { label: 'disassociate_agent_collaborator', value: 'disassociate_agent_collaborator' }
+        { label: 'associate_agent_collaborator', value: 'associate_agent_collaborator' }
     ]}
 >
 <TabItem value="update_agent_collaborator">
@@ -326,7 +351,7 @@ AND region = '{{ region }}' -- required
 Updates an agent's collaborator.
 
 ```sql
-UPDATE aws.bedrock_agent.agent_collaborators
+REPLACE aws.bedrock_agent.agent_collaborators
 SET 
 agentDescriptor = '{{ agentDescriptor }}',
 collaboratorName = '{{ collaboratorName }}',
@@ -349,7 +374,7 @@ agent_collaborator;
 Makes an agent a collaborator for another agent.
 
 ```sql
-UPDATE aws.bedrock_agent.agent_collaborators
+REPLACE aws.bedrock_agent.agent_collaborators
 SET 
 agentDescriptor = '{{ agentDescriptor }}',
 collaboratorName = '{{ collaboratorName }}',
@@ -365,21 +390,6 @@ AND collaboratorName = '{{ collaboratorName }}' --required
 AND collaborationInstruction = '{{ collaborationInstruction }}' --required
 RETURNING
 agent_collaborator;
-```
-</TabItem>
-<TabItem value="disassociate_agent_collaborator">
-
-Disassociates an agent collaborator.
-
-```sql
-UPDATE aws.bedrock_agent.agent_collaborators
-SET 
--- No updatable properties
-WHERE 
-agent_id = '{{ agent_id }}' --required
-AND agent_version = '{{ agent_version }}' --required
-AND collaborator_id = '{{ collaborator_id }}' --required
-AND region = '{{ region }}' --required;
 ```
 </TabItem>
 </Tabs>

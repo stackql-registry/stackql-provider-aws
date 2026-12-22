@@ -126,13 +126,6 @@ The following methods are available for this resource:
     <td>Creates a trust store that can be associated with a web portal. A trust store contains certificate authority (CA) certificates. Once associated with a web portal, the browser in a streaming session will recognize certificates that have been issued using any of the CAs in the trust store. If your organization has internal websites that use certificates issued by private CAs, you should add the private CA certificate to the trust store.</td>
 </tr>
 <tr>
-    <td><a href="#associate_trust_store"><CopyableCode code="associate_trust_store" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-portal_arn"><code>portal_arn</code></a>, <a href="#parameter-trustStoreArn"><code>trustStoreArn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td></td>
-    <td>Associates a trust store with a web portal.</td>
-</tr>
-<tr>
     <td><a href="#disassociate_trust_store"><CopyableCode code="disassociate_trust_store" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-portal_arn"><code>portal_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
@@ -145,6 +138,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-trust_store_arn"><code>trust_store_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the trust store.</td>
+</tr>
+<tr>
+    <td><a href="#associate_trust_store"><CopyableCode code="associate_trust_store" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-portal_arn"><code>portal_arn</code></a>, <a href="#parameter-trustStoreArn"><code>trustStoreArn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
+    <td></td>
+    <td>Associates a trust store with a web portal.</td>
 </tr>
 <tr>
     <td><a href="#delete_trust_store"><CopyableCode code="delete_trust_store" /></a></td>
@@ -299,30 +299,12 @@ trust_store_arn
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="associate_trust_store"
+    defaultValue="disassociate_trust_store"
     values={[
-        { label: 'associate_trust_store', value: 'associate_trust_store' },
         { label: 'disassociate_trust_store', value: 'disassociate_trust_store' },
         { label: 'update_trust_store', value: 'update_trust_store' }
     ]}
 >
-<TabItem value="associate_trust_store">
-
-Associates a trust store with a web portal.
-
-```sql
-UPDATE aws.workspaces_web.trust_stores
-SET 
--- No updatable properties
-WHERE 
-portal_arn = '{{ portal_arn }}' --required
-AND trustStoreArn = '{{ trustStoreArn }}' --required
-AND region = '{{ region }}' --required
-RETURNING
-portal_arn,
-trust_store_arn;
-```
-</TabItem>
 <TabItem value="disassociate_trust_store">
 
 Disassociates a trust store from a web portal.
@@ -350,6 +332,34 @@ WHERE
 trust_store_arn = '{{ trust_store_arn }}' --required
 AND region = '{{ region }}' --required
 RETURNING
+trust_store_arn;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="associate_trust_store"
+    values={[
+        { label: 'associate_trust_store', value: 'associate_trust_store' }
+    ]}
+>
+<TabItem value="associate_trust_store">
+
+Associates a trust store with a web portal.
+
+```sql
+REPLACE aws.workspaces_web.trust_stores
+SET 
+-- No updatable properties
+WHERE 
+portal_arn = '{{ portal_arn }}' --required
+AND trustStoreArn = '{{ trustStoreArn }}' --required
+AND region = '{{ region }}' --required
+RETURNING
+portal_arn,
 trust_store_arn;
 ```
 </TabItem>

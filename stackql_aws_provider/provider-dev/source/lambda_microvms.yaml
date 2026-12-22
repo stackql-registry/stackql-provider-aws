@@ -280,7 +280,7 @@ paths:
                 $ref: '#/components/schemas/UpdateMicrovmImageResponse'
       x-stackql-resource: microvm_images
       x-stackql-method: update_microvm_image
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /2025-09-09/microvm-images/{image_identifier}/versions/{image_version}:
     delete:
       operationId: DeleteMicrovmImageVersion

@@ -48,7 +48,7 @@ paths:
                 $ref: '#/components/schemas/AssociateAssessmentReportEvidenceFolderResponse'
       x-stackql-resource: evidence_folders
       x-stackql-method: associate_assessment_report_evidence_folder
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /assessments/{assessment_id}/batchAssociateToAssessmentReport:
     put:
       operationId: BatchAssociateAssessmentReportEvidence
@@ -572,7 +572,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAssessmentResponse'
       x-stackql-resource: assessments
       x-stackql-method: update_assessment
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /assessmentFrameworks/{framework_id}:
     delete:
       operationId: DeleteAssessmentFramework
@@ -652,7 +652,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAssessmentFrameworkResponse'
       x-stackql-resource: assessment_frameworks
       x-stackql-method: update_assessment_framework
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /assessmentFrameworkShareRequests/{request_id}:
     delete:
       operationId: DeleteAssessmentFrameworkShare
@@ -713,7 +713,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAssessmentFrameworkShareResponse'
       x-stackql-resource: assessment_frameworks
       x-stackql-method: update_assessment_framework_share
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /assessments/{assessment_id}/reports/{assessment_report_id}:
     delete:
       operationId: DeleteAssessmentReport
@@ -836,7 +836,7 @@ paths:
                 $ref: '#/components/schemas/UpdateControlResponse'
       x-stackql-resource: controls
       x-stackql-method: update_control
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /account/deregisterAccount:
     post:
       operationId: DeregisterAccount
@@ -932,7 +932,7 @@ paths:
                 $ref: '#/components/schemas/DisassociateAssessmentReportEvidenceFolderResponse'
       x-stackql-resource: evidence_folders
       x-stackql-method: disassociate_assessment_report_evidence_folder
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /account/status:
     get:
       operationId: GetAccountStatus
@@ -1866,7 +1866,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAssessmentControlResponse'
       x-stackql-resource: controls
       x-stackql-method: update_assessment_control
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /assessments/{assessment_id}/controlSets/{control_set_id}/status:
     put:
       operationId: UpdateAssessmentControlSetStatus
@@ -1907,7 +1907,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAssessmentControlSetStatusResponse'
       x-stackql-resource: assessments
       x-stackql-method: update_assessment_control_set_status
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /assessments/{assessment_id}/status:
     put:
       operationId: UpdateAssessmentStatus
@@ -1939,7 +1939,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAssessmentStatusResponse'
       x-stackql-resource: assessments
       x-stackql-method: update_assessment_status
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /settings:
     put:
       operationId: UpdateSettings
@@ -1975,7 +1975,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSettingsResponse'
       x-stackql-resource: settings
       x-stackql-method: update_settings
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /assessmentReports/integrity:
     post:
       operationId: ValidateAssessmentReportIntegrity

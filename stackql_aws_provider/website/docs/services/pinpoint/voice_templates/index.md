@@ -145,7 +145,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_voice_template"><CopyableCode code="update_voice_template" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-template-name"><code>template-name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-VoiceTemplateRequest"><code>VoiceTemplateRequest</code></a></td>
     <td><a href="#parameter-create-new-version"><code>create-new-version</code></a>, <a href="#parameter-version"><code>version</code></a></td>
     <td>Updates an existing message template for messages that are sent through the voice channel.</td>
@@ -287,7 +287,7 @@ create_template_message_body
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_voice_template"
@@ -300,7 +300,7 @@ create_template_message_body
 Updates an existing message template for messages that are sent through the voice channel.
 
 ```sql
-UPDATE aws.pinpoint.voice_templates
+REPLACE aws.pinpoint.voice_templates
 SET 
 VoiceTemplateRequest = '{{ VoiceTemplateRequest }}'
 WHERE 

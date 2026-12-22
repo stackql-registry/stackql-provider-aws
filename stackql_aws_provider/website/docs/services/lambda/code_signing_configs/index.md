@@ -167,7 +167,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_code_signing_config"><CopyableCode code="update_code_signing_config" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-code_signing_config_arn"><code>code_signing_config_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Update the code signing configuration. Changes to the code signing configuration take effect the next time a user tries to deploy a code package to the function.</td>
@@ -328,7 +328,7 @@ code_signing_config
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_code_signing_config"
@@ -341,7 +341,7 @@ code_signing_config
 Update the code signing configuration. Changes to the code signing configuration take effect the next time a user tries to deploy a code package to the function.
 
 ```sql
-UPDATE aws.lambda.code_signing_configs
+REPLACE aws.lambda.code_signing_configs
 SET 
 Description = '{{ Description }}',
 AllowedPublishers = '{{ AllowedPublishers }}',

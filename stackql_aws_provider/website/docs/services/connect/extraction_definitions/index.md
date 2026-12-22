@@ -182,7 +182,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_extraction_definition"><CopyableCode code="update_extraction_definition" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-extraction_definition_id"><code>extraction_definition_id</code></a>, <a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ExtractionConfiguration"><code>ExtractionConfiguration</code></a></td>
     <td></td>
     <td>Updates an extraction definition in the specified Connect Customer instance.</td>
@@ -365,7 +365,7 @@ extraction_definition_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_extraction_definition"
@@ -378,7 +378,7 @@ extraction_definition_id
 Updates an extraction definition in the specified Connect Customer instance.
 
 ```sql
-UPDATE aws.connect.extraction_definitions
+REPLACE aws.connect.extraction_definitions
 SET 
 ClientToken = '{{ ClientToken }}',
 Name = '{{ Name }}',

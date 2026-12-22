@@ -154,7 +154,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#add_thing_to_billing_group"><CopyableCode code="add_thing_to_billing_group" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Adds a thing to a billing group. Requires permission to access the AddThingToBillingGroup action.</td>
@@ -331,8 +331,7 @@ billing_group_name
 <Tabs
     defaultValue="update_billing_group"
     values={[
-        { label: 'update_billing_group', value: 'update_billing_group' },
-        { label: 'add_thing_to_billing_group', value: 'add_thing_to_billing_group' }
+        { label: 'update_billing_group', value: 'update_billing_group' }
     ]}
 >
 <TabItem value="update_billing_group">
@@ -352,12 +351,23 @@ RETURNING
 version;
 ```
 </TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="add_thing_to_billing_group"
+    values={[
+        { label: 'add_thing_to_billing_group', value: 'add_thing_to_billing_group' }
+    ]}
+>
 <TabItem value="add_thing_to_billing_group">
 
 Adds a thing to a billing group. Requires permission to access the AddThingToBillingGroup action.
 
 ```sql
-UPDATE aws.iot.billing_groups
+REPLACE aws.iot.billing_groups
 SET 
 billingGroupName = '{{ billingGroupName }}',
 billingGroupArn = '{{ billingGroupArn }}',

@@ -147,7 +147,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_contact_list"><CopyableCode code="update_contact_list" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-contact_list_name"><code>contact_list_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates contact list metadata. This operation does a complete replacement.</td>
@@ -301,7 +301,7 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_contact_list"
@@ -314,7 +314,7 @@ SELECT
 Updates contact list metadata. This operation does a complete replacement.
 
 ```sql
-UPDATE aws.sesv2.contact_lists
+REPLACE aws.sesv2.contact_lists
 SET 
 Topics = '{{ Topics }}',
 Description = '{{ Description }}'

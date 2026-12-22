@@ -137,7 +137,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_kx_user"><CopyableCode code="update_kx_user" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-environment_id"><code>environment_id</code></a>, <a href="#parameter-user_name"><code>user_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-iamRole"><code>iamRole</code></a></td>
     <td></td>
     <td>Updates the user details. You can only update the IAM role associated with a user.</td>
@@ -305,7 +305,7 @@ user_name
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_kx_user"
@@ -318,7 +318,7 @@ user_name
 Updates the user details. You can only update the IAM role associated with a user.
 
 ```sql
-UPDATE aws.finspace.kx_users
+REPLACE aws.finspace.kx_users
 SET 
 iamRole = '{{ iamRole }}',
 clientToken = '{{ clientToken }}'

@@ -182,7 +182,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_event_trigger"><CopyableCode code="update_event_trigger" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain_name"><code>domain_name</code></a>, <a href="#parameter-event_trigger_name"><code>event_trigger_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Update the properties of an Event Trigger.</td>
@@ -382,7 +382,7 @@ tags
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_event_trigger"
@@ -395,7 +395,7 @@ tags
 Update the properties of an Event Trigger.
 
 ```sql
-UPDATE aws.customer_profiles.event_triggers
+REPLACE aws.customer_profiles.event_triggers
 SET 
 ObjectTypeName = '{{ ObjectTypeName }}',
 Description = '{{ Description }}',

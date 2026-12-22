@@ -90,7 +90,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#tag_resource"><CopyableCode code="tag_resource" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-resource_arn"><code>resource_arn</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Creates or updates a resource tag. Each tag is a label consisting of a user-defined key and value. Tags can help you manage, identify, organize, search for, and filter resources.</td>
@@ -153,8 +153,7 @@ AND region = '{{ region }}' -- required
 <Tabs
     defaultValue="untag_resource"
     values={[
-        { label: 'untag_resource', value: 'untag_resource' },
-        { label: 'tag_resource', value: 'tag_resource' }
+        { label: 'untag_resource', value: 'untag_resource' }
     ]}
 >
 <TabItem value="untag_resource">
@@ -171,12 +170,23 @@ AND region = '{{ region }}' --required
 AND TagKeys = '{{ TagKeys }}' --required;
 ```
 </TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="tag_resource"
+    values={[
+        { label: 'tag_resource', value: 'tag_resource' }
+    ]}
+>
 <TabItem value="tag_resource">
 
 Creates or updates a resource tag. Each tag is a label consisting of a user-defined key and value. Tags can help you manage, identify, organize, search for, and filter resources.
 
 ```sql
-UPDATE aws.mpa.tags
+REPLACE aws.mpa.tags
 SET 
 Tags = '{{ Tags }}'
 WHERE 

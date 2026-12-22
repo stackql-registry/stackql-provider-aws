@@ -172,7 +172,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_workflow_run"><CopyableCode code="update_workflow_run" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-workflow_definition_name"><code>workflow_definition_name</code></a>, <a href="#parameter-workflow_run_id"><code>workflow_run_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-status"><code>status</code></a></td>
     <td></td>
     <td>Updates the configuration or state of an active workflow run.</td>
@@ -344,7 +344,7 @@ workflow_run_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_workflow_run"
@@ -357,7 +357,7 @@ workflow_run_id
 Updates the configuration or state of an active workflow run.
 
 ```sql
-UPDATE aws.nova_act.workflow_runs
+REPLACE aws.nova_act.workflow_runs
 SET 
 status = '{{ status }}'
 WHERE 

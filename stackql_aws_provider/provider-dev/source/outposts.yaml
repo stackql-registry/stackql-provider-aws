@@ -968,7 +968,7 @@ paths:
                 $ref: '#/components/schemas/UpdateSiteAddressOutput'
       x-stackql-resource: site_address
       x-stackql-method: update_site_address
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /outposts/{outpost_id}/assetInstances:
     get:
       operationId: ListAssetInstances

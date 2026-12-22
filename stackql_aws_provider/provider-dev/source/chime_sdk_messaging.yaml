@@ -52,7 +52,7 @@ paths:
           description: Success
       x-stackql-resource: channel_flows
       x-stackql-method: associate_channel_flow
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /channels/{channel_arn}/memberships?operation=batch-create:
     post:
       operationId: BatchCreateChannelMembership
@@ -671,7 +671,7 @@ paths:
                 $ref: '#/components/schemas/UpdateChannelResponse'
       x-stackql-resource: channels
       x-stackql-method: update_channel
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /channels/{channel_arn}/bans/{member_arn}:
     delete:
       operationId: DeleteChannelBan
@@ -810,7 +810,7 @@ paths:
                 $ref: '#/components/schemas/UpdateChannelFlowResponse'
       x-stackql-resource: channel_flows
       x-stackql-method: update_channel_flow
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /channels/{channel_arn}/memberships/{member_arn}:
     delete:
       operationId: DeleteChannelMembership
@@ -1016,7 +1016,7 @@ paths:
                 $ref: '#/components/schemas/UpdateChannelMessageResponse'
       x-stackql-resource: channel_messages
       x-stackql-method: update_channel_message
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /channels/{channel_arn}/moderators/{channel_moderator_arn}:
     delete:
       operationId: DeleteChannelModerator
@@ -1924,7 +1924,7 @@ paths:
                 $ref: '#/components/schemas/UpdateChannelReadMarkerResponse'
       x-stackql-resource: channels
       x-stackql-method: update_channel_read_marker
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
 components:
   parameters:
     X-Amz-Content-Sha256:

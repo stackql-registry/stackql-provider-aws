@@ -531,7 +531,7 @@ paths:
                 $ref: '#/components/schemas/UpdateDatasetResponse'
       x-stackql-resource: datasets
       x-stackql-method: update_dataset
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /permission-group/{permission_group_id}:
     delete:
       operationId: DeletePermissionGroup
@@ -614,7 +614,7 @@ paths:
                 $ref: '#/components/schemas/UpdatePermissionGroupResponse'
       x-stackql-resource: permission_groups
       x-stackql-method: update_permission_group
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /user/{user_id}/disable:
     post:
       operationId: DisableUser
@@ -743,7 +743,7 @@ paths:
                 $ref: '#/components/schemas/UpdateChangesetResponse'
       x-stackql-resource: changesets
       x-stackql-method: update_changeset
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /datasets/{dataset_id}/dataviewsv2/{dataview_id}:
     get:
       operationId: GetDataView
@@ -887,7 +887,7 @@ paths:
                 $ref: '#/components/schemas/UpdateUserResponse'
       x-stackql-resource: users
       x-stackql-method: update_user
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /workingLocationV1:
     post:
       operationId: GetWorkingLocation

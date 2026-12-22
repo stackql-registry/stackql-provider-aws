@@ -184,7 +184,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_group"><CopyableCode code="update_group" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-group_name"><code>group_name</code></a>, <a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-namespace"><code>namespace</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Changes a group description.</td>
@@ -371,7 +371,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_group"
@@ -384,7 +384,7 @@ status
 Changes a group description.
 
 ```sql
-UPDATE aws.quicksight.groups
+REPLACE aws.quicksight.groups
 SET 
 Description = '{{ Description }}'
 WHERE 

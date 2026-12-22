@@ -488,7 +488,7 @@ paths:
                 $ref: '#/components/schemas/UpdateWorkspaceResponse'
       x-stackql-resource: workspaces
       x-stackql-method: update_workspace
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /workspaces/{workspace_id}/apikeys/{key_name}:
     delete:
       operationId: DeleteWorkspaceApiKey
@@ -693,7 +693,7 @@ paths:
                 $ref: '#/components/schemas/UpdateWorkspaceConfigurationResponse'
       x-stackql-resource: workspace_configurations
       x-stackql-method: update_workspace_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /workspaces/{workspace_id}/permissions:
     get:
       operationId: ListPermissions

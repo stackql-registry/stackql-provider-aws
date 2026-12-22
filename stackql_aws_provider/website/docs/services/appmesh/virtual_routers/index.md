@@ -172,7 +172,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_virtual_router"><CopyableCode code="update_virtual_router" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-mesh_name"><code>mesh_name</code></a>, <a href="#parameter-virtual_router_name"><code>virtual_router_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-spec"><code>spec</code></a></td>
     <td><a href="#parameter-meshOwner"><code>meshOwner</code></a></td>
     <td>Updates an existing virtual router in a specified service mesh.</td>
@@ -360,7 +360,7 @@ virtual_router
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_virtual_router"
@@ -373,7 +373,7 @@ virtual_router
 Updates an existing virtual router in a specified service mesh.
 
 ```sql
-UPDATE aws.appmesh.virtual_routers
+REPLACE aws.appmesh.virtual_routers
 SET 
 clientToken = '{{ clientToken }}',
 spec = '{{ spec }}'

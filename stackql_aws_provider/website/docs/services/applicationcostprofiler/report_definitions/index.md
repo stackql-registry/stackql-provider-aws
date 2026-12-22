@@ -170,7 +170,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_report_definition"><CopyableCode code="update_report_definition" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-report_id"><code>report_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-reportDescription"><code>reportDescription</code></a>, <a href="#parameter-reportFrequency"><code>reportFrequency</code></a>, <a href="#parameter-format"><code>format</code></a>, <a href="#parameter-destinationS3Location"><code>destinationS3Location</code></a></td>
     <td></td>
     <td>Updates existing report in AWS Application Cost Profiler.</td>
@@ -279,12 +279,13 @@ AND maxResults = '{{ maxResults }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_report_definition"
     values={[
-        { label: 'update_report_definition', value: 'update_report_definition' }
+        { label: 'update_report_definition', value: 'update_report_definition' },
+        { label: 'put_report_definition', value: 'put_report_definition' }
     ]}
 >
 <TabItem value="update_report_definition">
@@ -292,7 +293,7 @@ AND maxResults = '{{ maxResults }}'
 Updates existing report in AWS Application Cost Profiler.
 
 ```sql
-UPDATE aws.applicationcostprofiler.report_definitions
+REPLACE aws.applicationcostprofiler.report_definitions
 SET 
 reportDescription = '{{ reportDescription }}',
 reportFrequency = '{{ reportFrequency }}',
@@ -309,17 +310,6 @@ RETURNING
 report_id;
 ```
 </TabItem>
-</Tabs>
-
-
-## `REPLACE` examples
-
-<Tabs
-    defaultValue="put_report_definition"
-    values={[
-        { label: 'put_report_definition', value: 'put_report_definition' }
-    ]}
->
 <TabItem value="put_report_definition">
 
 Creates the report definition for a report in Application Cost Profiler.

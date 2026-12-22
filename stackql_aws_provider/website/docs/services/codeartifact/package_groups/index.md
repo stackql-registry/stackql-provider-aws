@@ -197,14 +197,14 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_package_group"><CopyableCode code="update_package_group" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain"><code>domain</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-packageGroup"><code>packageGroup</code></a></td>
     <td><a href="#parameter-domain-owner"><code>domain-owner</code></a></td>
     <td>Updates a package group. This API cannot be used to update a package group's origin configuration or pattern. To update a package group's origin configuration, use UpdatePackageGroupOriginConfiguration.</td>
 </tr>
 <tr>
     <td><a href="#update_package_group_origin_configuration"><CopyableCode code="update_package_group_origin_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain"><code>domain</code></a>, <a href="#parameter-package-group"><code>package-group</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td><a href="#parameter-domain-owner"><code>domain-owner</code></a></td>
     <td>Updates the package origin configuration for a package group. The package origin configuration determines how new versions of a package can be added to a repository. You can allow or block direct publishing of new package versions, or ingestion and retaining of new package versions from an external connection or upstream source. For more information about package group origin controls and configuration, see Package group origin controls in the CodeArtifact User Guide.</td>
@@ -397,7 +397,7 @@ package_group
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_package_group"
@@ -411,7 +411,7 @@ package_group
 Updates a package group. This API cannot be used to update a package group's origin configuration or pattern. To update a package group's origin configuration, use UpdatePackageGroupOriginConfiguration.
 
 ```sql
-UPDATE aws.codeartifact.package_groups
+REPLACE aws.codeartifact.package_groups
 SET 
 packageGroup = '{{ packageGroup }}',
 contactInfo = '{{ contactInfo }}',
@@ -430,7 +430,7 @@ package_group;
 Updates the package origin configuration for a package group. The package origin configuration determines how new versions of a package can be added to a repository. You can allow or block direct publishing of new package versions, or ingestion and retaining of new package versions from an external connection or upstream source. For more information about package group origin controls and configuration, see Package group origin controls in the CodeArtifact User Guide.
 
 ```sql
-UPDATE aws.codeartifact.package_groups
+REPLACE aws.codeartifact.package_groups
 SET 
 restrictions = '{{ restrictions }}',
 addAllowedRepositories = '{{ addAllowedRepositories }}',

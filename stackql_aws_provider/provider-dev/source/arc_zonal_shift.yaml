@@ -246,7 +246,7 @@ paths:
                 $ref: '#/components/schemas/UpdateAutoshiftObserverNotificationStatusResponse'
       x-stackql-resource: autoshift_observer_notification_status
       x-stackql-method: update_autoshift_observer_notification_status
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /managedresources/{resource_identifier}:
     get:
       operationId: GetManagedResource
@@ -310,7 +310,7 @@ paths:
                 $ref: '#/components/schemas/UpdateZonalAutoshiftConfigurationResponse'
       x-stackql-resource: zonal_autoshift_configurations
       x-stackql-method: update_zonal_autoshift_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /autoshifts:
     get:
       operationId: ListAutoshifts

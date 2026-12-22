@@ -52,7 +52,7 @@ The following methods are available for this resource:
 <tbody>
 <tr>
     <td><a href="#update_agent_status"><CopyableCode code="update_agent_status" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-taskId"><code>taskId</code></a>, <a href="#parameter-aggregateStatus"><code>aggregateStatus</code></a>, <a href="#parameter-componentStatuses"><code>componentStatuses</code></a></td>
     <td></td>
     <td>For use by AWS Ground Station Agent and shouldn't be called directly. Update the status of the agent.</td>
@@ -86,7 +86,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </tbody>
 </table>
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_agent_status"
@@ -99,7 +99,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 For use by AWS Ground Station Agent and shouldn't be called directly. Update the status of the agent.
 
 ```sql
-UPDATE aws.groundstation.agent_status
+REPLACE aws.groundstation.agent_status
 SET 
 taskId = '{{ taskId }}',
 aggregateStatus = '{{ aggregateStatus }}',

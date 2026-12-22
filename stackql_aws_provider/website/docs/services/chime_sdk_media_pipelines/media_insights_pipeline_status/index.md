@@ -52,7 +52,7 @@ The following methods are available for this resource:
 <tbody>
 <tr>
     <td><a href="#update_media_insights_pipeline_status"><CopyableCode code="update_media_insights_pipeline_status" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-identifier"><code>identifier</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-UpdateStatus"><code>UpdateStatus</code></a></td>
     <td></td>
     <td>Updates the status of a media insights pipeline.</td>
@@ -86,7 +86,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </tbody>
 </table>
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_media_insights_pipeline_status"
@@ -99,7 +99,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 Updates the status of a media insights pipeline.
 
 ```sql
-UPDATE aws.chime_sdk_media_pipelines.media_insights_pipeline_status
+REPLACE aws.chime_sdk_media_pipelines.media_insights_pipeline_status
 SET 
 UpdateStatus = '{{ UpdateStatus }}'
 WHERE 

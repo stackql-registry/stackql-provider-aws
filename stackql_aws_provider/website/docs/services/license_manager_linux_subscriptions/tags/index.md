@@ -82,18 +82,18 @@ The following methods are available for this resource:
     <td>List the metadata tags that are assigned to the specified Amazon Web Services resource.</td>
 </tr>
 <tr>
-    <td><a href="#tag_resource"><CopyableCode code="tag_resource" /></a></td>
-    <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-resource_arn"><code>resource_arn</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-tags"><code>tags</code></a></td>
-    <td></td>
-    <td>Add metadata tags to the specified Amazon Web Services resource.</td>
-</tr>
-<tr>
     <td><a href="#untag_resource"><CopyableCode code="untag_resource" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-resource_arn"><code>resource_arn</code></a>, <a href="#parameter-tagKeys"><code>tagKeys</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Remove one or more metadata tag from the specified Amazon Web Services resource.</td>
+</tr>
+<tr>
+    <td><a href="#tag_resource"><CopyableCode code="tag_resource" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-resource_arn"><code>resource_arn</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-tags"><code>tags</code></a></td>
+    <td></td>
+    <td>Add metadata tags to the specified Amazon Web Services resource.</td>
 </tr>
 </tbody>
 </table>
@@ -119,7 +119,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-resource_arn">
     <td><CopyableCode code="resource_arn" /></td>
     <td><code>string</code></td>
-    <td>The Amazon Resource Name (ARN) of the Amazon Web Services resource to remove the metadata tags from.</td>
+    <td>The Amazon Resource Name (ARN) of the Amazon Web Services resource to which to add the specified metadata tags.</td>
 </tr>
 <tr id="parameter-tagKeys">
     <td><CopyableCode code="tagKeys" /></td>
@@ -156,26 +156,11 @@ AND region = '{{ region }}' -- required
 ## `UPDATE` examples
 
 <Tabs
-    defaultValue="tag_resource"
+    defaultValue="untag_resource"
     values={[
-        { label: 'tag_resource', value: 'tag_resource' },
         { label: 'untag_resource', value: 'untag_resource' }
     ]}
 >
-<TabItem value="tag_resource">
-
-Add metadata tags to the specified Amazon Web Services resource.
-
-```sql
-UPDATE aws.license_manager_linux_subscriptions.tags
-SET 
-tags = '{{ tags }}'
-WHERE 
-resource_arn = '{{ resource_arn }}' --required
-AND region = '{{ region }}' --required
-AND tags = '{{ tags }}' --required;
-```
-</TabItem>
 <TabItem value="untag_resource">
 
 Remove one or more metadata tag from the specified Amazon Web Services resource.
@@ -188,6 +173,31 @@ WHERE
 resource_arn = '{{ resource_arn }}' --required
 AND tagKeys = '{{ tagKeys }}' --required
 AND region = '{{ region }}' --required;
+```
+</TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="tag_resource"
+    values={[
+        { label: 'tag_resource', value: 'tag_resource' }
+    ]}
+>
+<TabItem value="tag_resource">
+
+Add metadata tags to the specified Amazon Web Services resource.
+
+```sql
+REPLACE aws.license_manager_linux_subscriptions.tags
+SET 
+tags = '{{ tags }}'
+WHERE 
+resource_arn = '{{ resource_arn }}' --required
+AND region = '{{ region }}' --required
+AND tags = '{{ tags }}' --required;
 ```
 </TabItem>
 </Tabs>

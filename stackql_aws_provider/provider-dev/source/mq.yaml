@@ -402,7 +402,7 @@ paths:
                 $ref: '#/components/schemas/UpdateUserResponse'
       x-stackql-resource: users
       x-stackql-method: update_user
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/brokers/{broker-id}:
     delete:
       operationId: DeleteBroker
@@ -494,7 +494,7 @@ paths:
                 $ref: '#/components/schemas/UpdateBrokerResponse'
       x-stackql-resource: brokers
       x-stackql-method: update_broker
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/configurations/{configuration-id}:
     delete:
       operationId: DeleteConfiguration
@@ -568,7 +568,7 @@ paths:
                 $ref: '#/components/schemas/UpdateConfigurationResponse'
       x-stackql-resource: configurations
       x-stackql-method: update_configuration
-      x-stackql-verb: UPDATE
+      x-stackql-verb: REPLACE
   /v1/broker-engine-types:
     get:
       operationId: DescribeBrokerEngineTypes

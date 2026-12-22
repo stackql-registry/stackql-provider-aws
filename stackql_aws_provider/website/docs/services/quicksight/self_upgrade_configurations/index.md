@@ -93,7 +93,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_self_upgrade_configuration"><CopyableCode code="update_self_upgrade_configuration" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-namespace"><code>namespace</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-SelfUpgradeStatus"><code>SelfUpgradeStatus</code></a></td>
     <td></td>
     <td>Updates the self-upgrade configuration for a Quick account.</td>
@@ -159,7 +159,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_self_upgrade_configuration"
@@ -172,7 +172,7 @@ AND region = '{{ region }}' -- required
 Updates the self-upgrade configuration for a Quick account.
 
 ```sql
-UPDATE aws.quicksight.self_upgrade_configurations
+REPLACE aws.quicksight.self_upgrade_configurations
 SET 
 SelfUpgradeStatus = '{{ SelfUpgradeStatus }}'
 WHERE 

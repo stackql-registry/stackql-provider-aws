@@ -237,7 +237,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_job_template"><CopyableCode code="update_job_template" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Modify one of your existing job templates.</td>
@@ -794,7 +794,7 @@ job_template
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_job_template"
@@ -807,7 +807,7 @@ job_template
 Modify one of your existing job templates.
 
 ```sql
-UPDATE aws.mediaconvert.job_templates
+REPLACE aws.mediaconvert.job_templates
 SET 
 AccelerationSettings = '{{ AccelerationSettings }}',
 Category = '{{ Category }}',

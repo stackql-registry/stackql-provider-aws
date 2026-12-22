@@ -90,7 +90,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_index"><CopyableCode code="update_index" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain_name"><code>domain_name</code></a>, <a href="#parameter-index_name"><code>index_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-IndexSchema"><code>IndexSchema</code></a></td>
     <td></td>
     <td>Updates an existing OpenSearch index schema and semantic enrichment configuration. This operation allows modification of field mappings and semantic search settings for text fields. Changes to semantic enrichment configuration will apply to newly ingested documents.</td>
@@ -214,7 +214,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_index"
@@ -227,7 +227,7 @@ status
 Updates an existing OpenSearch index schema and semantic enrichment configuration. This operation allows modification of field mappings and semantic search settings for text fields. Changes to semantic enrichment configuration will apply to newly ingested documents.
 
 ```sql
-UPDATE aws.opensearch.indexes
+REPLACE aws.opensearch.indexes
 SET 
 IndexSchema = '{{ IndexSchema }}'
 WHERE 

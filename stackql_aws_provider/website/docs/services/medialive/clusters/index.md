@@ -187,7 +187,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_cluster"><CopyableCode code="update_cluster" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-cluster_id"><code>cluster_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Change the settings for a Cluster.</td>
@@ -377,7 +377,7 @@ state
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_cluster"
@@ -390,7 +390,7 @@ state
 Change the settings for a Cluster.
 
 ```sql
-UPDATE aws.medialive.clusters
+REPLACE aws.medialive.clusters
 SET 
 Name = '{{ Name }}',
 NetworkSettings = '{{ NetworkSettings }}'

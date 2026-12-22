@@ -242,7 +242,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_intent"><CopyableCode code="update_intent" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-intent_id"><code>intent_id</code></a>, <a href="#parameter-bot_id"><code>bot_id</code></a>, <a href="#parameter-bot_version"><code>bot_version</code></a>, <a href="#parameter-locale_id"><code>locale_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-intentName"><code>intentName</code></a></td>
     <td></td>
     <td>Updates the settings for an intent.</td>
@@ -1273,7 +1273,7 @@ sample_utterances
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_intent"
@@ -1286,7 +1286,7 @@ sample_utterances
 Updates the settings for an intent.
 
 ```sql
-UPDATE aws.lexv2_models.intents
+REPLACE aws.lexv2_models.intents
 SET 
 intentName = '{{ intentName }}',
 intentDisplayName = '{{ intentDisplayName }}',

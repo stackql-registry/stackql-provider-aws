@@ -181,7 +181,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#add_thing_to_thing_group"><CopyableCode code="add_thing_to_thing_group" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Adds a thing to a thing group. Requires permission to access the AddThingToThingGroup action.</td>
@@ -434,8 +434,7 @@ thing_group_name
 <Tabs
     defaultValue="update_thing_group"
     values={[
-        { label: 'update_thing_group', value: 'update_thing_group' },
-        { label: 'add_thing_to_thing_group', value: 'add_thing_to_thing_group' }
+        { label: 'update_thing_group', value: 'update_thing_group' }
     ]}
 >
 <TabItem value="update_thing_group">
@@ -455,12 +454,23 @@ RETURNING
 version;
 ```
 </TabItem>
+</Tabs>
+
+
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="add_thing_to_thing_group"
+    values={[
+        { label: 'add_thing_to_thing_group', value: 'add_thing_to_thing_group' }
+    ]}
+>
 <TabItem value="add_thing_to_thing_group">
 
 Adds a thing to a thing group. Requires permission to access the AddThingToThingGroup action.
 
 ```sql
-UPDATE aws.iot.thing_groups
+REPLACE aws.iot.thing_groups
 SET 
 thingGroupName = '{{ thingGroupName }}',
 thingGroupArn = '{{ thingGroupArn }}',

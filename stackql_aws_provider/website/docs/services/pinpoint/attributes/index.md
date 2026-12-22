@@ -52,7 +52,7 @@ The following methods are available for this resource:
 <tbody>
 <tr>
     <td><a href="#remove_attributes"><CopyableCode code="remove_attributes" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-application-id"><code>application-id</code></a>, <a href="#parameter-attribute-type"><code>attribute-type</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-UpdateAttributesRequest"><code>UpdateAttributesRequest</code></a></td>
     <td></td>
     <td>Removes one or more custom attributes, of the same attribute type, from the application. Existing endpoints still have the attributes but Amazon Pinpoint will stop capturing new or changed values for these attributes.</td>
@@ -91,7 +91,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </tbody>
 </table>
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="remove_attributes"
@@ -104,7 +104,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 Removes one or more custom attributes, of the same attribute type, from the application. Existing endpoints still have the attributes but Amazon Pinpoint will stop capturing new or changed values for these attributes.
 
 ```sql
-UPDATE aws.pinpoint.attributes
+REPLACE aws.pinpoint.attributes
 SET 
 UpdateAttributesRequest = '{{ UpdateAttributesRequest }}'
 WHERE 

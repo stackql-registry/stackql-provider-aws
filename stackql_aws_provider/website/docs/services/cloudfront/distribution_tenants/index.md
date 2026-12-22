@@ -232,21 +232,21 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#associate_distribution_tenant_web_acl"><CopyableCode code="associate_distribution_tenant_web_acl" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-WebACLArn"><code>WebACLArn</code></a></td>
     <td><a href="#parameter-If-Match"><code>If-Match</code></a></td>
     <td>Associates the WAF web ACL with a distribution tenant.</td>
 </tr>
 <tr>
     <td><a href="#update_distribution_tenant"><CopyableCode code="update_distribution_tenant" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-If-Match"><code>If-Match</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a distribution tenant.</td>
 </tr>
 <tr>
     <td><a href="#disassociate_distribution_tenant_web_acl"><CopyableCode code="disassociate_distribution_tenant_web_acl" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td><a href="#parameter-If-Match"><code>If-Match</code></a></td>
     <td>Disassociates a distribution tenant from the WAF web ACL.</td>
@@ -472,7 +472,7 @@ tags
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="associate_distribution_tenant_web_acl"
@@ -487,7 +487,7 @@ tags
 Associates the WAF web ACL with a distribution tenant.
 
 ```sql
-UPDATE aws.cloudfront.distribution_tenants
+REPLACE aws.cloudfront.distribution_tenants
 SET 
 WebACLArn = '{{ WebACLArn }}'
 WHERE 
@@ -506,7 +506,7 @@ web_acl_arn;
 Updates a distribution tenant.
 
 ```sql
-UPDATE aws.cloudfront.distribution_tenants
+REPLACE aws.cloudfront.distribution_tenants
 SET 
 DistributionId = '{{ DistributionId }}',
 Domains = '{{ Domains }}',
@@ -540,7 +540,7 @@ tags;
 Disassociates a distribution tenant from the WAF web ACL.
 
 ```sql
-UPDATE aws.cloudfront.distribution_tenants
+REPLACE aws.cloudfront.distribution_tenants
 SET 
 -- No updatable properties
 WHERE 

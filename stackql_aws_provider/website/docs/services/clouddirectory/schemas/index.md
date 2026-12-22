@@ -59,7 +59,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_schema"><CopyableCode code="update_schema" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-x-amz-data-partition"><code>x-amz-data-partition</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-Name"><code>Name</code></a></td>
     <td></td>
     <td>Updates the schema name with a new name. Only development schema names can be updated.</td>
@@ -142,7 +142,7 @@ schema_arn
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_schema"
@@ -155,7 +155,7 @@ schema_arn
 Updates the schema name with a new name. Only development schema names can be updated.
 
 ```sql
-UPDATE aws.clouddirectory.schemas
+REPLACE aws.clouddirectory.schemas
 SET 
 Name = '{{ Name }}'
 WHERE 

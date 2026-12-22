@@ -334,7 +334,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_input"><CopyableCode code="update_input" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-input_id"><code>input_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an input.</td>
@@ -706,7 +706,7 @@ input
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_input"
@@ -719,7 +719,7 @@ input
 Updates an input.
 
 ```sql
-UPDATE aws.medialive.inputs
+REPLACE aws.medialive.inputs
 SET 
 Destinations = '{{ Destinations }}',
 InputDevices = '{{ InputDevices }}',

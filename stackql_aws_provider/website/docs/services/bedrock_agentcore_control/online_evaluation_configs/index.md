@@ -242,7 +242,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_online_evaluation_config"><CopyableCode code="update_online_evaluation_config" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-online_evaluation_config_id"><code>online_evaluation_config_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates an online evaluation configuration's settings, including rules, data sources, evaluators, and execution status. Changes take effect immediately for ongoing evaluations.</td>
@@ -471,7 +471,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_online_evaluation_config"
@@ -484,7 +484,7 @@ status
 Updates an online evaluation configuration's settings, including rules, data sources, evaluators, and execution status. Changes take effect immediately for ongoing evaluations.
 
 ```sql
-UPDATE aws.bedrock_agentcore_control.online_evaluation_configs
+REPLACE aws.bedrock_agentcore_control.online_evaluation_configs
 SET 
 clientToken = '{{ clientToken }}',
 description = '{{ description }}',

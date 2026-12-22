@@ -142,14 +142,14 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_user_custom_permission"><CopyableCode code="update_user_custom_permission" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-user_name"><code>user_name</code></a>, <a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-namespace"><code>namespace</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-CustomPermissionsName"><code>CustomPermissionsName</code></a></td>
     <td></td>
     <td>Updates a custom permissions profile for a user.</td>
 </tr>
 <tr>
     <td><a href="#update_custom_permissions"><CopyableCode code="update_custom_permissions" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-custom_permissions_name"><code>custom_permissions_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a custom permissions profile.</td>
@@ -615,7 +615,7 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_user_custom_permission"
@@ -629,7 +629,7 @@ status
 Updates a custom permissions profile for a user.
 
 ```sql
-UPDATE aws.quicksight.custom_permissions
+REPLACE aws.quicksight.custom_permissions
 SET 
 CustomPermissionsName = '{{ CustomPermissionsName }}'
 WHERE 
@@ -648,7 +648,7 @@ status;
 Updates a custom permissions profile.
 
 ```sql
-UPDATE aws.quicksight.custom_permissions
+REPLACE aws.quicksight.custom_permissions
 SET 
 Capabilities = '{{ Capabilities }}',
 Governance = '{{ Governance }}'

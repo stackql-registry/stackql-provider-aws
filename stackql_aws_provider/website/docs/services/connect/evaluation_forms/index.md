@@ -299,7 +299,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_evaluation_form"><CopyableCode code="update_evaluation_form" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-evaluation_form_id"><code>evaluation_form_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-EvaluationFormVersion"><code>EvaluationFormVersion</code></a>, <a href="#parameter-Items"><code>Items</code></a></td>
     <td></td>
     <td>Updates details about a specific evaluation form version in the specified Connect Customer instance. Question and section identifiers cannot be duplicated within the same evaluation form. This operation does not support partial updates. Instead it does a full update of evaluation form content.</td>
@@ -672,7 +672,7 @@ evaluation_form_id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_evaluation_form"
@@ -685,7 +685,7 @@ evaluation_form_id
 Updates details about a specific evaluation form version in the specified Connect Customer instance. Question and section identifiers cannot be duplicated within the same evaluation form. This operation does not support partial updates. Instead it does a full update of evaluation form content.
 
 ```sql
-UPDATE aws.connect.evaluation_forms
+REPLACE aws.connect.evaluation_forms
 SET 
 EvaluationFormVersion = {{ EvaluationFormVersion }},
 CreateNewVersion = {{ CreateNewVersion }},

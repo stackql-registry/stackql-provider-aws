@@ -214,21 +214,21 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_dashboard_links"><CopyableCode code="update_dashboard_links" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-dashboard_id"><code>dashboard_id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-LinkEntities"><code>LinkEntities</code></a></td>
     <td></td>
     <td>Updates the linked analyses on a dashboard.</td>
 </tr>
 <tr>
     <td><a href="#update_dashboard_published_version"><CopyableCode code="update_dashboard_published_version" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-dashboard_id"><code>dashboard_id</code></a>, <a href="#parameter-version_number"><code>version_number</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates the published version of a dashboard.</td>
 </tr>
 <tr>
     <td><a href="#update_dashboard"><CopyableCode code="update_dashboard" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-aws_account_id"><code>aws_account_id</code></a>, <a href="#parameter-dashboard_id"><code>dashboard_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a dashboard in an Amazon Web Services account. Updating a Dashboard creates a new dashboard version but does not immediately publish the new version. You can update the published version of a dashboard by using the UpdateDashboardPublishedVersion API operation.</td>
@@ -757,7 +757,7 @@ version_arn
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_dashboard_links"
@@ -772,7 +772,7 @@ version_arn
 Updates the linked analyses on a dashboard.
 
 ```sql
-UPDATE aws.quicksight.dashboards
+REPLACE aws.quicksight.dashboards
 SET 
 LinkEntities = '{{ LinkEntities }}'
 WHERE 
@@ -792,7 +792,7 @@ status;
 Updates the published version of a dashboard.
 
 ```sql
-UPDATE aws.quicksight.dashboards
+REPLACE aws.quicksight.dashboards
 SET 
 -- No updatable properties
 WHERE 
@@ -812,7 +812,7 @@ status;
 Updates a dashboard in an Amazon Web Services account. Updating a Dashboard creates a new dashboard version but does not immediately publish the new version. You can update the published version of a dashboard by using the UpdateDashboardPublishedVersion API operation.
 
 ```sql
-UPDATE aws.quicksight.dashboards
+REPLACE aws.quicksight.dashboards
 SET 
 Name = '{{ Name }}',
 SourceEntity = '{{ SourceEntity }}',

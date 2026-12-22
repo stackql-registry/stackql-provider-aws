@@ -158,7 +158,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_email_channel"><CopyableCode code="update_email_channel" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-application-id"><code>application-id</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-EmailChannelRequest"><code>EmailChannelRequest</code></a></td>
     <td></td>
     <td>Enables the email channel for an application or updates the status and settings of the email channel for an application.</td>
@@ -238,7 +238,7 @@ AND region = '{{ region }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_email_channel"
@@ -251,7 +251,7 @@ AND region = '{{ region }}' -- required
 Enables the email channel for an application or updates the status and settings of the email channel for an application.
 
 ```sql
-UPDATE aws.pinpoint.email_channels
+REPLACE aws.pinpoint.email_channels
 SET 
 EmailChannelRequest = '{{ EmailChannelRequest }}'
 WHERE 

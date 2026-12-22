@@ -100,7 +100,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_data_lake_exception_subscription"><CopyableCode code="update_data_lake_exception_subscription" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region"><code>region</code></a>, <a href="#parameter-notificationEndpoint"><code>notificationEndpoint</code></a>, <a href="#parameter-subscriptionProtocol"><code>subscriptionProtocol</code></a></td>
     <td></td>
     <td>Updates the specified notification subscription in Amazon Security Lake for the organization you specify.</td>
@@ -209,7 +209,7 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_data_lake_exception_subscription"
@@ -222,7 +222,7 @@ SELECT
 Updates the specified notification subscription in Amazon Security Lake for the organization you specify.
 
 ```sql
-UPDATE aws.securitylake.data_lake_exception_subscriptions
+REPLACE aws.securitylake.data_lake_exception_subscriptions
 SET 
 exceptionTimeToLive = {{ exceptionTimeToLive }},
 notificationEndpoint = '{{ notificationEndpoint }}',

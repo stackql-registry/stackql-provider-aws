@@ -282,7 +282,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_origin_endpoint"><CopyableCode code="update_origin_endpoint" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-channel_group_name"><code>channel_group_name</code></a>, <a href="#parameter-channel_name"><code>channel_name</code></a>, <a href="#parameter-origin_endpoint_name"><code>origin_endpoint_name</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ContainerType"><code>ContainerType</code></a></td>
     <td><a href="#parameter-x-amzn-update-if-match"><code>x-amzn-update-if-match</code></a></td>
     <td>Update the specified origin endpoint. Edit the packaging preferences on an endpoint to optimize the viewing experience. You can't edit the name of the endpoint. Any edits you make that impact the video output may not be reflected for a few minutes.</td>
@@ -704,7 +704,7 @@ uri_separator
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_origin_endpoint"
@@ -717,7 +717,7 @@ uri_separator
 Update the specified origin endpoint. Edit the packaging preferences on an endpoint to optimize the viewing experience. You can't edit the name of the endpoint. Any edits you make that impact the video output may not be reflected for a few minutes.
 
 ```sql
-UPDATE aws.mediapackagev2.origin_endpoints
+REPLACE aws.mediapackagev2.origin_endpoints
 SET 
 ContainerType = '{{ ContainerType }}',
 Segment = '{{ Segment }}',

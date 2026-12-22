@@ -157,7 +157,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_cell"><CopyableCode code="update_cell" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-cell_name"><code>cell_name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
     <td>Updates a cell to replace the list of nested cells with a new list of nested cells.</td>
@@ -312,7 +312,7 @@ tags
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
     defaultValue="update_cell"
@@ -325,7 +325,7 @@ tags
 Updates a cell to replace the list of nested cells with a new list of nested cells.
 
 ```sql
-UPDATE aws.route53_recovery_readiness.cells
+REPLACE aws.route53_recovery_readiness.cells
 SET 
 Cells = '{{ Cells }}'
 WHERE 
