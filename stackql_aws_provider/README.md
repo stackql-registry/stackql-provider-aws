@@ -102,7 +102,7 @@ To run against a server you manage yourself, pass `--no-server` (or `--host <rem
 `test-meta-routes` walks every service, resource, and method in the provider and asserts:
 
 - every resource has at least one method
-- no two methods sharing the same SQL verb on the same resource have an identical required-params signature (this is why lifecycle prefixes like `Attach`, `Modify`, `Set` map to `EXEC` rather than `UPDATE`)
+- no two methods sharing the same SQL verb on the same resource have an identical required-params signature (stage 2 enforces this at build time: when operations such as `DetachVolume` and `ModifyVolume` share a signature on one resource, one keeps the `UPDATE` slot and the others are demoted to `EXEC`, pinned in `all_services.csv`)
 - every selectable resource produces non-empty `DESCRIBE EXTENDED` output
 
 ## 5. UAT - run real queries
@@ -272,20 +272,22 @@ Domain management, with DNS in the stackql.io zone on Cloudflare.
 
 ## Notes on the verb-prefix heuristic
 
-The Python generator maps operation-name prefixes to SQL verbs. The full mapping lives in `openapi-generation/botocore_to_openapi.py:VERB_PREFIXES`. The key design rule:
+The Python generator maps operation-name prefixes to SQL verbs. The full mapping lives in `openapi-generation/botocore_to_openapi.py:VERB_PREFIXES`:
 
-- `Describe`, `List`, `Get`, `Search`, `Lookup`, `BatchGet` -> `SELECT`
+- `Describe`, `List`, `BatchGet`, `Get`, `Search`, `Lookup` -> `SELECT`
 - `Create`, `Register` -> `INSERT`
-- `Put` -> `REPLACE`
-- `Update` -> `UPDATE`
+- `Put`, `Replace` -> `REPLACE`
+- field and relation changes -> `UPDATE`: `Update`, `Modify`, `Patch`, `Set`, `Tag`, `Untag`, `Add`, `Remove`, `Attach`, `Detach`, `Associate`, `Disassociate`, `Assign`, `Unassign`, `Authorize`, `Revoke`, `Allocate`, `Release`, `Advertise`, `Withdraw`, `Provision`, `Deprovision`
 - `Delete`, `Deregister`, `Terminate` -> `DELETE`
-- everything else (`Modify`, `Attach`, `Detach`, `Enable`, `Disable`, `Tag`, `Allocate`, `Authorize`, `Start`, `Stop`, ...) -> `EXEC`
+- lifecycle and action operations -> `EXEC`: `Start`, `Stop`, `Reboot`, `Run`, `Enable`, `Disable`, `Activate`, `Deactivate`, `Cancel`, `Pause`, `Resume`, `Resize`, `Accept`, `Reject`, `Approve`, `Confirm`, `Submit`, `Send`, `Publish`, `Subscribe`, `Unsubscribe`, `Reset`, `Restore`, `Import`, `Export`, `Copy`, `Move`, `Migrate`, `Invoke`, `Test`, `Validate`, `Verify`, `Promote`, `Demote`, `Refresh`, `Renew`, `Generate`, `Notify`, and any operation whose name has none of the prefixes above
 
-On rest-json / rest-xml operations the HTTP method then decides between the two write verbs: a `PUT` is `REPLACE` and a `PATCH` is `UPDATE`, whatever the prefix says (`UpdateAlias` is a `PUT`, so `REPLACE aws.lambda.alias SET ...`). EXEC (lifecycle) operations are not affected.
+On rest-json / rest-xml operations the HTTP method then decides between the two write verbs: a `PUT` is `REPLACE` and a `PATCH` is `UPDATE`, whatever the prefix says (`UpdateAlias` is a `PUT`, so `REPLACE aws.lambda.alias SET ...`; iot `ReplaceTopicRule` is a `PATCH`, so `UPDATE aws.iot.topic_rules SET ...`). EXEC (lifecycle) operations are not affected. aws-json and query/ec2 operations are always `POST`/`GET`, so the prefix alone decides there.
+
+These rules derive the verb for operations the durable mappings CSV (`provider-dev/config/all_services.csv`) has not seen; an existing operation keeps the verb pinned in its CSV row.
 
 The resource name is the operation's *noun* part after the verb prefix is stripped, always pluralised (`DescribeVolumes` -> `volumes`, `CreateVolume` -> `volumes`, `AttachVolume` -> `volumes`). This co-locates the full CRUD-and-lifecycle surface for an entity under a single stackql resource - matching the convention used in `ref/iam.yaml`'s `access_keys` resource (Create + Delete + Update + List all together).
 
-EXEC verbs are kept off the CRUD verb lists so the test-meta-routes signature-uniqueness check passes - e.g. `AttachVolume`, `DetachVolume`, and `ModifyVolume` all require `[VolumeId]`, which would collide if they shared an `UPDATE` slot. They live in `methods:` and are callable via stackql's `EXEC` clause.
+A resource's SQL verb lists cannot hold two methods with the same required-params signature (stackql routes by signature, and test-meta-routes checks it). When operations collide, stage 2 keeps one in the verb slot and demotes the others to `EXEC`, and the CSV pins that choice: on `ec2.volumes`, `DetachVolume` and `ModifyVolume` both require only `[VolumeId]`, so `detach_volume` is `UPDATE` and `modify_volume` is `EXEC`; `AttachVolume` requires `[InstanceId, VolumeId]` and stays `UPDATE`. Demoted and lifecycle methods live in `methods:` and are callable via stackql's `EXEC` clause.
 
 ## Pagination
 

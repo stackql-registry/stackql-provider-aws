@@ -1,3 +1,21 @@
 /.bin
 *.log
 rendered.sql
+
+# The repo-root .gitignore keeps botocore's Python package ignores (dist,
+# build, eggs, parts, var, sdist, env, venv, ...), which match a folder of
+# that name at any depth. Generated docs pages are folders named after the
+# stackql resource (glacier and s3 have a `parts` resource), so re-include
+# those names under website/docs. website/build (the Docusaurus output)
+# stays ignored by website/.gitignore.
+!/website/docs/**/parts/
+!/website/docs/**/build/
+!/website/docs/**/dist/
+!/website/docs/**/eggs/
+!/website/docs/**/var/
+!/website/docs/**/sdist/
+!/website/docs/**/develop-eggs/
+!/website/docs/**/env/
+!/website/docs/**/env2/
+!/website/docs/**/env3/
+!/website/docs/**/venv/
